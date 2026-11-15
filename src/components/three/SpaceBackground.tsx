@@ -1,82 +1,77 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
+import { useEffect, useRef } from 'react';
 import { useTheme } from '../../lib/tokens.ts';
 
-const STAR_COUNT = 2600;
-
-/** Twinkling starfield shell with a faint equatorial "galaxy band" and pointer parallax. */
-function Stars({ dark }: { dark: boolean }) {
-  const ref = useRef<THREE.Points>(null);
-  const { pointer } = useThree();
-  const [geo, mat] = useMemo(() => {
-    const pos = new Float32Array(STAR_COUNT * 3);
-    const seed = new Float32Array(STAR_COUNT);
-    const size = new Float32Array(STAR_COUNT);
-    let s = 1234567;
-    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < STAR_COUNT; i++) {
-      // 35% of stars hug a tilted band → a subtle Milky-Way streak.
-      const band = rnd() < 0.35;
-      const theta = rnd() * Math.PI * 2;
-      const phi = band ? Math.PI / 2 + (rnd() - 0.5) * 0.35 : Math.acos(2 * rnd() - 1);
-      const r = 40 + rnd() * 60;
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.cos(phi);
-      pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-      seed[i] = rnd() * 100;
-      size[i] = band ? 0.6 + rnd() * 1.2 : 0.8 + rnd() * 2.2;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
-    g.setAttribute('size', new THREE.BufferAttribute(size, 1));
-    const m = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: { uTime: { value: 0 }, uColorA: { value: new THREE.Color('#9fd7ff') }, uColorB: { value: new THREE.Color('#c6f432') }, uAlpha: { value: 1 } },
-      vertexShader: /* glsl */ `
-        attribute float seed; attribute float size; uniform float uTime; varying float vTw; varying float vSeed;
-        void main() {
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          vTw = 0.55 + 0.45 * sin(uTime * (0.6 + fract(seed) * 1.6) + seed);
-          vSeed = seed;
-          gl_PointSize = size * (220.0 / -mv.z);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: /* glsl */ `
-        uniform vec3 uColorA; uniform vec3 uColorB; uniform float uAlpha; varying float vTw; varying float vSeed;
-        void main() {
-          float d = length(gl_PointCoord - 0.5);
-          float a = smoothstep(0.5, 0.0, d);
-          vec3 c = mix(uColorA, uColorB, step(0.985, fract(vSeed * 7.13)));
-          gl_FragColor = vec4(c, a * vTw * uAlpha);
-        }`,
-    });
-    return [g, m];
-  }, []);
-
-  useFrame((state, dt) => {
-    const p = ref.current;
-    if (!p) return;
-    mat.uniforms.uTime.value = state.clock.elapsedTime;
-    mat.uniforms.uAlpha.value = dark ? 0.9 : 0.35;
-    p.rotation.y += dt * 0.008;
-    // Ease toward the pointer for a gentle parallax.
-    p.rotation.x += (pointer.y * 0.08 - p.rotation.x) * 0.02;
-    p.rotation.z += (-pointer.x * 0.05 - p.rotation.z) * 0.02;
-  });
-
-  return <points ref={ref} geometry={geo} material={mat} />;
+/**
+ * Starfield background. Painted once to a 2D canvas (and again only on resize/theme change),
+ * so it costs nothing per frame and doesn't pull three.js into the initial load. A handful of
+ * bright stars twinkle via CSS opacity (compositor-only). Panels above it are not
+ * backdrop-blurred, so the static field never forces a re-blur while scrolling.
+ */
+function paint(canvas: HTMLCanvasElement, dark: boolean) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  // Deterministic PRNG so the field doesn't jump on resize.
+  let s = 1234567;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const count = Math.round(Math.min(900, (w * h) / 1800));
+  const alpha = dark ? 1 : 0.35;
+  for (let i = 0; i < count; i++) {
+    // ~35% of stars hug a tilted band: a faint galaxy streak across the screen.
+    const band = rnd() < 0.35;
+    const x = rnd() * w;
+    const y = band ? h * 0.32 + (x / w) * h * 0.28 + (rnd() - 0.5) * h * 0.16 : rnd() * h;
+    const r = band ? 0.35 + rnd() * 0.6 : 0.4 + rnd() * 0.9;
+    const a = (0.25 + rnd() * 0.65) * alpha;
+    const lime = rnd() > 0.985;
+    ctx.fillStyle = lime ? `rgba(198,244,50,${a})` : `rgba(170,215,255,${a})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
 }
+
+const TWINKLES = Array.from({ length: 18 }, (_, i) => {
+  let s = 99991 * (i + 7);
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return { left: `${rnd() * 100}%`, top: `${rnd() * 100}%`, size: 1.5 + rnd() * 1.5, delay: `${-rnd() * 6}s`, dur: `${4 + rnd() * 5}s` };
+});
 
 export function SpaceBackground() {
   const theme = useTheme();
-  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const dark = theme === 'dark';
+    paint(c, dark);
+    let raf = 0;
+    let lastW = window.innerWidth;
+    const onResize = () => {
+      // Mobile URL-bar show/hide changes only the height; skip those repaints.
+      if (Math.abs(window.innerWidth - lastW) < 2 && window.innerHeight < c.height) return;
+      lastW = window.innerWidth;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => paint(c, dark));
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(raf);
+    };
+  }, [theme]);
+
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      {/* Nebula washes — pure CSS, cheap. */}
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
         className="absolute inset-0"
         style={{
@@ -86,9 +81,15 @@ export function SpaceBackground() {
               : 'radial-gradient(1200px 600px at 12% -10%, rgba(124,92,255,.10), transparent 60%), radial-gradient(900px 500px at 95% 10%, rgba(14,165,198,.08), transparent 60%)',
         }}
       />
-      <Canvas camera={{ position: [0, 0, 1], fov: 70 }} dpr={[1, 1.5]} frameloop={reduced ? 'demand' : 'always'} gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}>
-        <Stars dark={theme === 'dark'} />
-      </Canvas>
+      <canvas ref={ref} className="absolute left-0 top-0" />
+      {theme === 'dark' &&
+        TWINKLES.map((t, i) => (
+          <span
+            key={i}
+            className="twinkle absolute rounded-full bg-[#dff1ff]"
+            style={{ left: t.left, top: t.top, width: t.size, height: t.size, animationDelay: t.delay, animationDuration: t.dur }}
+          />
+        ))}
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, transparent 60%, var(--bg))' }} />
     </div>
   );

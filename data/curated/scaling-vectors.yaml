@@ -3,6 +3,10 @@
 # Researched 2026-09-24. Only well-supported entries are listed. Considered and left out:
 #   - GPT-6 Astra "recurrent depth / looped transformer": reported by The Information from a single anonymous
 #     source; OpenAI's launch post and system card never mention it.
+# Re-checked 2026-11-14 against the 2026-09-24 → 2026-11-14 releases: none introduced a new axis. Considered and left out:
+#   - Kimi K3.1 Pro "predictable returns per increment of RL compute": an extension of RL scaling (rl-at-pretraining-scale).
+#   - Gemini 4 Argon's 1M-token output limit and DeepSeek-V4.1 Flash's causal encoder-decoder: capacity/architecture
+#     changes, not new scaling axes.
 
 - id: test-time-reasoning
   name: RL-trained test-time reasoning

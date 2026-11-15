@@ -1,4 +1,4 @@
-# AI 2040: Plan A (AI Futures Project), with present-day status of what each stage needs, as of 2026-09-24.
+# AI 2040: Plan A (AI Futures Project), with present-day status of what each stage needs, as of 2026-11-14.
 #
 # Format
 #   source, pdf, blog, published, authors, framing
@@ -7,11 +7,12 @@
 #     year, title (as written on the site), url (section anchor), summary
 #     preconditions: policies or events the plan needs by that stage
 #       text      what is needed
-#       status    happened | partial | not-yet     (present-day, 2026-09-24)
+#       status    happened | partial | not-yet     (present-day, 2026-11-14)
 #       evidence  one-liner on reality
 #       url       source for the evidence
 #     branchPoints: optional off-ramps the scenario explores at that stage
 #   metrics: the scenario's per-year sidebar values (Plan A branch, as printed in the PDF sidebars; start of each year)
+#   authorUpdates: later statements by the authors that bear on the plan (the scenario text itself is unrevised)
 #     { year, name, value, unit, note? }   Percentages are 0-100. Income is in 2025 USD.
 #
 # Plan A is a recommendation, not a forecast. The authors say the policy choices are recommendations
@@ -23,8 +24,21 @@ blog: https://blog.aifutures.org/p/ai-2040-plan-a
 summaryPage: https://ai-2040.com/summary
 published: 2026-07-09
 authors: [Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, Daniel Kokotajlo]
-statusAsOf: 2026-09-24
+statusAsOf: 2026-11-14
 framing: "A scenario-shaped policy recommendation, billed as 'the least bad plan we currently know of': in 2029 the US and China strike a verified deal that makes AI research transparent, spreads the frontier across many companies and countries, pauses at top-expert-level AI, and pushes superintelligence back from a default ~2030 to 2040."
+authorUpdates:
+  - date: 2026-11-10
+    title: "Q3.5 Timelines Update: Looks Like the Intelligence Explosion Will Happen in 2027 After All"
+    summary: "No revision of the AI 2040 text, but the authors say Plan A's timing is now likely overtaken: in the scenario Plan A began a year before AC, and 'if this timelines update is right, then we are likely well beyond that capability level'. Covert projects, total research transparency and a rushed negotiation all get harder. They now call for an industry-wide pause on AI R&D first, to buy time for Plan A or Plan S, and failing a deal, US development well below full speed."
+    url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+  - date: 2026-11-10
+    title: "Verified Compute Allocation Disclosures as a Foundational Governance Tool"
+    summary: "Proposes audited disclosures of how labs split compute (AI R&D vs safety R&D vs inference) as the first step toward pacing, and argues nearly every pacing or verification regime short of switching GPUs off needs it."
+    url: https://blog.aifutures.org/p/verified-compute-allocation-disclosures
+  - date: 2026-09-30
+    title: "Senate testimony (Kokotajlo)"
+    summary: "Asks for transparency into AI R&D automation and for redirecting compute away from it (e.g. from ~50% of OpenAI's and Anthropic's compute to 10%), with government intervention to 'pace the frontier'."
+    url: https://blog.aifutures.org/p/senate-testimony-sept-2026
 
 plans:
   - id: A
@@ -61,28 +75,28 @@ stages:
     preconditions:
       - text: "Frontier transparency law: small gap between internal and external deployment, public model specs, safety frameworks, incident reporting"
         status: partial
-        evidence: "State level only. California SB 53 (signed 2025-09-25, in force 2026-01-01) requires published safety frameworks and 15-day incident reports; New York's RAISE Act, signed Dec 2025, takes effect 2027. No federal law."
-        url: https://en.wikipedia.org/wiki/Transparency_in_Frontier_Artificial_Intelligence_Act
+        evidence: "State level only. California SB 53 (in force 2026-01-01) requires published safety frameworks and incident reports, and SB 813 / AB 1405 (signed 2026-09-09) add independent verification organizations and an auditor registry; New York's RAISE Act takes effect 2027. Federally, the FRONTIER Act (H.R.9925, introduced 2026-07-23) has not left committee, and the White House 'Accord on Super Intelligence' (2026-09-29) is a voluntary, non-binding pledge of controls and external audits."
+        url: https://www.gov.ca.gov/2026/09/09/governor-newsom-signs-first-in-the-nation-ai-safeguards-to-protect-californians-calls-on-the-federal-government-to-do-its-part/
       - text: "Whistleblower protections for AI-lab employees"
         status: partial
-        evidence: "SB 53 requires anonymous channels and anti-retaliation protections in California. The federal AI Whistleblower Protection Act (S.1792) has had no action since its introduction on 2025-05-15."
+        evidence: "SB 53 requires anonymous channels and anti-retaliation protections in California. The federal AI Whistleblower Protection Act (S.1792) still has had no action since its referral on 2025-05-15 (checked 2026-11-14)."
         url: https://www.govtrack.us/congress/bills/119/s1792
       - text: "Enforce chip export controls, including location verification to stop smuggling (Epoch estimates ~1/3 of Chinese compute is smuggled)"
         status: not-yet
-        evidence: "Export controls exist, but the Chip Security Act (H.R.3447, location verification for export-controlled chips) was only ordered reported on 2026-03-26 and is not law."
+        evidence: "Export controls exist and are enforced case by case (e.g. a California CEO charged in autumn 2026 over ~$300M of Nvidia servers routed to China via Malaysia and Singapore), but the Chip Security Act (H.R.3447, location verification) has not moved since being ordered reported on 2026-03-26."
         url: https://www.govtrack.us/congress/bills/119/hr3447
       - text: "Invest in verification R&D (e.g. inference-only verification that would allow a training pause)"
         status: not-yet
-        evidence: "No government verification-R&D programme at the needed scale was identified. Work is limited to research proposals such as the FlexHEG and verification supplements."
-        url: https://ai-2040.com/supplements/verification-plan
+        evidence: "No government verification-R&D programme at the needed scale was identified. Work is limited to proposals, e.g. the plan's verification supplement and the authors' Nov 2026 'verified compute allocation disclosures'. Anthropic cancelled the compute-allocation verification part of METR's 2026 review."
+        url: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
       - text: "Improve government AI capacity (evaluation and understanding of frontier AI)"
         status: partial
-        evidence: "NIST's CAISI publishes evaluations, e.g. DeepSeek V4 Pro (2026-05-01), Kimi K3 cyber with UK AISI (2026-07-23) and GLM-5.3 (2026-09-17), focused on PRC models. It has no pre-deployment authority over US labs."
-        url: https://www.nist.gov/caisi
+        evidence: "NIST's CAISI publishes evaluations, mostly of PRC models (DeepSeek V4 Pro, Kimi K3, GLM-5.3), without binding pre-deployment authority over US labs. New: an interagency 'Super Intelligence Force' (announced 2026-10-04, 120-day report) and a Senate hearing on AI R&D automation (2026-09-30)."
+        url: https://www.crowell.com/en/insights/client-alerts/white-house-announces-ai-responsibility-accord-executive-orders-and-super-intelligence-task-force
       - text: "Limit the share of compute AI companies spend on AI R&D; track AI compute through the chip supply chain"
         status: not-yet
-        evidence: "No such limits or compute registry exist; the plan notes big AI companies spend ~half their compute on R&D in 2026."
-        url: https://ai-2040.com/#2027-the-writing-on-the-wall
+        evidence: "No such limits or compute registry exist. Kokotajlo told the Senate (2026-09-30) that OpenAI and Anthropic each spend ~half their compute on AI R&D (the authors' Nov update says ~70% for the leading company) and urged cutting it to ~10%."
+        url: https://blog.aifutures.org/p/senate-testimony-sept-2026
 
   - year: 2028
     title: "AI on the Ballot"
@@ -90,13 +104,13 @@ stages:
     summary: "AI is the top issue of the 2028 election. Datacenters under construction cost twice the US military budget, white-collar work is being disrupted, and experts warn the intelligence explosion is near. The candidates converge on rival plans for what to do."
     preconditions:
       - text: "Broad public and elite awareness that the default path reaches superhuman AI within the next presidential term"
-        status: not-yet
-        evidence: "Gallup's share of Americans naming AI the most important problem is ~0.6% (4-month average to Jul 2026), flat since 2025, although worry about AI and jobs is widespread."
+        status: partial
+        evidence: "Elite awareness is rising: the White House now officially says 'super intelligence' (EO, 2026-09-29), six labs signed a superintelligence accord, the Senate held a hearing on AI R&D automation, and Anthropic's S-1/A says it has met its RSP AI R&D threshold. The public is not there: Gallup's closest category ('advancement of computers/technology') was 1% in Aug-Oct 2026."
         url: https://news.gallup.com/poll/1675/most-important-problem.aspx
       - text: "A US President willing to seek an international deal with China"
-        status: not-yet
-        evidence: "Current US federal policy prioritizes AI leadership and pre-empting state AI laws (EO 14365, Dec 2025) rather than a bilateral slowdown."
-        url: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence_in_the_United_States
+        status: partial
+        evidence: "The Sep 24-26, 2026 Trump-Xi summit agreed a communication mechanism for AI-related incidents and an AI dialogue due in November, but Trump said the US is 'not going to be putting on brakes'; US policy still prioritizes AI leadership and pre-empting state laws (EO 14365)."
+        url: https://www.cbsnews.com/news/trump-xi-us-china-ai-trade-summit/
     branchPoints:
       - "China covertly stockpiles smuggled Nvidia servers ('Chip Diversion')"
 
@@ -107,24 +121,24 @@ stages:
     preconditions:
       - text: "US-China agreement with mutual verification (the Plan A deal)"
         status: not-yet
-        evidence: "No bilateral AI agreement beyond the Nov 2024 Biden-Xi statement on keeping human control over nuclear-weapons decisions."
-        url: https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/11/16/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china/
+        evidence: "No verification or limits agreement. The Sep 2026 summit added an AI-incident communication mechanism and an AI dialogue (first round due in Nov 2026) to the Nov 2024 Biden-Xi statement on human control of nuclear-weapons decisions."
+        url: https://www.cbsnews.com/news/trump-xi-us-china-ai-trade-summit/
       - text: "Declare all AI chips, datacenters and fabs, with reciprocal inspectors (target: under ~1% of compute hidden)"
         status: not-yet
         evidence: "No declaration or inspection regime exists; chip location verification is not even law domestically."
         url: https://www.govtrack.us/congress/bills/119/hr3447
       - text: "Temporary pause on all new frontier training runs"
         status: not-yet
-        evidence: "No pause anywhere; the largest run on record, GPT-6 Astra (~1e27 FLOP), was released 2026-09-03."
-        url: https://epoch.ai/models/gpt-6-astra
+        evidence: "No pause anywhere; the largest run on record is GPT-6 Astra (~9.4e26 FLOP, Epoch, released 2026-09-03). On 2026-11-10 the authors called for an industry-wide pause on AI R&D."
+        url: https://epoch.ai/data/ai-models
       - text: "Inference-only verification devices (network taps plus recomputation servers) retrofitted into major datacenters"
         status: not-yet
         evidence: "Exists only as a proposal in the plan's verification supplement."
         url: https://ai-2040.com/supplements/verification-plan
       - text: "Worldwide buy-in (a multilateral Consortium)"
         status: not-yet
-        evidence: "The closest body is the non-binding UN Independent International Scientific Panel on AI (members appointed 2026-02-12, first meeting 2026-03-03)."
-        url: https://en.wikipedia.org/wiki/Independent_International_Scientific_Panel_on_AI
+        evidence: "The closest bodies are non-binding: the UN Independent International Scientific Panel on AI (preliminary report 2026-07-01, warning that 'current safeguards cannot keep pace') and the UN Global Dialogue on AI Governance (Geneva, 6-7 Jul 2026; next in New York, May 2027)."
+        url: https://www.un.org/independent-international-scientific-panel-ai/en/preliminary-report
     branchPoints:
       - "Plan B (Sabotage), Plan C (Slowdown), Plan D (Race), Plan S (Shutdown)"
       - "China attempts a covert AGI project (Medog-dam datacenter); analysts give it under 10% chance of reaching TED-AI undetected before 2043"
@@ -136,8 +150,8 @@ stages:
     preconditions:
       - text: "Total Research Transparency: algorithms public and public access to the best weights"
         status: not-yet
-        evidence: "Frontier labs keep algorithms secret, and the most capable models are access-restricted (Claude Mythos is limited to trusted programmes)."
-        url: https://ai2027-tracker.com/predictions/capability-secrecy/
+        evidence: "Frontier labs keep algorithms secret, and the most capable models are internal or access-restricted (Anthropic's 'Model 4' is internal-only; Mythos 5.2 has limited availability). Anthropic redacted most of the evidence in METR's Nov 2026 report as information 'that could accelerate other AI developers'."
+        url: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
       - text: "Scale through compute rather than algorithmic progress; datacenters sited in third countries; compute destroyed if the deal collapses"
         status: not-yet
         evidence: "No such arrangement exists or is under negotiation."
@@ -150,20 +164,20 @@ stages:
     preconditions:
       - text: "Mandatory safety cases for large training runs, reviewed by the public, rivals and auditors"
         status: partial
-        evidence: "The EU AI Act's systemic-risk GPAI duties (evaluations, adversarial testing, incident reporting) have applied since 2025-08-02, and SB 53 requires published frameworks. No approval regime anywhere."
-        url: https://artificialintelligenceact.eu/implementation-timeline/
+        evidence: "The EU AI Act's systemic-risk GPAI duties (evaluations, adversarial testing, incident reporting) have applied since 2025-08-02 and were left intact when the 2026 Digital Omnibus delayed the high-risk rules; SB 53 requires published frameworks. California's EO N-9-26 (2026-09-18) advances a verified frontier-model kill switch and onsite verification organizations, and adds loss-of-control incidents to the critical-incident definition. No approval regime anywhere."
+        url: https://www.gov.ca.gov/2026/09/18/governor-newsom-issues-executive-order-to-accelerate-independent-oversight-and-advance-the-creation-of-an-ai-kill-switch/
       - text: "Published model specs"
         status: happened
         evidence: "OpenAI publishes and updates its Model Spec; Anthropic publishes Claude's constitution."
         url: https://model-spec.openai.com/
       - text: "Independent third-party risk assessors trusted by both the US and China"
         status: not-yet
-        evidence: "Government evaluators (US CAISI, UK AISI) test models, but no binational assessor regime exists."
+        evidence: "Government evaluators (US CAISI, UK AISI) test models, California now registers AI auditors (AB 1405), and the White House accord promises independent external auditors, but all of this is domestic; no assessor is trusted by both the US and China."
         url: https://www.nist.gov/caisi
       - text: "Bilateral mechanism to ban unsafe training practices"
         status: not-yet
-        evidence: "No US-China technical-safety agreement exists."
-        url: https://ai-2040.com/?choices=plan-a-root#2031-safety-cases
+        evidence: "No US-China technical-safety agreement exists; the Sep 2026 AI-incident channel is the only bilateral mechanism, and it has no rule-making role."
+        url: https://www.cbsnews.com/news/trump-xi-us-china-ai-trade-summit/
     branchPoints:
       - "A flawed safety case is approved"
 
@@ -178,7 +192,7 @@ stages:
         url: https://ai-2040.com/?choices=plan-a-root#2032-controlled-explosive-growth
       - text: "Robot and compute production capped at 4x per year via cap-and-trade permits (2032 cap: 80M robots, 5B H100e)"
         status: not-yet
-        evidence: "No production caps exist. The global AI compute stock roughly tripled in 2025 (Epoch: ~6.7M H100e at end-2024, ~20.3M at end-2025)."
+        evidence: "No production caps exist. The global AI compute stock roughly tripled in 2025 (Epoch: ~6.7M H100e at end-2024, ~20.3M at end-2025) and reached ~31.6M by end-Q2 2026."
         url: https://epoch.ai/data/ai-chip-sales
       - text: "Tax reform for an economy where labour income erodes"
         status: not-yet
@@ -266,8 +280,8 @@ stages:
         url: https://ai-2040.com/?choices=plan-a-root#2037-the-apocalyptic-arrival-of-truth-on-earth
       - text: "Frontier AI not concentrated in a few hands"
         status: not-yet
-        evidence: "The frontier is concentrated in a few US labs (OpenAI, Anthropic, Google), with the best Chinese models roughly 6-7 months behind on Epoch's capability index."
-        url: https://ai2027-tracker.com/predictions/china-model-gap/
+        evidence: "The frontier is concentrated in a few US labs (Anthropic, Google, OpenAI hold Epoch's top ECI scores as of Nov 2026), with the best Chinese model (Kimi K3.1 Pro) about 6 months behind."
+        url: https://epoch.ai/data/eci_scores.csv
 
   - year: 2038
     title: "AI Alignment Is Now a Science"

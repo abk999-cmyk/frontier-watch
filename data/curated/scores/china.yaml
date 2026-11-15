@@ -2,6 +2,10 @@
 # DeepSeek (V3, R1, V4 Pro), Alibaba Qwen (Qwen3-235B, Qwen3.5, Qwen3.8-Max),
 # Moonshot Kimi (K2, K2.5, K3) and Zhipu/Z.ai GLM (GLM-5, GLM-5.3).
 # Compiled 2026-09-24 from model cards, tech reports and official blogs.
+# Updated 2026-11-14: DeepSeek-V4.1 Flash (+1017), Kimi K3.1 Pro, plus new leaderboard rows
+# (Scale SWE-Bench Pro V2, tbench.ai TB 4.0/4.1, Terminal-Bench-Science). Qwen4-Max-Preview
+# has no published benchmark numbers yet. terminal-bench-4.1 and osworld-2.1 are declared in
+# openai.yaml, terminal-bench-science in anthropic.yaml/openai.yaml.
 #
 # Conventions used in this file:
 # - `setting` starting with "checkpoint: <name>" marks a later same-name checkpoint
@@ -34,6 +38,27 @@ newBenchmarks:
     released: 2026-06-30
     url: https://toolathlon.xyz
     description: Final verified release of Toolathlon with revised tasks, ground truths and evaluators. Not comparable with the original Toolathlon.
+  # ── added 2026-11-14 ──
+  - id: swe-bench-pro-public-v2
+    name: SWE-Bench Pro V2 (public, Full)
+    short: SWE Pro V2
+    group: swe
+    version: "2"
+    unit: pct
+    ceiling: 100
+    released: 2026-09-22
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+    description: "Scale AI's refreshed SWE-Bench Pro public split (642 tasks, 11 repos; 89 invalid tasks dropped, 69 instructions corrected), co-developed with Reflection, with a locked protocol (no web tools, pristine-image regrade). 'Full' tab of the leaderboard. Not comparable with the original SWE-Bench Pro public set."
+  - id: swe-bench-pro-public-v2-hard
+    name: SWE-Bench Pro V2 (public, HARD)
+    short: SWE Pro V2 Hard
+    group: swe
+    version: "2"
+    unit: pct
+    ceiling: 100
+    released: 2026-09-22
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+    description: "'HARD' tab (the default view) of Scale AI's SWE-Bench Pro V2 public leaderboard. A harder subset, not comparable with the Full split or with the original SWE-Bench Pro."
 
 scores:
   - model: deepseek-v3
@@ -1949,3 +1974,370 @@ scores:
     date: 2026-09-24
     source: "MathArena (HMMT Feb 2025)"
     url: https://matharena.ai/?comp=hmmt--hmmt_feb_2025
+
+  # ══ added 2026-11-14 ══════════════════════════════════════════════════════
+  # ── DeepSeek-V4.1 Flash (2026-09-10): model card / tech report, reasoning_effort=100 ──
+  - model: deepseek-v4.1-flash
+    benchmark: gpqa-diamond
+    value: 90.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reasoning_effort=100 (max); pass@1; temperature 1.0, top-p 0.95"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: hle
+    value: 36.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reasoning_effort=100 (max); full set, pass@1 (text-only subset: 39.1)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: hle
+    value: 63.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "reasoning_effort=100 (max); HLE w/ tools, pass@1"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-2.1
+    value: 90.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSeek Harness (Minimal mode), 1M context, no network, N=3 (mini-SWE 90.3, Claude Code 88.0)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report (Tables 3-4)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-3
+    value: 30.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSeek Harness (Minimal mode), 1M context"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4
+    value: 31.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSeek Harness (Minimal mode), 1M context"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: deepswe
+    value: 74.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSWE v1.1; mini-SWE harness, N=8 (DeepSeek Harness Minimal 72.6, Claude Code 69.8)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report (Tables 3-4)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4.1-flash
+    benchmark: aime-2026
+    value: 100
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reasoning effort 100; stated in tech report App. B.3 ('AIME 2026 reaches a full 100%', effort sweep in Figure 12)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash tech report (App. B.3)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/DeepSeek_V41_Tech_Report.pdf
+  # ── DeepSeek-V4.1-Flash-1017 (2026-10-17); card does not state the effort ──
+  - model: deepseek-v4.1-flash
+    benchmark: hle
+    value: 42.6
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1017 (DeepSeek-V4.1-Flash-1017); HLE w/o tools, full set (text-only subset: 44.0)"
+    date: 2026-10-17
+    source: "DeepSeek-V4.1-Flash-1017 model card"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4
+    value: 42.3
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1017 (DeepSeek-V4.1-Flash-1017); Claude Code harness"
+    date: 2026-10-17
+    source: "DeepSeek-V4.1-Flash-1017 model card"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+  - model: deepseek-v4.1-flash
+    benchmark: deepswe
+    value: 77.0
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1017 (DeepSeek-V4.1-Flash-1017); DeepSWE v1.1; Mini-SWE-V2 harness"
+    date: 2026-10-17
+    source: "DeepSeek-V4.1-Flash-1017 model card"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+  # ── DeepSeek-V4-Pro numbers first published in the V4.1-Flash report ──
+  - model: deepseek-v4-pro
+    benchmark: terminal-bench-3
+    value: 11.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "checkpoint: DeepSeek-V4-Pro-0813 (GA), as reported in the V4.1-Flash tech report (column 'DS-V4-Pro Max'; its TB 2.1/DeepSWE/HLE values match the 0813 card); DeepSeek Harness (Minimal mode)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  - model: deepseek-v4-pro
+    benchmark: terminal-bench-4
+    value: 12.4
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "checkpoint: DeepSeek-V4-Pro-0813 (GA), as reported in the V4.1-Flash tech report (column 'DS-V4-Pro Max'); DeepSeek Harness (Minimal mode)"
+    date: 2026-09-10
+    source: "DeepSeek-V4.1-Flash model card / tech report"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+  # ── Kimi K3.1 Pro (2026-10-23): tech blog, same table on the HF card (2026-11-02); effort max ──
+  - model: kimi-k3.1-pro
+    benchmark: hle
+    value: 51.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Full (2,500 questions); temperature 1.0, top-p 0.95"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: hle
+    value: 70.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Full w/ tools"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: gpqa-diamond
+    value: 94.2
+    provenance: lab
+    tools: false
+    effort: max
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: terminal-bench-4
+    value: 65.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code harness"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: terminal-bench-science
+    value: 38.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code harness"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: deepswe
+    value: 75.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSWE v1.1; Claude Code harness"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: browsecomp
+    value: 92.1
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "context compaction at 200K tokens, max 500 steps; temperature 1.0, top-p 1.0"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+  - model: kimi-k3.1-pro
+    benchmark: osworld-2.1
+    value: 79.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reported as 'OSWorld V2.1'; Kimi Agent harness in the official OSWorld v2 repo"
+    date: 2026-10-23
+    source: "Kimi K3.1 Pro tech blog (same table on HF Kimi-K3.1-Pro card)"
+    url: https://www.kimi.ai/blog/kimi-k3-1-pro
+
+  # ── Independent: Scale SWE-Bench Pro V2 (released 2026-09-22; mini-swe-agent rows) ──
+  - model: kimi-k3
+    benchmark: swe-bench-pro-public-v2
+    value: 97.7
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "row 'Kimi-K3 (mini-swe-agent) max'; Full tab; ±0.9"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: glm-5.3
+    benchmark: swe-bench-pro-public-v2
+    value: 95.6
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "row 'GLM-5.3 (mini-swe-agent) max'; Full tab; ±1.3"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: kimi-k3
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 88.2
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "row 'Kimi-K3 (mini-swe-agent) max'; HARD tab; no CI shown"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: glm-5.3
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 84.3
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "row 'GLM-5.3 (mini-swe-agent) max'; HARD tab; no CI shown"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  # ── Independent: tbench.ai Terminal-Bench 4.0 (leaderboard replaced by 4.1 on 2026-11-09) ──
+  - model: qwen3.8-max
+    benchmark: terminal-bench-4
+    value: 26.97
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: Qwen3.8-Max-0902; Claude Code agent; ±3.78; 330 trials; first seen in the 2026-10-07 Wayback snapshot (absent 2026-10-06)"
+    date: 2026-10-07
+    source: "tbench.ai Terminal-Bench 4.0 leaderboard (archived snapshot 2026-11-04)"
+    url: http://web.archive.org/web/20261104231714/https://www.tbench.ai/
+  # ── Independent: tbench.ai Terminal-Bench 4.1 (released 2026-11-09; TB 4.0 runs regraded) ──
+  - model: kimi-k3.1-pro
+    benchmark: terminal-bench-4.1
+    value: 59.7
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±4.18; 330 trials; new row added after the 2026-11-12 Wayback snapshot (row date 2026-10-24 is the model release date), date = retrieval 2026-11-14"
+    date: 2026-11-14
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: glm-5.3
+    benchmark: terminal-bench-4.1
+    value: 41.21
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±3.28; 330 trials; TB 4.0 submission (41.82) regraded with the 4.1 verifiers"
+    date: 2026-11-09
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4.1
+    value: 38.48
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1017 (row 'DeepSeek V4.1 Flash 1017'); Claude Code agent; ±3.76; 330 trials; new row added after the 2026-11-12 Wayback snapshot, date = retrieval 2026-11-14"
+    date: 2026-11-14
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: qwen3.8-max
+    benchmark: terminal-bench-4.1
+    value: 26.97
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: Qwen3.8-Max-0902; Claude Code agent; ±3.87; 330 trials; TB 4.0 submission regraded with the 4.1 verifiers"
+    date: 2026-11-09
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: kimi-k3
+    benchmark: terminal-bench-4.1
+    value: 23.03
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±3.73; 330 trials; new row added after the 2026-11-12 Wayback snapshot, date = retrieval 2026-11-14"
+    date: 2026-11-14
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: deepseek-v4-pro
+    benchmark: terminal-bench-4.1
+    value: 6.67
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: DeepSeek-V4-Pro-0813 (row 'DeepSeek V4 Pro 0813'); Claude Code agent; ±2.52; 330 trials; new row added after the 2026-11-12 Wayback snapshot, date = retrieval 2026-11-14"
+    date: 2026-11-14
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  # ── Independent: Terminal-Bench-Science 0.1 leaderboard (70 tasks × 3 trials; ± = stderr) ──
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-science
+    value: 15.71
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "original V4.1-Flash (not 1017); Codex agent; ±2.51 (stderr); 33/210 trials passed"
+    date: 2026-09-11
+    source: "Terminal-Bench-Science 0.1 leaderboard"
+    url: https://www.terminal-bench-science.ai/
+  - model: glm-5.3
+    benchmark: terminal-bench-science
+    value: 8.1
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±1.88 (stderr); 17/210 trials passed"
+    date: 2026-08-26
+    source: "Terminal-Bench-Science 0.1 leaderboard"
+    url: https://www.terminal-bench-science.ai/
+  - model: kimi-k3
+    benchmark: terminal-bench-science
+    value: 7.14
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±1.78 (stderr); 15/210 trials passed"
+    date: 2026-08-25
+    source: "Terminal-Bench-Science 0.1 leaderboard"
+    url: https://www.terminal-bench-science.ai/
+  - model: deepseek-v4-pro
+    benchmark: terminal-bench-science
+    value: 3.81
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: DeepSeek-V4-Pro-0813 (row 'DeepSeek V4 Pro', release date 2026-08-13); Codex agent; ±1.32 (stderr); 8/210 trials passed"
+    date: 2026-09-05
+    source: "Terminal-Bench-Science 0.1 leaderboard"
+    url: https://www.terminal-bench-science.ai/

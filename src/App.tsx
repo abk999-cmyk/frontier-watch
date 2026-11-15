@@ -1,10 +1,10 @@
-import { AnimatePresence, motion } from 'motion/react';
 import { lazy, Suspense } from 'react';
 import { Header } from './components/Header.tsx';
-import { ModelDrawer } from './components/ModelDrawer.tsx';
-import { ErrorBoundary, TabSkeleton } from './components/ui/misc.tsx';
-import { useTab, type TabId } from './lib/ui-state.ts';
+import { ErrorBoundary, TabSkeleton } from './components/ui/basic.tsx';
+import { useSelectedModel, useTab, type TabId } from './lib/ui-state.ts';
+import { useEffect, useState } from 'react';
 
+const ModelDrawer = lazy(() => import('./components/ModelDrawer.tsx').then((m) => ({ default: m.ModelDrawer })));
 const SpaceBackground = lazy(() => import('./components/three/SpaceBackground.tsx').then((m) => ({ default: m.SpaceBackground })));
 const AlanTab = lazy(() => import('./tabs/AlanTab.tsx'));
 const BenchmarksTab = lazy(() => import('./tabs/BenchmarksTab.tsx'));
@@ -30,22 +30,31 @@ export default function App() {
       </Suspense>
       <Header />
       <main className="mx-auto max-w-[1520px] px-4 pb-24 pt-6 sm:px-6">
-        <AnimatePresence mode="wait">
-          <motion.div key={tab} initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none', transform: 'none' } }} exit={{ opacity: 0, y: -6, filter: 'blur(4px)' }} transition={{ duration: 0.28, ease: 'easeOut' }}>
-            <ErrorBoundary label="Tab">
-              <Suspense fallback={<TabSkeleton />}>
-                <View />
-              </Suspense>
-            </ErrorBoundary>
-          </motion.div>
-        </AnimatePresence>
+        {/* Keyed wrapper: a new tab remounts and plays a short CSS fade-in. */}
+        <div key={tab} className="tab-enter">
+          <ErrorBoundary label="Tab">
+            <Suspense fallback={<TabSkeleton />}>
+              <View />
+            </Suspense>
+          </ErrorBoundary>
+        </div>
       </main>
       <Footer />
       <Suspense fallback={null}>
-        <ModelDrawer />
+        <DrawerGate />
       </Suspense>
     </>
   );
+}
+
+/** The model drawer's code (and data) loads the first time any model is opened, not on page load. */
+function DrawerGate() {
+  const id = useSelectedModel();
+  const [wanted, setWanted] = useState(false);
+  useEffect(() => {
+    if (id) setWanted(true);
+  }, [id]);
+  return wanted || id ? <ModelDrawer /> : null;
 }
 
 function Footer() {

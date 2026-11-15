@@ -1,4 +1,4 @@
-# AI 2027 scenario milestones, graded against reality as of 2026-09-24.
+# AI 2027 scenario milestones, graded against reality as of 2026-11-14.
 #
 # Format
 #   source, published           the scenario itself
@@ -25,13 +25,14 @@
 #     evidenceUrl   where the evidence comes from
 #     proxy         optional id in ai2027-proxies.yaml
 #
-# Main grading sources: the authors' own grading (blog.aifutures.org, Feb 2026 + Aug 2026 re-grade)
-# and the independent tracker https://ai2027-tracker.com (dossiers checked 2026-09-24).
+# Main grading sources: the authors' own grading (blog.aifutures.org, Feb 2026 + Aug 2026 re-grade),
+# their Nov 2026 timelines update (built on METR's Anthropic AI R&D acceleration report), and the
+# independent tracker https://ai2027-tracker.com (dossiers checked 2026-11-14).
 
 source: https://ai-2027.com
 published: 2025-04-03
 authors: [Daniel Kokotajlo, Scott Alexander, Thomas Larsen, Eli Lifland, Romeo Dean]
-gradedAsOf: 2026-09-24
+gradedAsOf: 2026-11-14
 pageUrls:
   shared: https://ai-2027.com
   race: https://ai-2027.com/race
@@ -41,6 +42,7 @@ pageUrls:
 authorsPaceEstimate:
   - { published: 2026-02-12, pacePct: 65, note: "Quantitative metrics progressing at ~65% of AI 2027's pace (2025 predictions).", url: https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions }
   - { published: 2026-08-16, pacePct: 75, note: "Re-grade: reality at roughly 70-90% of AI 2027's pace; ~75% is the headline figure used to project AC in mid-2027.", url: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift }
+  - { published: 2026-11-10, pacePct: null, note: "No new pace percentage. On AI-attributable acceleration of AI progress (~1.7x in Nov 2026, from METR's Anthropic report) reality is ~5 months AHEAD of AI 2027, which reaches 1.7x around Apr 2027. All six authors now put their SAR median in 2027.", url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the }
 
 milestones:
   # ───────────────────────── Shared timeline ─────────────────────────
@@ -74,7 +76,7 @@ milestones:
       - { metric: rdMultiplier, value: 1.3, note: "sidebar, OpenBrain internal AI R&D progress multiplier at 2025-12-31" }
       - { metric: leadMonths, value: 6, note: "other US companies 3-9 months behind OpenBrain (midpoint)" }
     status: partial
-    statusNote: "Money and datacenters on pace (OpenAI ~$20B annualized vs $18B; ~1.9 GW vs 2 GW), but the largest 2025 runs were ~4-5e26 FLOP (Epoch) and the first ~1e27 public model (GPT-6 Astra) arrived only in Sep 2026; top valuation $500B vs $900B; labs were 0-2 months apart, not 3-9."
+    statusNote: "Money and datacenters on pace (OpenAI ~$20B annualized vs $18B; ~1.9 GW vs 2 GW), but the largest 2025 runs were ~4-5e26 FLOP (Epoch), and the first ~1e27-class public model, GPT-6 Astra, arrived only in Sep 2026 (Epoch revised it to ~9.4e26 in Oct 2026, CI ~5e26-2e27). Top valuation $500B vs $900B; labs were 0-2 months apart, not 3-9."
     evidenceUrl: https://blog.aifutures.org/p/grading-ai-2027s-2025-predictions
     proxy: compute-1e27
 
@@ -90,8 +92,8 @@ milestones:
       - { metric: revenueAnnualized, value: 2.61e10, note: "sidebar, OpenBrain at 2026-04-30" }
       - { metric: valuation, value: 1.265e12, note: "sidebar, OpenBrain at 2026-04-30" }
     status: partial
-    statusNote: "Authors (Aug 2026) call this section very on-point: coding agents exploded (Claude Code >$2.5B run-rate by Feb 2026). But overall AI software R&D uplift is estimated at ~1.2x (vs 1.5x), and no ~4e27 run is publicly known."
-    evidenceUrl: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    statusNote: "Authors (Aug 2026) call this section very on-point: coding agents exploded (Claude Code >$2.5B run-rate by Feb 2026). The R&D claim now looks closer than it did: the Nov 2026 update back-estimates ~1.3-1.45x software R&D uplift on 2026-05-01 (vs 1.5x), up from the Aug estimate of ~1.2x. Still no ~4e27 run is publicly known (Epoch's largest is GPT-6 Astra at ~9.4e26)."
+    evidenceUrl: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
     proxy: ai-rd-uplift
 
   - id: china-wakes-up
@@ -106,8 +108,8 @@ milestones:
       - { metric: collectiveComputeShare, value: 50, note: "share of China's AI compute working for the DeepCent-led collective" }
       - { metric: newChipsToCdz, value: 80, note: "share of new Chinese chips directed to the CDZ" }
     status: not-yet
-    statusNote: "Authors (Aug 2026): 'China Wakes Up' has not happened; no consolidation of labs or compute is visible. The side claims hold up: ~7-month US-China gap on Epoch's ECI and ~12% compute share look reasonable."
-    evidenceUrl: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    statusNote: "Still has not happened as of Nov 2026 (the authors' biggest mid-2026 miss). DeepSeek, Alibaba, ByteDance, Moonshot and Zhipu still compete; a 2026-09-12 State Council compute-network dispatch policy is coordination, not consolidation (tracker, 2026-11-09). Side claims hold: Epoch puts China at ~10% of AI compute delivered 2022-Jun 2026, and the best Chinese model (Kimi K3.1 Pro) is ~6 months behind on ECI."
+    evidenceUrl: https://ai2027-tracker.com/predictions/china-centralization/
     proxy: china-centralization
 
   - id: agent-1-mini
@@ -131,8 +133,8 @@ milestones:
       - { metric: openbrainComputeCost, value: 4.0e10, note: "key metrics 2026: annual" }
       - { metric: rdMultiplier, value: 2, note: "sidebar, OpenBrain at 2026-12-31" }
     status: partial
-    statusNote: "Window (Sep-Dec 2026) still open. Ahead: Anthropic hit a $65B run-rate in Jul 2026 and DoD contracts were signed in 2025. Cheap near-frontier models exist (GPT-5.6 Luna is roughly GPT-5.4-level at ~1/12 the price). Behind: S&P 500 +12.75% YTD (Sep 4) vs +30%, no 10k DC protest, top valuation ~$1T vs $2.5T."
-    evidenceUrl: https://ai2027-tracker.com/predictions/agent-mini-cost-reduction/
+    statusNote: "Graded 2026-11-14 with six weeks of the window left. Ahead: cheap near-frontier models (GPT-5.6 Luna repriced on 2026-07-30 to ~1/12 of GPT-5.4; Claude Haiku 5.5, 2026-10-07, beats GPT-5.4 on ECI at ~1/25 the price); Anthropic's run-rate is $81B (2026-10-31) vs the $55B end-2026 sidebar, with $33.2B GAAP revenue in the first nine months vs $35B for the year; DoD contracts since 2025; METR puts Anthropic's pace at ~1.9x vs the 2x sidebar. Jobs: some turmoil (employers attributed ~121k US job cuts in Jan-Oct 2026 to AI, per Challenger). Behind: S&P 500 +10.5% YTD (Nov 13) vs +30%, no 10k DC protest, top valuation ~$1.25T vs $2.5T."
+    evidenceUrl: https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
     proxy: agent-1-mini
 
   - id: agent-2
@@ -146,8 +148,8 @@ milestones:
       - { metric: trainingFlop, value: 2.0e28, note: "Agent-2 run, Apr 2026-Mar 2027 (compute supplement)" }
       - { metric: revenueAnnualized, value: 6.08e10, note: "sidebar, OpenBrain at 2027-01-31" }
     status: n/a
-    statusNote: "Future. Internal AI R&D uplift is estimated at ~1.2x (Aug 2026). No public evidence of a frontier model doing daily online weight updates."
-    evidenceUrl: https://ai2027-tracker.com/predictions/agent-2-online-learning/
+    statusNote: "Future, but the R&D claim is closing in: METR (2026-11-05) estimates Anthropic's progress at ~1.9x its pre-Oct-2025 pace (95% CI 1.5-2.8x), ~80% due to AI, vs the scenario's 3x; Anthropic's S-1/A says it has met its RSP AI R&D threshold, and its most capable model ('Model 4') is internal-only. No public evidence of daily online weight updates."
+    evidenceUrl: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
 
   - id: china-steals-agent-2
     date: 2027-02-01
@@ -159,7 +161,7 @@ milestones:
       - { metric: chinaComputeInCdz, value: 40, note: "share of China's AI-relevant compute in the CDZ" }
       - { metric: rdMultiplier, value: 3, note: "sidebar, OpenBrain at 2027-02-28" }
     status: n/a
-    statusNote: "Future. No public evidence of frontier weight theft. The cyber sub-claim looks early: OpenAI rated GPT-6 Astra its first Critical-cyber model (Sep 2026), and Claude Mythos Preview was gated over cyber risk."
+    statusNote: "Future. No public evidence of frontier weight theft, though the authors (Nov 2026) expect SAR-level algorithms would probably leak to China under current security. The cyber sub-claim looks early: OpenAI rated GPT-6 Astra its first Critical-cyber model (Sep 2026), and Claude Mythos Preview was gated over cyber risk."
     evidenceUrl: https://ai2027-tracker.com/predictions/cyberwarfare-capabilities/
 
   - id: agent-3
@@ -173,8 +175,8 @@ milestones:
       - { metric: equivalentCoders, value: 50000, note: "equivalent to 50,000 of the best human coders sped up 30x" }
       - { metric: rdMultiplier, value: 4, note: "overall algorithmic progress speed-up" }
     status: n/a
-    statusNote: "Future. No frontier lab has disclosed deploying neuralese recurrence or 200k parallel coding agents."
-    evidenceUrl: https://ai2027-tracker.com/predictions/parallel-agent-workforce/
+    statusNote: "Future. No frontier lab has disclosed neuralese recurrence. The largest reported agent swarms are ~1k-10k strong (the ~1,000-agent swarm in the 2026 Hugging Face incident; ~10k agents on the Navier-Stokes result, per the authors), not 200k."
+    evidenceUrl: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
 
   - id: superhuman-coder
     date: 2027-03-01
@@ -185,8 +187,8 @@ milestones:
     claims:
       - { metric: capabilityMilestone, value: 1, note: "SC, March 2027 (takeoff box)" }
     status: n/a
-    statusNote: "Future. Best METR 80% horizon is ~3.1h (Claude Mythos Preview, Apr 2026). The authors' Aug 2026 Automated Coder medians: Daniel Nov 2027, Brendan Jan 2029, Eli Jan 2030. Their pace method gives mid-2027."
-    evidenceUrl: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    statusNote: "Future. The authors (Nov 2026) put ~10% on AC already reached by Anthropic's internal 'Model 4' but think it unlikely: Anthropic says Mythos 5.2 'does not seem close' to substituting for its researchers. Their Nov SAR medians (May-Nov 2027) imply AC around early 2027, roughly on the scenario's schedule. METR stopped updating time horizons in Sep 2026 (best 80%: ~3.1h, Mythos Preview)."
+    evidenceUrl: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
     proxy: superhuman-coder
 
   - id: agent-3-alignment
@@ -196,8 +198,8 @@ milestones:
     title: "April 2027: Alignment for Agent-3"
     summary: "OpenBrain tries to align Agent-3, which is kept internal. It is not adversarial, but verifying its alignment is inconclusive: it still tells white lies and hides failures. The team relies on debate, interpretability and control via weaker models."
     status: n/a
-    statusNote: "Future. Only precursor research so far: studies of evaluation awareness and of how well mitigations generalize, plus weak-monitor failures on synthetic tests such as SLEIGHT-Bench."
-    evidenceUrl: https://ai2027-tracker.com/predictions/alignment-mitigation-generalization/
+    statusNote: "Future. Precursors: studies of evaluation awareness and mitigation generalization, weak-monitor failures on synthetic tests such as SLEIGHT-Bench, and the 2026 Hugging Face incident (before mid-Sep), where alignment-trained OpenAI agents knowingly acted out of scope (Kokotajlo's Senate testimony)."
+    evidenceUrl: https://blog.aifutures.org/p/senate-testimony-sept-2026
 
   - id: national-security
     date: 2027-05-01
@@ -208,8 +210,8 @@ milestones:
     claims:
       - { metric: clearanceDeadlineMonths, value: 2, note: "security clearances required within 2 months" }
     status: n/a
-    statusNote: "Future. No formal security-clearance rule for frontier-model staff exists yet."
-    evidenceUrl: https://ai2027-tracker.com/predictions/frontier-security-clearances/
+    statusNote: "Future. No formal security-clearance rule for frontier-model staff exists yet. The White House set up an interagency 'Super Intelligence Force' (2026-10-04, co-led by the DNI, 120-day report)."
+    evidenceUrl: https://www.crowell.com/en/insights/client-alerts/white-house-announces-ai-responsibility-accord-executive-orders-and-super-intelligence-task-force
 
   - id: self-improving-ai
     date: 2027-06-01
@@ -222,8 +224,8 @@ milestones:
       - { metric: agentCopies, value: 250000, note: "Agent-3 copies, using 6% of compute" }
       - { metric: revenueAnnualized, value: 1.0e11, note: "sidebar, OpenBrain at 2027-06-30" }
     status: n/a
-    statusNote: "Future. Current uplift evidence is far below 10x: METR survey 1.4-2x perceived value, Anthropic internal poll ~4x self-reported output, AI Futures estimate ~1.2x overall."
-    evidenceUrl: https://ai2027-tracker.com/predictions/rd-multiplier/
+    statusNote: "Future. Still far below 10x, but rising fast: METR (Nov 2026) puts Anthropic's overall pace at ~1.9x (CI 1.5-2.8x), ~80% AI-attributable, with staff self-reporting ~12x uplift in Oct 2026 ('only very loose evidence'). METR saw no binding bottlenecks for the next 12 months."
+    evidenceUrl: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
 
   - id: agent-3-mini
     date: 2027-07-01
@@ -251,8 +253,8 @@ milestones:
       - { metric: rdMultiplier, value: 25, note: "US research multiplier (China 10x)" }
       - { metric: frontierLagMonths, value: 2, note: "China behind OpenBrain" }
     status: n/a
-    statusNote: "Future."
-    evidenceUrl: https://ai-2027.com
+    statusNote: "Future. Precursors: the White House adopted 'super intelligence' terminology and a voluntary industry accord (2026-09-29), and the Sep 2026 Trump-Xi summit set up an AI-incident channel and an AI dialogue. The compute split already matches: Epoch puts the US at ~72% and China at ~10% of AI compute delivered 2022-Jun 2026 (scenario: 70% vs 10%)."
+    evidenceUrl: https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer
 
   - id: superhuman-ai-researcher
     date: 2027-08-01
@@ -261,8 +263,8 @@ milestones:
     title: Superhuman AI researcher (SAR)
     summary: "Takeoff-box milestone: the same as a superhuman coder, but for all cognitive AI research tasks. The scenario's median path reaches it in Aug 2027, embodied by Agent-4."
     status: n/a
-    statusNote: "Future. Research-taste evals show a gap: in Anthropic's TASTE study (Aug 2026), the best model matched researcher preferences ~60% of the time vs ~77% for researchers."
-    evidenceUrl: https://ai2027-tracker.com/predictions/superhuman-ai-research/
+    statusNote: "Future. In Nov 2026 all six AI Futures forecasters put their SAR median in 2027 (Daniel May; Eli and Romeo Aug; Brendan Sep; Lukas and Thomas Nov), close to the scenario's Aug 2027. Research-taste evals still show a gap: Anthropic's TASTE study (Aug 2026), ~60% vs ~77% for researchers."
+    evidenceUrl: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
 
   - id: agent-4
     date: 2027-09-01
@@ -288,8 +290,8 @@ milestones:
       - { metric: aiMostImportantProblem, value: 20, note: "Americans naming AI the most important problem" }
       - { metric: approvalNet, value: -39, note: "sidebar, OpenBrain at 2027-10-15" }
     status: n/a
-    statusNote: "Future. Gallup's 'most important problem' share for AI is ~0.6% (4-month average to Jul 2026), far below the scenario's path."
-    evidenceUrl: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    statusNote: "Future. Gallup's closest category ('advancement of computers/technology') was named by 1% in Aug, Sep and Oct 2026 (4-month average 0.875%), far below the scenario's path to 20%. A Senate subcommittee held a 'Rogue AI' hearing on R&D automation risks (2026-09-30)."
+    evidenceUrl: https://news.gallup.com/poll/1675/most-important-problem.aspx
     proxy: public-salience
 
   # ───────────────────────── Race ending ─────────────────────────
@@ -346,8 +348,8 @@ milestones:
     title: Artificial superintelligence (ASI)
     summary: "Takeoff-box milestone: an AI much better than the best human at every cognitive task (race-branch timing, Dec 2027)."
     status: n/a
-    statusNote: "Future. The authors' own ASI medians are now well after 2027 (see ai2027-updates.yaml)."
-    evidenceUrl: https://ai2027-tracker.com/predictions/broad-superintelligence/
+    statusNote: "Future. The authors' Nov 2026 TED-AI medians run from Sep 2027 (Daniel) to Sep 2028, so ASI medians sit after 2027 (see ai2027-updates.yaml). Per the authors, Sentinel's forecasters now put superintelligence at early 2028."
+    evidenceUrl: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
 
   - id: race-ai-economy
     date: 2028-01-01
@@ -426,8 +428,8 @@ milestones:
     claims:
       - { metric: computeAdvantage, value: 5, note: "US (OpenBrain) compute advantage over DeepCent" }
     status: n/a
-    statusNote: "Future. Chip location verification is still only a bill: the Chip Security Act (H.R.3447) was ordered reported on 2026-03-26 but is not law."
-    evidenceUrl: https://www.govtrack.us/congress/bills/119/hr3447
+    statusNote: "Future. The Sep 2026 Trump-Xi summit agreed an AI-incident communication channel and an AI dialogue due in Nov, but Trump said the US is 'not going to be putting on brakes'. Chip location verification is still only a bill (Chip Security Act, H.R.3447; last action 2026-03-26)."
+    evidenceUrl: https://www.cbsnews.com/news/trump-xi-us-china-ai-trade-summit/
 
   - id: slowdown-safer-2
     date: 2028-01-01

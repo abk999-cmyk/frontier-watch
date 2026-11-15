@@ -1,15 +1,16 @@
 # Longevity Escape Velocity (LEV): forecasts, milestones, the "top-to-bottom" LEV chart, and life-expectancy data.
-# Researched 2026-09-24. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
+# Researched 2026-09-24; forecasts, Manifold and annotations refreshed 2026-11-14. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
 #
 # Format
 #   lastChecked            date of the last verification pass
 #   definition             { text, url }
 #   forecasts
 #     metaculus            one date question: { id, url, title, question, scale, api, communityMedian, history[], note }
-#       communityMedian    { asOf, forecasters, q1, median, q3 }   recency-weighted Community Prediction (the site default)
-#       history[]          { date, forecasters, q1, median, q3, q3AtUpperBound? }   sampled ~6-monthly from the full series;
-#                          date = start of that aggregation window. q3AtUpperBound: true means the upper quartile sits
-#                          at/above the 2200-01-01 range max (open upper bound).
+#       communityMedian    { asOf, windowStart?, forecasters, q1, median, q3 }   recency-weighted Community Prediction (the site default)
+#       history[]          { date, forecasters, q1, median, q3, q3AtUpperBound?, windowStart? }   sampled ~6-monthly from the full series;
+#                          date = start of that aggregation window, except a point dated the day it was read, which gives the
+#                          window start in windowStart. q3AtUpperBound: true means the upper quartile sits at/above the
+#                          2200-01-01 range max (open upper bound).
 #     manifold[]           { id, question, url, probability (0-100), bettors, asOf, closes, resolved, resolution?, note? }
 #     named[]              { id, who, statedOn, datePrecision?, claim, levYear? | levYearRange? [lo, hi], probability? (0-100), url, sources? }
 #   annotations[]          { id, date, datePrecision?, category, title, summary, url, sources? }
@@ -22,7 +23,7 @@
 #
 # Probabilities are 0-100. Dates are ISO; month-only dates use the 1st with datePrecision: month.
 
-lastChecked: 2026-09-24
+lastChecked: 2026-11-14
 
 definition:
   text: >-
@@ -46,13 +47,14 @@ forecasts:
         Both endpoints return 403 "The API is only available to authenticated users. Please create an account and use
         your API token". The HTML page is behind a Cloudflare challenge for curl (403); in a real browser the full
         aggregation history is embedded in the page's Next.js payload (aggregations.recency_weighted.history, values are
-        0-1 positions on the linear date scale). Values below were read that way on 2026-09-24.
+        0-1 positions on the linear date scale). Values below were read that way on 2026-09-24 and 2026-11-14.
     communityMedian:
-      asOf: 2026-09-17
-      forecasters: 149
-      q1: 2038-05-13
-      median: 2053-05-03
-      q3: 2110-07-13
+      asOf: 2026-11-14
+      windowStart: 2026-10-18
+      forecasters: 147
+      q1: 2038-10-25
+      median: 2053-11-22
+      q3: 2096-08-09
     history:
       - { date: 2021-03-26, forecasters: 22, q1: 2050-12-07, median: 2083-04-06, q3: 2129-07-01 }
       - { date: 2021-09-20, forecasters: 44, q1: 2057-08-03, median: 2098-07-14, q3: 2200-01-01, q3AtUpperBound: true }
@@ -68,9 +70,12 @@ forecasts:
       - { date: 2026-01-12, forecasters: 141, q1: 2039-06-04, median: 2055-03-05, q3: 2114-06-18 }
       - { date: 2026-06-14, forecasters: 147, q1: 2039-03-10, median: 2055-04-05, q3: 2122-05-12 }
       - { date: 2026-09-17, forecasters: 149, q1: 2038-05-13, median: 2053-05-03, q3: 2110-07-13 }
+      - { date: 2026-11-14, forecasters: 147, q1: 2038-10-25, median: 2053-11-22, q3: 2096-08-09, windowStart: 2026-10-18 }
     note: >-
-      204 aggregation points exist (2021-03-21 to 2026-09-17). The median fell from ~2083 (Mar 2021) to its lowest,
-      2049-12-26 (Mar 2025), then drifted back to 2053-2059 through 2026. The legacy "Metaculus Prediction" stopped
+      On 2026-11-14 the page served 197 aggregation points (2021-03-21 to 2026-10-18; 204 were counted on
+      2026-09-24). The median fell from ~2083 (Mar 2021) to its lowest, 2049-12-26 (Mar 2025), then drifted back to
+      2052-2059 through 2026; it dipped to 2052-04-13 in early Oct 2026. The current window (from 2026-10-18) has 147
+      forecasters; the page header shows "Nov 2053 (Oct 2038 - 2096)" and 150 forecasters in total. The legacy "Metaculus Prediction" stopped
       updating on 2024-10-07 (137 forecasters; median 2039-07-19, IQR 2030-02-16 to 2133-06-20).
 
   manifold:
@@ -79,7 +84,7 @@ forecasts:
       url: https://manifold.markets/Jack1/longevity-escape-velocity-before-20
       probability: 10.6
       bettors: 8
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2029-12-31
       resolved: false
     - id: CAU6a6z6X13Qj8Lumji4
@@ -87,25 +92,25 @@ forecasts:
       url: https://manifold.markets/AutopoieticErgodicity/life-extension-velocity-lev-where-f
       probability: 33.8
       bettors: 13
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2037-01-01
       resolved: false
       note: Last trade 2025-06-01; thin market.
     - id: WAT0LR6n1qtctjE8U1Gr
       question: Will we find a way to live forever, i.e. reverse aging and achieve biological immortality by 2046?
       url: https://manifold.markets/BB/will-we-find-a-way-to-live-forever
-      probability: 26.9
-      bettors: 92
-      asOf: 2026-09-24
+      probability: 29.1
+      bettors: 96
+      asOf: 2026-11-14
       closes: 2047-01-01
       resolved: false
-      note: The most-traded LEV-adjacent market found (volume ~18.7k mana).
+      note: The most-traded LEV-adjacent market found (volume ~18.9k mana; 26.9 on 2026-09-24).
     - id: KTGxAy4pjUYVDytAGJe6
       question: Will human life expectancy eventually increase more than a year every year.
       url: https://manifold.markets/Lazy/will-human-life-expectancy-eventual
       probability: 47.0
       bettors: 11
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 3000-01-01
       resolved: false
     - id: 2zAySZAng2
@@ -113,7 +118,7 @@ forecasts:
       url: https://manifold.markets/programjames/will-aging-be-solved-by-eoy-2035
       probability: 6.0
       bettors: 9
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2035-12-31
       resolved: false
     - id: l03UrsByQ3ff6JeIuC8s
@@ -121,14 +126,14 @@ forecasts:
       url: https://manifold.markets/MinhTruong/will-there-be-a-solution-to-aging-b
       probability: 60.4
       bettors: 45
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2100-01-01
       resolved: false
     - id: 9J5xvjSeArzihkJReqrm
       question: What will be true about AGI and longevity in 2040? (multiple choice)
       url: https://manifold.markets/OlegEterevsky/what-will-be-true-about-agi-and-lon
       bettors: 46
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2040-01-02
       resolved: false
       note: >-
@@ -139,7 +144,7 @@ forecasts:
       url: https://manifold.markets/AllisonDuettmann/will-one-person-currently-alive-rea
       probability: 47.8
       bettors: 51
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2024-11-23
       resolved: false
       note: Closed to trading on 2024-11-23 and never resolved, so the number is frozen.
@@ -147,7 +152,7 @@ forecasts:
       question: Will the Robust Mouse Rejuvenation Study by the LEVF succeed in increasing mouse lifespan 12 months?
       url: https://manifold.markets/justifieduseofFallibilism/will-the-robust-mouse-rejuvenation
       bettors: 29
-      asOf: 2026-09-24
+      asOf: 2026-11-14
       closes: 2025-06-06
       resolved: true
       resolution: "NO"
@@ -215,6 +220,8 @@ forecasts:
       url: https://news.harvard.edu/gazette/story/2023/01/has-first-person-to-live-to-be-150-been-born/
     # de Grey's most recent quantified LEV estimate found is the 2022 one. No newer dated statement could be verified
     # in this pass (web-search budget exhausted); LEVF's 2025-2026 posts discuss RMR timing, not a LEV year.
+    # 2026-11-14: no new named LEV year or probability found for 2026 (search was partial; the only 2026 item,
+    # Popular Mechanics 2026-04-29, restates Kurzweil's 2024 "2029").
 
 annotations:
   - id: alphafold2-casp14
@@ -347,8 +354,80 @@ annotations:
       drug discovered and designed end-to-end with generative AI to reach phase 3.
     url: https://clinicaltrials.gov/study/NCT07687459
     sources: [https://en.wikipedia.org/wiki/Rentosertib]
+  - id: claude-art-enzyme-discovery
+    date: 2026-09-23
+    category: ai-biology
+    title: Claude agents find a new reverse-transcriptase system with repeat arrays (ART)
+    summary: >-
+      About 950 Claude agents ran for 21 hours (210M tokens), surveyed over 200,000 reverse transcriptases, flagged
+      about 3,500 candidate systems and identified a new jumbo-phage system with a repeat array; humans wrote the
+      prompt and did the lab work.
+    url: https://www.anthropic.com/news/claude-discovers-novel-enzyme-system
+    sources: [https://doi.org/10.64898/2026.10.05.755809]
+  - id: speech-clock-sciadv
+    date: 2026-09-30
+    category: aging-biomarker
+    title: AI "speech clocks" estimate biological aging from voice (Science Advances)
+    summary: >-
+      Models trained on acoustic and linguistic features from 2,928 people in five Latin American countries give a
+      "speech age gap" that separates healthy controls from Alzheimer's and frontotemporal dementia and correlates
+      with p-Tau217 and epigenetic clocks.
+    url: https://doi.org/10.1126/sciadv.aef9864
+    sources: [https://www.nature.com/articles/d41586-026-03106-y]
+  - id: biohub-virtual-biology-1-8b
+    date: 2026-10-07
+    category: ai-biology
+    title: Nearly $2B Virtual Biology Initiative to build AI-ready cell data
+    summary: >-
+      Biohub ($500M), the US DOE (over $500M over 5 years), NIH datasets (over $500M of prior investment) and Google
+      DeepMind, Isomorphic and Meta ($300M together) commit about $1.8B to open data for "virtual cell" models.
+    url: https://www.newswise.com/doescience/international-cross-sector-collaboration-commits-nearly-2-billion-to-build-foundational-data-for-ai-models-to-predict-and-treat-disease
+  - id: er-100-first-in-human-data
+    date: 2026-10-08
+    category: rejuvenation-study
+    title: First human data for partial epigenetic reprogramming (Life Biosciences ER-100)
+    summary: >-
+      Three glaucoma patients got intravitreal OSK gene therapy with 8 weeks of doxycycline, with no dose-limiting
+      toxicities or serious adverse events through day 56. In 2 of 3, at least 28% of visual-field points improved by
+      more than 4 dB, and the trial escalates to dose level 2.
+    url: https://www.lifebiosciences.com/life-biosciences-announces-first-in-human-data-from-ongoing-phase-1-trial-evaluating-er-100-in-optic-neuropathies/
+    sources: [https://clinicaltrials.gov/study/NCT07290244]
+  - id: srsf1-nature-aging
+    date: 2026-10-14
+    category: rejuvenation-study
+    title: ML transcriptomic-age screen finds SRSF1 as a rejuvenation factor (Nature Aging)
+    summary: >-
+      A cDNA screen scored with an interpretable transcriptomic age predictor (Church lab and others) found the
+      splicing factor SRSF1. In aged mice, inducible SRSF1 cut frailty progression by 44% and was associated with 14%
+      longer median lifespan (n = 9-10 per group).
+    url: https://doi.org/10.1038/s43587-026-01234-8
+  - id: iambic-iam1363-esmo-2026
+    date: 2026-10-23
+    category: ai-drug
+    title: Iambic's AI-discovered HER2 inhibitor IAM1363 shows responses (ESMO 2026)
+    summary: >-
+      Of 122 patients treated, 36% (19/53) with HER2 alterations had partial responses at 960 mg once daily or higher,
+      and 41% (9/22) had intracranial partial responses (data cutoff Aug 31).
+    url: https://www.iambic.ai/post/iambic-presents-updated-iam1363-clinical-data-at-esmo-2026
+  - id: ism6331-esmo-2026
+    date: 2026-10-25
+    category: ai-drug
+    title: Insilico's generative-AI TEAD inhibitor ISM6331 first human data (ESMO 2026)
+    summary: >-
+      In heavily pretreated mesothelioma, 4 of 22 patients (18.2%) responded across 30-130 mg with 68.2% disease
+      control; at 130 mg the response rate was 40% (2 of 5). No dose-limiting toxicities.
+    url: https://insilico.com/news/pr8951ba20602e4375b723-insilico-medicine-reports-40-orr-at-130-mg-for-pan-tead-inhibitor-ism6331-designed-using-generative
+    sources: [https://www.drugdiscoverytrends.com/insilicos-ai-designed-tead-inhibitor-shrank-tumors-in-4-of-22-mesothelioma-patients-randomized-phase-2a-planned-for-2027/]
+  - id: alphagenome-2
+    date: 2026-11-11
+    category: ai-biology
+    title: DeepMind AlphaGenome 2 predicts variant effects per cell type
+    summary: >-
+      Trained on over 107M single-cell profiles across 68 tissues. On the TenK10K benchmark it found 30% of causal
+      variants (vs 16% for the previous best) and 43% of directional gene effects (vs 23%).
+    url: https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/
   # First AI-designed drug APPROVAL: none found. openFDA drugs@FDA returned "No matches found" for rentosertib and
-  # zasocitinib on 2026-09-24: https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
+  # zasocitinib on 2026-09-24 and again on 2026-11-14: https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
 
 topToBottomCurve:
   bestGuess: degrey-2004-escape-velocity-figure

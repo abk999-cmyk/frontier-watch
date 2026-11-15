@@ -66,3 +66,34 @@ Pattern:
 4. Render a filter row (wrapping flex, `gap-2`) with `ActiveFilters` under it, showing the result count.
 5. Every filter must be clearable from its pill.
 6. Empty result → an honest empty state with a "Clear filters" button.
+
+## Performance rules (Nov 2026 pass, binding)
+Abhinav wants the site "super fast and smooth", especially on phones. Keep these:
+
+**Initial load stays light**
+- No three.js, ECharts or motion in the initial bundle (`index-*.js` is ~71 KB gzipped; check with `vite build`).
+- The header ticker reads only `summary.json` (built in `scripts/build-data.ts`). Never call `useScores`/`useTrends`/`useAlan` from the header or app shell.
+- The model drawer loads on first open.
+
+**3D**
+- Every WebGL scene goes through `src/components/three/Lazy3D.tsx`. It mounts near the viewport during idle time, and the render loop pauses (`frameloop="never"`) when off screen or when the tab is hidden.
+- Use `DPR` and `LOW_POWER` from `src/lib/perf.ts`.
+- On `LOW_POWER` (touch-first, ≤4 cores, ≤4 GB RAM or Data Saver):
+  - no post-processing, no MSAA
+  - the AGI orb is the SVG `GaugeSvg`
+  - the ASI checklist defaults to the grid
+  - the 3D capability space loads on tap
+
+**Charts:** always use `src/charts/EChart.tsx`.
+- ECharts loads as its own chunk and each chart initialises when it comes within ~400px of the viewport.
+- ECharts clears its container, so never render React children inside the chart div.
+
+**Effects**
+- No `backdrop-filter` on panels or other large surfaces. Re-blurring over a fixed background on every scroll frame was the main jank source.
+- Touch devices get no backdrop blur at all (CSS media query in `theme.css`).
+- The starfield is a 2D canvas painted once.
+- Animate only `transform`/`opacity`; no `filter` animations.
+
+**Big lists and grids:** window them. The benchmark matrix renders only on-screen rows and columns (`src/tabs/bench/virtual.ts`). Feeds paginate.
+
+**Data:** JSON URLs carry `?v=<build id>` and are cached as immutable (`vercel.json`). `prefetchTab()` starts a tab's code and data on hover, touch or focus of its button.

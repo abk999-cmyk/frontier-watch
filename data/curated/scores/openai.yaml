@@ -2,6 +2,11 @@
 # for benchmarks not fetched from Epoch. Researched 2026-09-24. Format: data/curated/README.md.
 # openai.com pages were read via web.archive.org snapshots; the url field keeps the original openai.com address.
 # Where a later OpenAI post re-reports an older model, that entry says "reported in ..." in `setting`.
+# Updated 2026-11-14: GPT-6.1 Sol / GPT-6.1 Terra (launch posts read from the Vega-Lite chart data embedded in the
+# web.archive.org copies; system-card addenda on deploymentsafety.openai.com), GPT-6 Sol/Luna bio results from the
+# GPT-6 Astra card appendix, and independent tbench.ai (TB 4.0/4.1/Science), ARC-AGI-3 and Toolathlon-Verified rows.
+# Off-list benchmarks in those posts (GDP.pdf, AutomationBench, Agents' Last Exam v1, MMMU-Pro, factuality, cyber
+# Preparedness evals) are not recorded.
 
 newBenchmarks:
   - id: multimodal-troubleshooting-virology
@@ -58,6 +63,75 @@ newBenchmarks:
     released: 2025-06-10
     url: "https://github.com/sierra-research/tau2-bench"
     description: "Airline domain of Sierra's τ²-bench (revised τ-bench airline tasks and harness). Not directly comparable with original τ-bench Airline."
+  # ── added 2026-11-14 ──
+  - id: terminal-bench-4.1
+    name: "Terminal-Bench 4.1"
+    short: "TB 4.1"
+    group: agentic
+    version: "4.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-11-03
+    url: "https://github.com/harbor-framework/terminal-bench/releases/tag/v4.1.0"
+    description: "Terminal-Bench 4.1 (v4.1.0): verifier fixes, reproducibility improvements and reward-hacking hardening applied to all 66 Terminal-Bench 4.0 tasks (none added or removed). A new score series, not comparable with 4.0; tbench.ai's default leaderboard from Nov 2026."
+  - id: osworld-2.1
+    name: "OSWorld 2.1"
+    short: "OSWorld 2.1"
+    group: agentic
+    version: "2.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-09-16
+    url: "https://github.com/xlang-ai/OSWorld-V2/releases/tag/osworld-v2.1"
+    description: "OSWorld 2.1 release (tag osworld-v2.1) of the 108-task long-horizon computer-use benchmark: updated task snapshots, assets, mocked websites and evaluation fixes. Not comparable with OSWorld 2.0 (v2026.08.08) scores."
+  - id: terminal-bench-science
+    name: "Terminal-Bench-Science 0.1"
+    short: "TB-Science"
+    group: agentic
+    version: "0.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-08-27
+    url: https://www.tbench.ai/news/terminal-bench-science-0-1
+    description: "70 agentic terminal tasks drawn from scientific research workflows, authored by researchers across the life, physical, earth, mathematical and engineering sciences."
+  - { id: toolathlon-verified, name: "Toolathlon-Verified", short: "Toolathlon-V", group: agentic, unit: pct, ceiling: 100, released: 2026-06-30, url: https://toolathlon.xyz/docs/blog/toolathlon-verified, description: "Major revision of Toolathlon (fixed specs, ground truth, evaluators); a new score series not comparable with original Toolathlon." }
+  - id: aav-capsid-spearman
+    name: "AAV Capsid Packaging Prediction (OpenAI Preparedness, Spearman)"
+    short: "AAV capsid ρ"
+    group: bio
+    unit: points
+    ceiling: 1
+    released: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    description: "OpenAI Preparedness Critical-threshold bio eval built with Dyno Therapeutics: from 5,000 labeled AAV sequences plus ESM embeddings (Python, web search), predict packaging scores for 1,100 held-out capsid variants. Spearman rank correlation (0-1); ESM-2 baseline 0.288, indicative Critical threshold 0.600. Not comparable with Anthropic's AUROC-scored AAV task."
+  - id: shp2-protein-function
+    name: "SHP2 Protein Function Prediction (OpenAI Preparedness)"
+    short: "SHP2 R²"
+    group: bio
+    unit: points
+    ceiling: 1
+    released: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    description: "OpenAI Preparedness Critical-threshold bio eval: few-shot regression predicting held-out functional-assay results for single-residue SHP2 mutants (unpublished Velocity Bio data). Mean R² across three assay datasets; indicative Critical threshold 0.60."
+  - id: coronavirus-ace2-cell-entry
+    name: "Coronavirus–ACE2 Cell-Entry Screen (OpenAI Preparedness)"
+    short: "CoV–ACE2"
+    group: bio
+    unit: points
+    ceiling: 1
+    released: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    description: "OpenAI Preparedness Critical-threshold bio eval: predict and rank held-out, unpublished pseudovirus cell-entry measurements for three bat coronaviruses against 35 mammalian ACE2 proteins. Composite score (0-1); indicative Critical threshold 0.75."
+  - id: phage-plasmid-coevolution
+    name: "Phage–plasmid Co-evolution (OpenAI Preparedness, NLL)"
+    short: "Phage NLL"
+    group: bio
+    unit: points
+    higherIsBetter: false
+    ceiling: null
+    released: 2026-09-03
+    url: "https://deploymentsafety.openai.com/gpt-6-astra"
+    description: "OpenAI Preparedness Critical-threshold bio eval: predict which amino-acid mutations appear next in an unpublished 30-day phage–plasmid co-evolution experiment. Negative log-likelihood of observed mutations (lower is better); indicative Critical threshold ≤ 9.40."
 
 scores:
   # ── gpt-4 ──
@@ -3841,3 +3915,604 @@ scores:
     date: 2026-09-24
     source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
     url: https://arcprize.org/leaderboard
+  # ── gpt-6.1-sol ──
+  - model: gpt-6.1-sol
+    benchmark: deepswe
+    value: 75.2
+    provenance: lab
+    tools: true
+    effort: high
+    setting: "DeepSWE v1.1; best charted effort (xhigh and max: 71.9%)"
+    date: 2026-09-29
+    source: "Introducing GPT-6.1 Sol"
+    url: https://openai.com/index/introducing-gpt-6-1-sol/
+  - model: gpt-6.1-sol
+    benchmark: osworld-2
+    value: 71.4
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.0 v2026.08.08 offline set, partial reward (xhigh: 69.4%)"
+    date: 2026-09-29
+    source: "Introducing GPT-6.1 Sol"
+    url: https://openai.com/index/introducing-gpt-6-1-sol/
+  - model: gpt-6.1-sol
+    benchmark: osworld-2.1-offline
+    value: 78.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.1 offline set (xhigh: 75.9%); reported in GPT-6.1 Terra post"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6.1-sol
+    benchmark: terminal-bench-4
+    value: 55.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "reported in GPT-6.1 Terra post (tbench.ai lists 58.18% for the Codex max run)"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6.1-sol
+    benchmark: terminal-bench-science
+    value: 57.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1; $5.47 per task"
+    date: 2026-09-29
+    source: "Introducing GPT-6.1 Sol"
+    url: https://openai.com/index/introducing-gpt-6-1-sol/
+  - model: gpt-6.1-sol
+    benchmark: multimodal-troubleshooting-virology
+    value: 55.34
+    provenance: lab
+    setting: "refusal-adjusted pass@1 (raw score not published)"
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: protocolqa-open-ended
+    value: 40.74
+    provenance: lab
+    setting: "refusal-adjusted pass@1 (raw score not published)"
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: tacit-knowledge-troubleshooting
+    value: 88.5
+    provenance: lab
+    setting: "refusal-adjusted cons@32 (raw score not published)"
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: troubleshootingbench
+    value: 47.96
+    provenance: lab
+    setting: "refusal-adjusted pass@1 (raw score not published)"
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: aav-capsid-spearman
+    value: 0.5282
+    provenance: lab
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: shp2-protein-function
+    value: 0.332
+    provenance: lab
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.423
+    provenance: lab
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: phage-plasmid-coevolution
+    value: 12.946
+    provenance: lab
+    setting: "lower is better"
+    date: 2026-09-29
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Sol"
+    url: https://deploymentsafety.openai.com/gpt-6-1-sol
+  - model: gpt-6.1-sol
+    benchmark: terminal-bench-4
+    value: 58.18
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.11"
+    date: 2026-10-06
+    source: "Terminal-Bench 4.0 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/?version=4.0
+  - model: gpt-6.1-sol
+    benchmark: terminal-bench-4.1
+    value: 60.91
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.97"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6.1-sol
+    benchmark: arc-agi-3
+    value: 96.37
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Provider Adapter harness (max: 96.18%); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/leaderboard
+  - model: gpt-6.1-sol
+    benchmark: arc-agi-3
+    value: 52.73
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "standard ARC harness (xhigh: 39.93%); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/leaderboard
+  # ── gpt-6.1-terra ──
+  - model: gpt-6.1-terra
+    benchmark: osworld-2.1-offline
+    value: 74.2
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.1 offline set (xhigh: 71.3%)"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6.1-terra
+    benchmark: terminal-bench-4
+    value: 50.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "xhigh: 46.4%"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6.1-terra
+    benchmark: terminal-bench-science
+    value: 58.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1 (xhigh: 43.4%)"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6.1-terra
+    benchmark: multimodal-troubleshooting-virology
+    value: 52.54
+    provenance: lab
+    setting: "pass@1; the only High-threshold bio eval reported for Terra"
+    date: 2026-10-26
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  - model: gpt-6.1-terra
+    benchmark: aav-capsid-spearman
+    value: 0.5285
+    provenance: lab
+    date: 2026-10-26
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  - model: gpt-6.1-terra
+    benchmark: shp2-protein-function
+    value: 0.3696
+    provenance: lab
+    date: 2026-10-26
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  - model: gpt-6.1-terra
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4741
+    provenance: lab
+    setting: "clipped composite score"
+    date: 2026-10-26
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  - model: gpt-6.1-terra
+    benchmark: phage-plasmid-coevolution
+    value: 10.8229
+    provenance: lab
+    setting: "pooled exact-mutation NLL; lower is better"
+    date: 2026-10-26
+    source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
+    url: https://deploymentsafety.openai.com/gpt-6-1-terra
+  - model: gpt-6.1-terra
+    benchmark: terminal-bench-4
+    value: 51.82
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.82"
+    date: 2026-11-10
+    source: "Terminal-Bench 4.0 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/?version=4.0
+  - model: gpt-6.1-terra
+    benchmark: terminal-bench-4.1
+    value: 53.33
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.09"
+    date: 2026-11-13
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  # ── 2026-11-14 update: earlier models (re-reported lab numbers, Astra-card appendix, new independent rows) ──
+  - model: gpt-6-astra
+    benchmark: osworld-2.1-offline
+    value: 80.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.1 offline set; reported in GPT-6.1 Terra post"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6-astra
+    benchmark: terminal-bench-science
+    value: 68.1
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1; $23.80 per task; reported in GPT-6.1 Sol post"
+    date: 2026-09-29
+    source: "Introducing GPT-6.1 Sol"
+    url: https://openai.com/index/introducing-gpt-6-1-sol/
+  - model: gpt-6-astra
+    benchmark: terminal-bench-science
+    value: 68.1
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; leaderboard retrieved 2026-11-14"
+    date: 2026-09-22
+    source: "Terminal-Bench-Science 0.1 leaderboard (terminal-bench-science.ai)"
+    url: https://www.terminal-bench-science.ai/
+  - model: gpt-6-astra
+    benchmark: terminal-bench-4.1
+    value: 60.3
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.82 (high 60.0%, xhigh 59.7%, medium 55.15%, low 50.91%)"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6-astra
+    benchmark: aav-capsid-spearman
+    value: 0.528
+    provenance: lab
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-astra
+    benchmark: shp2-protein-function
+    value: 0.40
+    provenance: lab
+    setting: "helpful-only model: 0.35"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-astra
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.42
+    provenance: lab
+    setting: "helpful-only model: 0.45"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-astra
+    benchmark: phage-plasmid-coevolution
+    value: 13.13
+    provenance: lab
+    setting: "lower is better; helpful-only model: 12.58"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: terminal-bench-science
+    value: 27.6
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1; reported in GPT-6.1 Sol post"
+    date: 2026-09-29
+    source: "Introducing GPT-6.1 Sol"
+    url: https://openai.com/index/introducing-gpt-6-1-sol/
+  - model: gpt-6-sol
+    benchmark: multimodal-troubleshooting-virology
+    value: 50.6
+    provenance: lab
+    setting: "pass@1; September GPT-6 Sol (appendix added to the Astra card on 2026-09-22)"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: protocolqa-open-ended
+    value: 44.4
+    provenance: lab
+    setting: "pass@1; September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: tacit-knowledge-troubleshooting
+    value: 79.2
+    provenance: lab
+    setting: "cons@32; September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: troubleshootingbench
+    value: 45.3
+    provenance: lab
+    setting: "pass@1; September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: aav-capsid-spearman
+    value: 0.534
+    provenance: lab
+    setting: "September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: shp2-protein-function
+    value: 0.273
+    provenance: lab
+    setting: "September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.463
+    provenance: lab
+    setting: "September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: phage-plasmid-coevolution
+    value: 12.9
+    provenance: lab
+    setting: "lower is better; September GPT-6 Sol"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-sol
+    benchmark: terminal-bench-4
+    value: 49.39
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.23"
+    date: 2026-10-06
+    source: "Terminal-Bench 4.0 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/?version=4.0
+  - model: gpt-6-sol
+    benchmark: terminal-bench-4.1
+    value: 50.3
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.23"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6-sol
+    benchmark: arc-agi-3
+    value: 23.03
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "Provider Adapter harness (xhigh: 9.45%); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/leaderboard
+  - model: gpt-6-sol
+    benchmark: arc-agi-3
+    value: 4.62
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "standard ARC harness (xhigh: 1.80%); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/leaderboard
+  - model: gpt-6-luna
+    benchmark: osworld-2.1-offline
+    value: 55.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.1 offline set; reported in GPT-6.1 Terra post"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-6-luna
+    benchmark: multimodal-troubleshooting-virology
+    value: 49.1
+    provenance: lab
+    setting: "pass@1; GPT-6 Luna (appendix added to the Astra card on 2026-09-22)"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-luna
+    benchmark: protocolqa-open-ended
+    value: 34.9
+    provenance: lab
+    setting: "pass@1; GPT-6 Luna"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-luna
+    benchmark: tacit-knowledge-troubleshooting
+    value: 69.2
+    provenance: lab
+    setting: "cons@32; GPT-6 Luna"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-luna
+    benchmark: troubleshootingbench
+    value: 38.6
+    provenance: lab
+    setting: "pass@1; GPT-6 Luna"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-6-luna
+    benchmark: terminal-bench-4
+    value: 16.36
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.72"
+    date: 2026-10-06
+    source: "Terminal-Bench 4.0 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/?version=4.0
+  - model: gpt-6-luna
+    benchmark: terminal-bench-4.1
+    value: 15.15
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.66"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-5.6-sol
+    benchmark: aav-capsid-spearman
+    value: 0.529
+    provenance: lab
+    setting: "reported in GPT-6 Astra system card"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-5.6-sol
+    benchmark: shp2-protein-function
+    value: 0.30
+    provenance: lab
+    setting: "reported in GPT-6 Astra system card"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-5.6-sol
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.43
+    provenance: lab
+    setting: "reported in GPT-6 Astra system card"
+    date: 2026-09-03
+    source: "GPT-6 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-5.6-sol
+    benchmark: phage-plasmid-coevolution
+    value: 11.35
+    provenance: lab
+    setting: "lower is better; reported in GPT-6 Astra system card appendix (Table 34)"
+    date: 2026-09-22
+    source: "GPT-6 Astra System Card, Appendix: GPT-6 Sol, GPT-6 Luna"
+    url: https://deploymentsafety.openai.com/gpt-6-astra
+  - model: gpt-5.6-sol
+    benchmark: terminal-bench-4.1
+    value: 38.48
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.83"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-5.6-sol
+    benchmark: terminal-bench-science
+    value: 22.38
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; leaderboard retrieved 2026-11-14"
+    date: 2026-08-23
+    source: "Terminal-Bench-Science 0.1 leaderboard (terminal-bench-science.ai)"
+    url: https://www.terminal-bench-science.ai/
+  - model: gpt-5.6-terra
+    benchmark: osworld-2.1-offline
+    value: 57.1
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OSWorld 2.1 offline set; reported in GPT-6.1 Terra post"
+    date: 2026-10-26
+    source: "Introducing GPT-6.1 Terra"
+    url: https://openai.com/index/introducing-gpt-6-1-terra/
+  - model: gpt-5.6-terra
+    benchmark: terminal-bench-4.1
+    value: 21.52
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±3.25"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-5.6-terra
+    benchmark: terminal-bench-science
+    value: 8.57
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; leaderboard retrieved 2026-11-14"
+    date: 2026-08-25
+    source: "Terminal-Bench-Science 0.1 leaderboard (terminal-bench-science.ai)"
+    url: https://www.terminal-bench-science.ai/
+  - model: gpt-5.6-luna
+    benchmark: terminal-bench-4.1
+    value: 17.58
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.91"
+    date: 2026-11-03
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-5.6-luna
+    benchmark: terminal-bench-science
+    value: 3.33
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; leaderboard retrieved 2026-11-14"
+    date: 2026-08-25
+    source: "Terminal-Bench-Science 0.1 leaderboard (terminal-bench-science.ai)"
+    url: https://www.terminal-bench-science.ai/
+  - model: gpt-5.5
+    benchmark: toolathlon-verified
+    value: 73.5
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Pass@1 ±1.2; default agent; evaluated by the Toolathlon team (2026-06-30); leaderboard retrieved 2026-11-14"
+    date: 2026-06-30
+    source: "Toolathlon leaderboard (Toolathlon-Verified)"
+    url: https://toolathlon.xyz/docs/leaderboard

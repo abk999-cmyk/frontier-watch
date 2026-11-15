@@ -7,6 +7,7 @@ import type { LabGroup } from '../../../shared/types.ts';
 import { monthYear } from '../../lib/format.ts';
 import { LAB_META } from '../../lib/labs.ts';
 import { useTokens, type Tokens } from '../../lib/tokens.ts';
+import { DPR, LOW_POWER } from '../../lib/perf.ts';
 import { openModel } from '../../lib/ui-state.ts';
 
 /**
@@ -605,10 +606,10 @@ export default function CapabilitySpace({ points, xAxis, yAxis, zAxis, zLabel, t
   return (
     <div className="absolute inset-0" onPointerDown={() => setEngaged(true)} onPointerLeave={() => setEngaged(false)}>
       <Canvas
-        dpr={[1, 2]}
+        dpr={DPR}
         frameloop={frameloop}
         camera={{ position: CAM0.toArray(), fov: 38, near: 0.1, far: 200 }}
-        gl={{ antialias: true, powerPreference: 'high-performance' }}
+        gl={{ antialias: !LOW_POWER, powerPreference: 'high-performance' }}
         onPointerMissed={() => setHovering(false)}
         aria-label="3D scatter of models by release date, ECI and the selected depth axis"
       >
@@ -650,8 +651,8 @@ export default function CapabilitySpace({ points, xAxis, yAxis, zAxis, zLabel, t
         <TouchPolicy engaged={engaged} />
         <Kick active={active} />
 
-        {dark && (
-          <EffectComposer multisampling={4}>
+        {dark && !LOW_POWER && (
+          <EffectComposer multisampling={2}>
             <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.72} luminanceSmoothing={0.2} radius={0.7} />
           </EffectComposer>
         )}

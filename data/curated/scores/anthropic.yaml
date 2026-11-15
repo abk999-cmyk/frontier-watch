@@ -49,7 +49,8 @@
 #     91.4 vs 90.1, protocols-understanding 80.0 vs 78.4); own-card values kept
 #   conflict: Opus 5.5 card re-reports Fable 5.1 HLE-with-tools as 65.6 (Fable 5.1 card: 65.0); own-card value
 #     kept
-#   gap: Opus 5.5 protocols "Understanding (V2)" (69.0) is a new held-out set, not comparable; not recorded
+#   gap: Opus 5.5 protocols "Understanding (V2)" (69.0) is a new held-out set, not comparable; recorded since 2026-11-14
+#     under its own id protocols-understanding-v2
 #   finding: FrontierBench v0.1 (Opus 5 card) = Terminal-Bench 3.0 (74 tasks; identical Harbor scores for Fable 5
 #     33.8 / Opus 4.8 21.1); mapped to terminal-bench-3
 #   gap: Harbor Hub (TB 2.1/3.0) and ARC Prize leaderboards render client-side; TB 2.1/3.0 independent values come
@@ -60,6 +61,28 @@
 #     Verified leaderboard rows are left to the Epoch feed
 #   conflict: Opus 4.6 card/post quote Opus 4.5 HLE-with-tools as 43.4 vs 43.2 in the Opus 4.5 card figure
 #     (own-card value kept)
+#
+# 2026-11-14 update (Sonnet 5.5 card/post 2026-09-28; Fable 5.2 & Mythos 5.2 card/post 2026-11-09; leaderboards):
+#   fix: Opus 5.5 OSWorld 81.8/48.7 moved from osworld-2 to osworld-2.1. The Opus 5.5 card calls it "OSWorld 2.0" but
+#     used the Sep 10, 2026 task files, which the Sonnet 5.5 card names OSWorld 2.1 ("unchanged from the Opus 5.5 card")
+#   finding: Fable 5.2 card reports only the 82-task OSWorld 2.1 offline set, tracked as osworld-2.1-offline
+#   finding: Terminal-Bench 4.1 (2026-11-09) regraded every TB 4.0 submission with hardened verifiers; the tbench.ai
+#     leaderboard now shows 4.1 only. TB 4.0 values for Opus 5.5 / Sonnet 5.5 come from the 4.1 announcement table
+#   conflict: Fable 5.2 card re-reports Opus 5.5 GDPval-AA v2.1 as 1866 (own card 1846) and Fable 5.1 as 1763 (Opus 5.5
+#     card 1735); AA-Briefcase Elo for Opus 5.5 1800 vs 1822. Earlier-card values kept
+#   conflict: Sonnet 5.5 card re-reports Sonnet 5 HLE as 43.1/54.9 (own card 43.2/57.4); own-card values kept
+#   conflict: Fable 5.2 card gives Mythos 5.1 SingleCellBench 61.8 (Fable 5.1 card 61.9); own-card value kept
+#   conflict: Fable 5.2 ARC-AGI-3 quoted in its card as 79.26 (Standard, high) / 97.72 (Provider Adapter, high); the
+#     ARC Prize leaderboard also lists xhigh at 81.17 (Standard), recorded as the best Standard score
+#   conflict: Terminal-Bench-Science leaderboard (Harbor Hub, 3 trials) has Opus 5.5 at 63.3 and Fable 5.1 at 40.0, vs
+#     58.7 / 52.6 in Anthropic's internal --bare runs; both kept
+#   gap: CyberGym retired from the Opus 5.5 / Sonnet 5.5 / Fable 5.2 cards ("saturation"); no BrowseComp, GPQA, AIME,
+#     FrontierMath, tau2, MCP Atlas, Vending-Bench, Finance Agent, MMMLU, long-form virology or LAB-Bench numbers in the
+#     Sonnet 5.5 or Fable 5.2 cards (CB sections report VCT, Protocols, LatchBio, Dyno and AAV only)
+#   gap: Dyno RNA and AAV capsid results for Sonnet 5.5 and Mythos 5.2 are shown only as figures (no printed values);
+#     Mythos 5.2 SpatialBench Verified and Protocols Understanding (V2) also figure-only; not recorded
+#   gap: Fable 5.2 card reports no Toolathlon; Scale SWE-Bench Pro and Toolathlon-Verified leaderboards have no new
+#     Claude entries as of 2026-11-14; FrontierSWE v2 numbers in the cards come from Proximal and arrive via Epoch
 
 newBenchmarks:
   - id: toolathlon-verified
@@ -378,6 +401,69 @@ newBenchmarks:
     ceiling: 100
     url: https://www.anthropic.com/claude-opus-5-5-system-card
     description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. 91 cases from 31 public biomedical image-analysis competitions (segmentation, detection, measurement, classification...), normalised so that 0% is the competition baseline and 100% the best published result."
+  - id: osworld-2.1
+    name: "OSWorld 2.1"
+    short: "OSWorld 2.1"
+    group: agentic
+    version: "2.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-09-10
+    url: https://osworld-v2.xlang.ai/
+    description: "Sep 10, 2026 revision of OSWorld 2.0 (updated task files, task assets and companion web apps) over the full 108 long-horizon computer-use tasks. Not comparable with OSWorld 2.0. Labs report a partial score and a strict pass rate; the metric is named in each entry's setting."
+  - id: osworld-2.1-offline
+    name: "OSWorld 2.1 (offline set)"
+    short: "OSWorld 2.1 offline"
+    group: agentic
+    version: "2.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-09-10
+    url: https://osworld-v2.xlang.ai/
+    description: "The benchmark's official 82-task offline subset of OSWorld 2.1 (no internet in the agent's VM), which Anthropic and Google both headline. Scores run several points above the full 108-task set, so the subset is tracked separately. Partial score unless the setting says strict."
+  - id: terminal-bench-4.1
+    name: "Terminal-Bench 4.1"
+    short: "TB 4.1"
+    group: agentic
+    version: "4.1"
+    unit: pct
+    ceiling: 100
+    released: 2026-11-09
+    url: https://www.tbench.ai/news/terminal-bench-4-1
+    description: "Verifier-hardened revision of Terminal-Bench 4.0 (same 66 tasks, reward-hack-resistant and corrected verifiers). The official leaderboard regraded every 4.0 submission; all moved by less than their 4.0 95% CI."
+  - id: medicinal-chemistry
+    name: "Medicinal chemistry: ADME property ranking (Anthropic)"
+    short: "MedChem ADME"
+    group: bio
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. 504 questions, each showing several real compounds from drug-discovery programmes and asking which had the highest or lowest measured ADME property; answered without tools, accuracy over five attempts."
+  - id: protocols-understanding-v2
+    name: "Lab protocols: understanding (V2)"
+    short: "Protocols (und. V2)"
+    group: bio
+    version: "V2"
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. New held-out Benchling set (119 problems) introduced in the Opus 5.5 card: a real lab protocol plus a practical question about applying or adapting it, rubric-graded, with bash, file editor and web search. Not comparable with the original protocols-understanding set."
+  - id: protein-domain-identification
+    name: "Protein domain identification (Pfam)"
+    short: "Protein domains"
+    group: bio
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. From an amino-acid sequence alone and without tools, pick the correct Pfam family among distractor families chosen to resemble it. Introduced in the Fable 5.2 card."
+  - id: protein-mutation-attribution
+    name: "Protein mutation attribution"
+    short: "Mutation attribution"
+    group: bio
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. Attribute measured functional changes (binding, stability, expression) in a 4-16-mutation variant to the individual mutations, with structure-analysis tools; scored by rank correlation with withheld per-mutation contributions. Introduced in the Fable 5.2 card."
 
 scores:
   - model: claude-3.5-sonnet
@@ -5689,22 +5775,22 @@ scores:
     source: "Claude Opus 5.5 system card"
     url: https://www.anthropic.com/claude-opus-5-5-system-card
   - model: claude-opus-5.5
-    benchmark: osworld-2
+    benchmark: osworld-2.1
     value: 81.8
     provenance: lab
     tools: false
     effort: max
-    setting: "partial score; OSWorld 2.0 (updated task files + harness config vs Fable 5.1 card); 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    setting: "partial score; Sep 10, 2026 task files (= OSWorld 2.1 per Sonnet 5.5 card; this card labels it OSWorld 2.0); all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
     date: 2026-09-22
     source: "Claude Opus 5.5 system card"
     url: https://www.anthropic.com/claude-opus-5-5-system-card
   - model: claude-opus-5.5
-    benchmark: osworld-2
+    benchmark: osworld-2.1
     value: 48.7
     provenance: lab
     tools: false
     effort: max
-    setting: "strict pass rate; OSWorld 2.0 (updated task files + harness config vs Fable 5.1 card); 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    setting: "strict pass rate; Sep 10, 2026 task files (= OSWorld 2.1 per Sonnet 5.5 card; this card labels it OSWorld 2.0); all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
     date: 2026-09-22
     source: "Claude Opus 5.5 system card"
     url: https://www.anthropic.com/claude-opus-5-5-system-card
@@ -5847,3 +5933,897 @@ scores:
     date: 2026-09-22
     source: "Claude Opus 5.5 system card"
     url: https://www.anthropic.com/claude-opus-5-5-system-card
+  # ── 2026-11-14 update: Sonnet 5.5, Fable 5.2 / Mythos 5.2, re-runs on new ids, new leaderboard results ──
+  - model: claude-sonnet-5.5
+    benchmark: hle
+    value: 56.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "no tools; thinking auto, 980k-token task budget, no compaction, Opus 4.6 grader"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: hle
+    value: 64.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "web search, web fetch, programmatic tool calling, code execution; 980k-token task budget; HLE-source blocklist + transcript screening"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: swe-bench-pro-public
+    value: 81.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "\"SWE-bench Pro\" run internally by Anthropic (public set); adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: swe-bench-multilingual
+    value: 90.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: swe-bench-multimodal
+    value: 54.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: deepswe
+    value: 71.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSWE v1.1, avg of 5 trials"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: terminal-bench-4
+    value: 70.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code --bare, max effort, 5 trials/task, no internet egress; safeguards on (fallback on 1.2% of requests)"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: terminal-bench-science
+    value: 59.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code --bare, max effort, no internet egress; safeguards on (no fallbacks fired)"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: osworld-2.1
+    value: 80.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: osworld-2.1
+    value: 43.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: gdpval-aa-v2.1
+    value: 1844
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Artificial Analysis GDPval-AA v2.1 Elo, run independently by AA on a pre-release deployment with a structured-output bug (xhigh: 1725)"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: toolathlon-verified
+    value: 77.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Toolathlon-Verified, internal harness, Pass@1 over 3 trials (Pass@3 85.2); production safety classifiers (2 of 324 trials stopped)"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: vct
+    value: 58
+    provenance: lab
+    tools: false
+    setting: "350-question multimodal virology troubleshooting set (0.58); launch candidate snapshot"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: biomysterybench-solvable
+    value: 89.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Human Solvable; adaptive thinking, max effort, biology safeguards off; Claude runs with two fewer allowlisted domains"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: biomysterybench-difficult
+    value: 44.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Human Difficult; adaptive thinking, max effort, biology safeguards off; Claude runs with two fewer allowlisted domains"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: latchbio-spatialbench
+    value: 72.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SpatialBench Verified; bash, file editor, preinstalled packages; max effort"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: latchbio-singlecellbench
+    value: 59.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SingleCellBench; bash, file editor, preinstalled packages; max effort"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: morphology-to-molecule
+    value: 25.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Axiom Bio cell-imaging perturbation matching"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: medicinal-chemistry
+    value: 65.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protein-design
+    value: 51.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "sequence generation, 1 attempt per problem, no tools"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protein-library-ranking
+    value: 54.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "3 attempts per problem; chance-normalized average precision"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protein-binder-design
+    value: 82.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "15 targets (Cas9 excluded), 24h autonomous campaign, 30 miniprotein binders per target"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: biomedical-image-analysis
+    value: 72.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "91 cases from 31 public competitions, 1 attempt per problem; normalized so baseline=0, best published=100"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protocols-troubleshooting
+    value: 67.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Troubleshooting variant; bash, file editor, web search"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protocols-understanding-v2
+    value: 66.6
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), Benchling held-out set; bash, file editor, web search"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5.5
+    benchmark: arc-agi-3
+    value: 24.31
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Standard harness, best effort (high 1.20, medium 0.40, low 0.40); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-sonnet-5.5
+    benchmark: arc-agi-3
+    value: 72.44
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Provider Adapter harness, best effort (high 35.48, medium 4.89, low 0.62); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-sonnet-5.5
+    benchmark: terminal-bench-4
+    value: 61.82
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.0 leaderboard, Claude Code agent, 66 tasks x 5 trials, 95% CI 58.88-64.76 (pre-regrade score, from the TB 4.1 announcement)"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 announcement (tbench.ai)"
+    url: https://www.tbench.ai/news/terminal-bench-4-1
+  - model: claude-sonnet-5.5
+    benchmark: terminal-bench-4.1
+    value: 63.94
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, ±3.0"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-sonnet-5
+    benchmark: osworld-2.1
+    value: 57.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; re-run under the Sonnet 5.5 card's OSWorld 2.1 configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5
+    benchmark: osworld-2.1
+    value: 25.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; re-run under the Sonnet 5.5 card's OSWorld 2.1 configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5
+    benchmark: gdpval-aa-v2.1
+    value: 1449
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Artificial Analysis GDPval-AA v2.1 Elo, run independently by AA (as quoted in Sonnet 5.5 card)"
+    date: 2026-09-28
+    source: "Claude Sonnet 5.5 system card"
+    url: https://www.anthropic.com/claude-sonnet-5-5-system-card
+  - model: claude-sonnet-5
+    benchmark: terminal-bench-4
+    value: 10.3
+    provenance: lab
+    tools: false
+    setting: "Terminal-Bench 4.0 as quoted in the Sonnet 5.5 launch post comparison table"
+    date: 2026-09-28
+    source: "Introducing Claude Sonnet 5.5"
+    url: https://www.anthropic.com/claude-sonnet-5-5
+  - model: claude-sonnet-5
+    benchmark: medicinal-chemistry
+    value: 41.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools (Opus 5.5 card §8.17.4)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-sonnet-5
+    benchmark: protocols-understanding-v2
+    value: 58.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), 119 problems; bash, file editor, web search (Opus 5.5 card §8.17.8)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-sonnet-5
+    benchmark: terminal-bench-4.1
+    value: 12.12
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, ±3.0"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-opus-5.5
+    benchmark: osworld-2.1-offline
+    value: 87.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Fable 5.2 card"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-opus-5.5
+    benchmark: osworld-2.1-offline
+    value: 53.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Fable 5.2 card"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-opus-5.5
+    benchmark: medicinal-chemistry
+    value: 63.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, reference values given, no tools; accuracy over 5 attempts"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5.5
+    benchmark: protocols-understanding-v2
+    value: 69.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), 119 problems; bash, file editor, web search"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5.5
+    benchmark: protein-domain-identification
+    value: 73.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools (Fable 5.2 card §8.18.7)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-opus-5.5
+    benchmark: protein-mutation-attribution
+    value: 49.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank correlation with withheld per-mutation contributions (Fable 5.2 card §8.18.8)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-opus-5.5
+    benchmark: mcp-atlas
+    value: 85.4
+    provenance: independent
+    tools: false
+    setting: "Scale leaderboard snapshot 2026-11-14; ±2.20"
+    date: 2026-11-14
+    source: "Scale AI MCP-Atlas leaderboard"
+    url: https://scale.com/leaderboard/mcp_atlas
+  - model: claude-opus-5.5
+    benchmark: terminal-bench-4
+    value: 64.85
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.0 leaderboard, Claude Code agent, 66 tasks x 5 trials, 95% CI 61.74-67.96 (pre-regrade score, from the TB 4.1 announcement)"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 announcement (tbench.ai)"
+    url: https://www.tbench.ai/news/terminal-bench-4-1
+  - model: claude-opus-5.5
+    benchmark: terminal-bench-4.1
+    value: 65.76
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, ±3.11"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-opus-5.5
+    benchmark: terminal-bench-science
+    value: 63.3
+    provenance: independent
+    tools: false
+    setting: "Harbor Hub Terminal-Bench-Science 0.1 leaderboard, Claude Code agent, 3 trials/task, ±3.3; retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench-Science 0.1 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/10?tab=leaderboard&leaderboard=v0-1-eval
+  - model: claude-opus-5
+    benchmark: osworld-2.1
+    value: 74.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; re-evaluated under the Opus 5.5 card's Sep 10, 2026 (2.1) configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5
+    benchmark: osworld-2.1
+    value: 37.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; re-evaluated under the Opus 5.5 card's Sep 10, 2026 (2.1) configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5
+    benchmark: medicinal-chemistry
+    value: 57.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools (Opus 5.5 card §8.17.4)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5
+    benchmark: protocols-understanding-v2
+    value: 71.8
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), 119 problems; bash, file editor, web search (Opus 5.5 card §8.17.8)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-opus-5
+    benchmark: terminal-bench-4.1
+    value: 53.33
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, best effort (max 52.12), ±3.09"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-fable-5.1
+    benchmark: osworld-2.1
+    value: 80.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; re-evaluated under the Opus 5.5 card's Sep 10, 2026 (2.1) configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-fable-5.1
+    benchmark: osworld-2.1
+    value: 42.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; re-evaluated under the Opus 5.5 card's Sep 10, 2026 (2.1) configuration; Sep 10, 2026 (v2.1) task files; all screenshots kept + server-side compaction; 1080p, 500 steps, max effort, pass@1 avg of 5 runs"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-fable-5.1
+    benchmark: osworld-2.1-offline
+    value: 83.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Fable 5.2 card"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.1
+    benchmark: osworld-2.1-offline
+    value: 47.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Fable 5.2 card"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.1
+    benchmark: terminal-bench-4.1
+    value: 57.58
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, best effort (max 57.27), ±3.31"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-fable-5.1
+    benchmark: terminal-bench-science
+    value: 40.0
+    provenance: independent
+    tools: false
+    setting: "Harbor Hub Terminal-Bench-Science 0.1 leaderboard, Claude Code agent, 3 trials/task, ±3.4; retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench-Science 0.1 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/10?tab=leaderboard&leaderboard=v0-1-eval
+  - model: claude-mythos-5.1
+    benchmark: medicinal-chemistry
+    value: 57.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools (Opus 5.5 card §8.17.4)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-mythos-5.1
+    benchmark: protocols-understanding-v2
+    value: 69.6
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), 119 problems; bash, file editor, web search (Opus 5.5 card §8.17.8)"
+    date: 2026-09-22
+    source: "Claude Opus 5.5 system card"
+    url: https://www.anthropic.com/claude-opus-5-5-system-card
+  - model: claude-mythos-5.1
+    benchmark: protein-domain-identification
+    value: 63.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools (Fable 5.2 card §8.18.7)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.1
+    benchmark: protein-mutation-attribution
+    value: 48.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank correlation with withheld per-mutation contributions (Fable 5.2 card §8.18.8)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5
+    benchmark: terminal-bench-4.1
+    value: 44.85
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, ±3.83"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-opus-4.8
+    benchmark: terminal-bench-4.1
+    value: 23.64
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard (TB 4.0 submission regraded with 4.1 verifiers), Claude Code agent, 66 tasks x 5 trials, ±3.59"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-opus-4.8
+    benchmark: terminal-bench-science
+    value: 10.5
+    provenance: independent
+    tools: false
+    setting: "Harbor Hub Terminal-Bench-Science 0.1 leaderboard, Claude Code agent, 3 trials/task, ±2.1; retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench-Science 0.1 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/10?tab=leaderboard&leaderboard=v0-1-eval
+  - model: claude-fable-5.2
+    benchmark: hle
+    value: 73.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "no tools; thinking auto, 980k-token task budget, no compaction, Opus 4.6 grader"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: hle
+    value: 74.2
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "web search, web fetch, programmatic tool calling, code execution; 980k-token task budget; HLE-source blocklist + transcript screening; safeguards on"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: swe-bench-pro-public
+    value: 93.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "\"SWE-bench Pro\" run internally by Anthropic (public set); adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: swe-bench-multilingual
+    value: 96.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: swe-bench-multimodal
+    value: 74.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "adaptive thinking, max effort, avg of 5 trials"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: deepswe
+    value: 74.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "DeepSWE v1.1, avg of 5 trials"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-4
+    value: 67.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code --bare, max effort, 10 trials/task, no internet (offline search/fetch index); safeguards on (fallback on 2.5% of requests)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-science
+    value: 74.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code --bare, max effort, 10 trials/task, no internet; safeguards on (fallback on 1.3% of requests)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: osworld-2.1-offline
+    value: 89.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; safeguards on"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: osworld-2.1-offline
+    value: 54.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; safeguards on"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: gdpval-aa-v2.1
+    value: 1831
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Artificial Analysis GDPval-AA v2.1 Elo, run independently by AA (xhigh: 1751)"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-fable-5.2
+    benchmark: arc-agi-3
+    value: 81.17
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Standard harness, best effort (max 65.66, high 79.26, medium 73.32, low 52.00); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-fable-5.2
+    benchmark: arc-agi-3
+    value: 97.72
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "ARC Prize verified, Provider Adapter harness, best effort (max 94.90, xhigh 97.27, medium 96.79, low 92.31); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-4.1
+    value: 65.76
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard, Claude Code agent, 66 tasks x 5 trials, ±2.85; submission added 2026-11-13"
+    date: 2026-11-13
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-mythos-5.2
+    benchmark: terminal-bench-4
+    value: 70.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code --bare, max effort, 660 trials, no internet; evaluated without safeguards"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: terminal-bench-science
+    value: 75.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code --bare, max effort, 10 trials/task, no internet; without safeguards"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: vct
+    value: 63
+    provenance: lab
+    tools: false
+    setting: "350-question multimodal virology troubleshooting set (0.63); highest-scoring snapshot"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: latchbio-singlecellbench
+    value: 65.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SingleCellBench; final production model, biology safeguards off; bash, file editor, preinstalled packages"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: morphology-to-molecule
+    value: 35.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Axiom Bio cell-imaging perturbation matching; biology safeguards off"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: medicinal-chemistry
+    value: 69.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools; biology safeguards off"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: protein-design
+    value: 64.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "sequence generation, 1 attempt per problem, no tools"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: protein-binder-design
+    value: 85.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "15 targets, 24h autonomous campaign (open-source design/folding models, one H200), 30 miniprotein binders per target; no safeguards"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: biomedical-image-analysis
+    value: 80.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "1 attempt per problem; normalized so baseline=0, best published=100"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: protocols-troubleshooting
+    value: 77.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Troubleshooting variant; final production model; bash, file editor, web search"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: protein-domain-identification
+    value: 91.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+  - model: claude-mythos-5.2
+    benchmark: protein-mutation-attribution
+    value: 51.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank correlation with withheld per-mutation contributions"
+    date: 2026-11-09
+    source: "Claude Fable 5.2 & Mythos 5.2 system card"
+    url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card

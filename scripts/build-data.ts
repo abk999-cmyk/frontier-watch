@@ -396,6 +396,39 @@ if (alan) writeJson(path.join(OUT, 'alan.json'), alan);
 writeJson(path.join(OUT, 'charts.json'), { breakthroughs, capex, commitments, lev, survival, lifeExpectancy, inferenceCost });
 writeJson(path.join(OUT, 'timelines.json'), { ai2027, proxies, updates, ai2040 });
 
+// Tiny headline bundle for the header ticker: every page shows it, so it must not pull the
+// big bundles (scores/trends/alan) just to render a strip of numbers.
+{
+  const byId = new Map(models.map((m) => [m.id, m]));
+  const best = (b: string, indep: boolean) => records.filter((r) => r.b === b && (!indep || r.prov === 'independent')).sort((x, y) => y.v - x.v)[0];
+  const ticker: { k: string; v: string; s?: string; date?: string }[] = [];
+  if (alan) {
+    ticker.push({ k: 'AGI countdown', v: `${alan.agi.value}%`, s: 'Alan D. Thompson', date: alan.agi.lastUpdate });
+    const ach = alan.asi.items.filter((i) => i.status === 'achieved').length;
+    const par = alan.asi.items.filter((i) => i.status === 'partial').length;
+    ticker.push({ k: 'ASI checklist', v: `${ach}/50 achieved`, s: `${par} partial` });
+  }
+  const topEci = [...eci].sort((a, b) => b.eci - a.eci)[0];
+  if (topEci) ticker.push({ k: 'Frontier ECI', v: topEci.eci.toFixed(1), s: topEci.name });
+  const topMetr = [...metr].sort((a, b) => b.p50 - a.p50)[0];
+  if (topMetr) {
+    const h = topMetr.p50 / 60;
+    ticker.push({ k: 'METR 50% horizon', v: h >= 1 ? `${h < 10 ? h.toFixed(1) : Math.round(h)}h` : `${Math.round(topMetr.p50)}m`, s: topMetr.name });
+  }
+  for (const [b, label, indep] of [
+    ['hle', 'HLE · independent', true],
+    ['frontiermath-t4-v2', 'FrontierMath T4 · Epoch', true],
+    ['arc-agi-2', 'ARC-AGI-2', true],
+    ['swe-bench-pro-public', 'SWE-bench Pro', false],
+  ] as const) {
+    const r = best(b, indep);
+    if (r) ticker.push({ k: label, v: `${r.v.toFixed(1)}%`, s: byId.get(r.m)?.name });
+  }
+  const latest = [...models].filter((m) => m.status !== 'announced').sort((a, b) => b.released.localeCompare(a.released))[0];
+  if (latest) ticker.push({ k: 'Latest frontier release', v: latest.name, date: latest.released });
+  writeJson(path.join(OUT, 'summary.json'), { generatedAt, ticker });
+}
+
 // Coverage report: filled cells per benchmark / per model.
 const cell = new Set(records.map((r) => `${r.m}|${r.b}`));
 const perBench = Object.fromEntries(benchmarks.map((b) => [b.id, models.filter((m) => cell.has(`${m.id}|${b.id}`)).length]));

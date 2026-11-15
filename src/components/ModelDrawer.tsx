@@ -19,8 +19,18 @@ export const GROUP_LABEL: Record<BenchGroup, string> = {
   index: 'Indices & reasoning',
 };
 
+/** Loads model data only once a model is actually opened (not on every page view). */
 export function ModelDrawer() {
   const id = useSelectedModel();
+  // Stay mounted after the first open so the close animation still plays.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (id) setArmed(true);
+  }, [id]);
+  return id || armed ? <ModelDrawerInner id={id} /> : null;
+}
+
+function ModelDrawerInner({ id }: { id: string | null }) {
   const core = useCore();
   const { records } = useScores();
   const idx = useMemo(() => indexScores(records), [records]);

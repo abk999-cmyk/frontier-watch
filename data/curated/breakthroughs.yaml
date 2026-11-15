@@ -1,5 +1,5 @@
 # AI-driven math and science breakthroughs, 2016 → today. Format: data/curated/README.md (breakthroughs.yaml).
-# Curated 2026-09-24. Entries run in chronological order. Every date and number was checked against the linked
+# Curated 2026-09-24; updated 2026-11-14. Entries run in chronological order. Every date and number was checked against the linked
 # source or a primary source it cites.
 #
 # SCOPE
@@ -1854,11 +1854,11 @@
   modelId: claude-fable-5
   org: Anthropic (Levent Alpöge; problem suggested by Akhil Mathew)
   significance: 4
-  verification: expert-endorsed
+  verification: formal-proof
   autonomy: autonomous
   problem: Jacobian conjecture (Keller, 1939), dimensions n ≥ 3
-  tags: [jacobian-conjecture, counterexample, polynomial-maps, algebraic-geometry]
-  summary: "Alpöge posted an explicit degree-7 polynomial map ℂ³ → ℂ³ with constant Jacobian determinant −2 that is not injective (it is generically three-to-one), which disproves the Jacobian conjecture in every dimension ≥ 3; the plane case n = 2 stays open. A computer-algebra check takes seconds, it was independently confirmed within a day, and Tao explained it geometrically via factorising binary cubics. How the model found it has not been disclosed, and Adrian Vasiu says the accompanying AI write-up borrows ideas from a publicly posted 2025 Borisov–Gabber–Vasiu draft, which Alpöge agreed deserves credit. Humans quickly used it to disprove the Hessian conjecture for n ≥ 5 and the weak Markus–Yamabe conjecture in dimension ≥ 14."
+  tags: [jacobian-conjecture, counterexample, polynomial-maps, algebraic-geometry, lean]
+  summary: "Alpöge posted an explicit degree-7 polynomial map ℂ³ → ℂ³ with constant Jacobian determinant −2 that is not injective (it is generically three-to-one), which disproves the Jacobian conjecture in every dimension ≥ 3; the plane case n = 2 stays open. A computer-algebra check takes seconds, it was independently confirmed within a day, and Tao explained it geometrically via factorising binary cubics. How the model found it has not been disclosed, and Adrian Vasiu says the accompanying AI write-up borrows ideas from a publicly posted 2025 Borisov–Gabber–Vasiu draft, which Alpöge agreed deserves credit. Humans quickly used it to disprove the Hessian conjecture for n ≥ 5 and the weak Markus–Yamabe conjecture in dimension ≥ 14. Update 14 Nov 2026: DeepMind's Formal Conjectures repository proves the counterexample in Lean (relabelled formal-proof here), and on 9 Nov it linked a Lean proof that the Dixmier conjecture therefore fails for n ≥ 3. Van den Essen re-derived the map by elementary means and de Bondt found economical stabilisations; Vasiu's credit note (arXiv 2609.05746) has had no public reply, and the model's workflow is still undisclosed."
   url: https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/
 
 - id: gaussian-product-inequality-proof
@@ -2006,7 +2006,7 @@
   autonomy: autonomous
   problem: Is every group sofic?
   tags: [group-theory, sofic-groups, lean]
-  summary: "It showed that the unit group of the binary Leavitt algebra is not sofic, answering the long-open question of whether every group is sofic (a notion introduced in 1999). The proof ships with a Lean 4 certificate and specialists accept it as correct. Credit is disputed: Andreas Thom says Kun–Thom (2019) played a decisive role and that OpenAI's 'no progress in a decade' framing is false, and Fournier-Facio said the proof pastes together ideas from 2016 and 2019 papers; OpenAI added citations on 6 August."
+  summary: "It showed that the unit group of the binary Leavitt algebra is not sofic, answering the long-open question of whether every group is sofic (a notion introduced in 1999). The proof ships with a Lean 4 certificate and specialists accept it as correct. Credit is disputed: Andreas Thom says Kun–Thom (2019) played a decisive role and that OpenAI's 'no progress in a decade' framing is false, and Fournier-Facio said the proof pastes together ideas from 2016 and 2019 papers; OpenAI added citations on 6 August. Update 17 Oct 2026: Sandhu and Thom write that OpenAI gave the first proof that a non-sofic group exists, and use another OpenAI construction to build a torsion-free non-sofic hyperbolic group (arXiv 2610.24836)."
   url: https://openai.com/index/ten-advances-in-mathematics/
 
 - id: astra-ten-advances
@@ -2176,7 +2176,7 @@
   autonomy: autonomous
   problem: Proportion of Riemann zeta zeros that are simple and on the critical line
   tags: [riemann-zeta, analytic-number-theory, lean]
-  summary: "After a failed first session on the Riemann hypothesis itself, the model proved unconditionally that at least 2/3 of the nontrivial zeros are simple and on the critical line (0.6725 with an optimised window) and that at least 5/6 are distinct; the previous records were 5/12 and 0.6603. It makes Montgomery's 1973 pair-correlation argument unconditional via a rank-trace inequality on a finite compression of Weil's Hermitian form. The paper says Claude found and wrote the argument, Alpöge and Furman checked it, Conrey and Goldston read it, and the theorems are formalised in Lean. Not yet refereed; the Riemann hypothesis itself is untouched."
+  summary: "After a failed first session on the Riemann hypothesis itself, the model proved unconditionally that at least 2/3 of the nontrivial zeros are simple and on the critical line (0.6725 with an optimised window) and that at least 5/6 are distinct; the previous records were 5/12 and 0.6603. It makes Montgomery's 1973 pair-correlation argument unconditional via a rank-trace inequality on a finite compression of Weil's Hermitian form. The paper says Claude found and wrote the argument, Alpöge and Furman checked it, Conrey and Goldston read it, and the theorems are formalised in Lean. Not yet refereed; the Riemann hypothesis itself is untouched. Update 14 Nov 2026: Lamzouri (2 Sep) and Arias de Reyna (17 Oct, arXiv 2610.24612) posted independent human re-proofs, and Knausgård raised the constants to 0.67353 and 83.9% distinct, with Lean (arXiv 2610.08965)."
   url: https://arxiv.org/abs/2608.13637
 
 - id: fmop-hadamard-668
@@ -2346,12 +2346,28 @@
   model: Claude
   org: Anthropic (Levent Alpöge)
   significance: 4
-  verification: claimed
+  verification: expert-endorsed
   autonomy: collaborative
   problem: "Hopf problem: does S⁶ admit a complex structure?"
   tags: [complex-geometry, hopf-problem, lean]
-  summary: "Alpöge posted a 108-page manuscript, made using an Anthropic model, that builds a compact complex threefold fibred by 2-tori over the projective line and shows it is diffeomorphic to S⁶. Philip Engel published notes on the proof, and Boris Alexeev and Dean Cureton posted proposed Lean formalisations. The construction contradicts a published theorem of Campana, Demailly and Peternell, which the manuscript argues is wrong, so experts are still checking it. How the work was split between Alpöge and Claude is undocumented, and the paper itself does not describe the AI's role."
+  summary: "Alpöge posted a 108-page manuscript, made using an Anthropic model, that builds a compact complex threefold fibred by 2-tori over the projective line and shows it is diffeomorphic to S⁶. Philip Engel published notes on the proof, and Boris Alexeev and Dean Cureton posted proposed Lean formalisations. The construction contradicts a published theorem of Campana, Demailly and Peternell, which the manuscript argues is wrong. How the work was split between Alpöge and Claude is undocumented, and the paper itself does not describe the AI's role. Update 14 Nov 2026 (claimed → expert-endorsed): on 29 Sep Engel posted a self-contained proof (arXiv 2609.38442), saying he verified the mathematics independently, and Viaclovsky has since built further, inequivalent families of complex structures on S⁶ (arXiv 2609.33785, 2610.39102). Still not refereed, and no completed Lean proof is on record."
   url: https://alpo.ge/s6.pdf
+
+- id: percolation-theta-pc-zero-claude
+  date: 2026-08-28
+  title: "Claude proves there is no percolation at the critical point in any dimension, with a Lean proof"
+  domain: math
+  field: probability (percolation theory)
+  system: Claude models (the Lean proof was written entirely by Claude), run by Justin Leder
+  model: Claude (version not stated)
+  org: Anthropic (Justin Leder)
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: "θ(p_c) = 0 for Bernoulli bond percolation on ℤ^d (open for 3 ≤ d ≤ 10)"
+  tags: [percolation, probability, lean, kozma-nitzan]
+  summary: "Proves the Kozma–Nitzan conjecture (2024), which they had shown implies that critical bond percolation on ℤ^d has no infinite cluster. This was known only for d = 2 and high dimensions, and d = 3 was a famous open case. The Lean proof, which its README says no human wrote or edited, appeared on 28 Aug 2026 in a pull request to Anthropic's formal-math repository, with a 15-page guide; Gil Kalai called it a remarkable breakthrough if verified. OpenAI's 6 Oct release independently proved the ℤ³ bond and site cases and the Benjamini–Schramm criticality conjecture for quasi-transitive graphs. Blanc-Renaudie (arXiv 2610.10502) posted a human-written exposition of Claude's proof; Gouéré (arXiv 2610.30063) expounded OpenAI's. Not refereed."
+  url: https://gilkalai.wordpress.com/2026/09/03/amazing-there-is-no-percolation-at-the-critical-probability-in-all-dimensions-solved-by-ai-via-a-conjecture-of-gady-kozma-and-shahaf-nitzan/
 
 - id: mckean-entropy-production-boltzmann
   date: 2026-09-01
@@ -2375,6 +2391,25 @@
     increase (hard spheres and Maxwell molecules); first proof version from GPT-5.6
     Sol. Preprint.
   url: https://arxiv.org/abs/2609.01753
+
+- id: enigma-mvueh-astra
+  date: 2026-09-01
+  datePrecision: month
+  title: "GPT-6 Astra breaks an unsolved 1941 German Army Enigma message"
+  domain: science
+  field: historical cryptanalysis
+  system: GPT-6 Astra
+  model: GPT-6 Astra
+  modelId: gpt-6-astra
+  org: OpenAI model (run by Carter Leffen; validated by Frode Weierud)
+  significance: 1
+  verification: expert-endorsed
+  autonomy: autonomous
+  problem: "Unbroken Enigma message MVUEH (10 Jul 1941)"
+  tags: [cryptanalysis, enigma, history]
+  summary: "Asked only to try the unbroken messages on Frode Weierud's Crypto Cellar site, the model picked MVUEH, linked it to a related message broken in 2017, used a repeated place name as a crib, and wrote its own Enigma simulator and Bombe in Python and C++ to recover the key and plaintext despite transcription errors and an unusual wheel turnover. Weierud validated the break and says the model worked on its own. Dated to the month: Leffen contacted Weierud on 15 Sep and the write-up was last updated on 24 Sep."
+  url: https://www.cryptocellar.org/bgac/the-mvueh-break.html
+
 - id: qma2-qma-quantum-oracle-separation
   date: 2026-09-02
   title: "Quantum oracle separates QMA(2) from QMA, from a proof idea by GPT-5.6 Sol"
@@ -2506,7 +2541,7 @@
   autonomy: tool
   problem: Irrationality of Catalan's constant
   tags: [irrationality, number-theory, disputed]
-  summary: "Sun claims a proof adapting the Calegari–Dimitrov–Tang method, with AI producing the numerics and 'verifying' the argument. Wachs (arXiv 2609.22339) computes that a quantity the argument needs to be negative is positive, so the proof is incomplete as written. Graded as if valid; an example of AI checking that did not catch an error."
+  summary: "Sun claims a proof adapting the Calegari–Dimitrov–Tang method, with AI producing the numerics and 'verifying' the argument. Wachs (arXiv 2609.22339) computes that a quantity the argument needs to be negative is positive, so the proof is incomplete as written. Graded as if valid; an example of AI checking that did not catch an error. Update 14 Nov 2026: Sun's preprint is still at v1 with no reply to Wachs. A separate OpenAI proof with a Lean check (dated 24 Sep, released 6 Oct) uses nothing from Sun's paper; see openai-catalan-constant-irrational."
   url: https://arxiv.org/abs/2609.04176
 
 - id: koethe-conjecture-astra-disproof
@@ -2540,7 +2575,7 @@
   autonomy: autonomous
   problem: Smale's mean value conjecture (K = 1)
   tags: [polynomials, critical-points, lean, disproof]
-  summary: "Smale proved in 1981 that every complex polynomial has a critical point c with |p(z) − p(c)|/|z − c| ≤ 4|p'(z)| and conjectured the constant could be 1. The model gave a Lean-checked polynomial with p(0) = 0, p'(0) = 1 and |p(c)/c| > 1 at every critical point, so the conjecture with K = 1 (and the sharper (d−1)/d form) is false. It took one unsteered attempt of about 15 hours, and Comparator checked the statement against DeepMind's Formal Conjectures file. The witness has very large, unspecified degree and misses by a small margin, so the best constant between 1 and 4 is still open; no complex analyst is on record as having read the proof."
+  summary: "Smale proved in 1981 that every complex polynomial has a critical point c with |p(z) − p(c)|/|z − c| ≤ 4|p'(z)| and conjectured the constant could be 1. The model gave a Lean-checked polynomial with p(0) = 0, p'(0) = 1 and |p(c)/c| > 1 at every critical point, so the conjecture with K = 1 (and the sharper (d−1)/d form) is false. It took one unsteered attempt of about 15 hours, and Comparator checked the statement against DeepMind's Formal Conjectures file. The witness has very large, unspecified degree and misses by a small margin, so the best constant between 1 and 4 was left open. Update 14 Nov 2026: Adamczewski and Colbrook posted a human digestion giving a geometric mechanism for counterexamples in every large degree (arXiv 2610.36158), and Jatar and Ng raised the lower bound on the optimal constant above 1.1018 (arXiv 2610.21472). An unrefereed 11 Nov preprint by Dave Goel claims a Lean proof that the constant is exactly 4."
   url: https://github.com/tadamcz/mean-value-problem
 
 - id: claude-flt-lean-formalization
@@ -2556,7 +2591,7 @@
   autonomy: autonomous
   problem: Fermat's Last Theorem (formalisation)
   tags: [lean, autoformalization, fermat]
-  summary: "In 11 days and about six billion output tokens, the model produced a 13-million-line Lean proof of FLT that uses only Lean's three standard axioms, adapting parts of Kevin Buzzard's Imperial FLT project and the flt-regular project. Humans gave only occasional high-level direction. Buzzard called it an extraordinary autoformalisation achievement; it formalises a known theorem and adds no new mathematics."
+  summary: "In 11 days and about six billion output tokens, the model produced a 13-million-line Lean proof of FLT that uses only Lean's three standard axioms, adapting parts of Kevin Buzzard's Imperial FLT project and the flt-regular project. Humans gave only occasional high-level direction. Buzzard called it an extraordinary autoformalisation achievement; it formalises a known theorem and adds no new mathematics. Update 9 Nov 2026: Anthropic's Claude Fable 5.2 launch says about 1,000 agents redid the formalisation in 30 hours; the post was edited on 11 Nov to describe more accurately what the model had been given."
   url: https://www.anthropic.com/research/formalizing-fermats-last-theorem
 
 - id: bollobas-nikiforov-conjecture-lean
@@ -2595,7 +2630,7 @@
   autonomy: collaborative
   problem: Finite-time blow-up with smooth forcing (IPM, Boussinesq, 3D Euler)
   tags: [fluid-pdes, blow-up, euler, lean]
-  summary: "Showed that smooth data with smooth forcing blows up in finite time for the IPM, 2D Boussinesq and 3D incompressible Euler equations, with Lean formalisations. The results were obtained on 15 August and Lean-checked by 22 August using LLMs from both Anthropic and OpenAI, then made public hours before OpenAI's Navier–Stokes claim. Tao calls it a breakthrough that makes forced Navier–Stokes blow-up look feasible. The arguments are heavily AI-assisted and the human-written papers are still being prepared."
+  summary: "Showed that smooth data with smooth forcing blows up in finite time for the IPM, 2D Boussinesq and 3D incompressible Euler equations, with Lean formalisations. The results were obtained on 15 August and Lean-checked by 22 August using LLMs from both Anthropic and OpenAI, then made public hours before OpenAI's Navier–Stokes claim. Tao calls it a breakthrough that makes forced Navier–Stokes blow-up look feasible. The arguments are heavily AI-assisted. Update 14 Nov 2026: the IPM paper (with Coiculescu) is on arXiv (2609.16470), but the Euler and Boussinesq manuscripts are still only PDFs on Buckmaster's site. Fan Zheng has since removed the forcing for IPM (arXiv 2610.06544)."
   url: https://terrytao.wordpress.com/2026/09/07/finite-time-blowup-with-smooth-forcing-term-for-the-incompressible-porous-medium-boussinesq-and-incompressible-euler-equations/
 
 - id: pinn-euler-r3-stable-singularity
@@ -2626,7 +2661,7 @@
   autonomy: autonomous
   problem: Navier–Stokes existence and smoothness (Clay alternatives C and D)
   tags: [navier-stokes, millennium-prize, blow-up, lean]
-  summary: "A 166-page paper claims that a 3D Navier–Stokes flow starting at rest, with a smooth force and bounded energy, blows up in finite time (Fefferman's alternatives C and D), with a Lean formalisation. The model is unnamed: OpenAI says only that it is an internal model 'significantly more capable than GPT-6 Astra', trained since 28 August through 'large-scale reinforcement learning on top of a previously pretrained model'. About 10,000 agents worked 88 hours (1–5 September) and GPT-6 Astra did the Lean work in 17 hours. The 'Bel' codename comes from an unconfirmed late-August leak about a 10T+ parameter pretrain succeeding 'Doug' (reportedly Astra's base); OpenAI has never named the base, so equating this model with Bel is speculation. Disputed: the unforced problem stays open, Alpöge and Buckmaster posted forced-Euler results hours earlier and raised credit and data-use complaints, and Clay said on 11 September that the problem has 'apparently been settled' without accepting a solution. On 21 September OpenAI said the same model had resolved 100+ other open problems, with no list published."
+  summary: "A 166-page paper claims that a 3D Navier–Stokes flow starting at rest, with a smooth force and bounded energy, blows up in finite time (Fefferman's alternatives C and D), with a Lean formalisation. The model is unnamed: OpenAI says only that it is an internal model 'significantly more capable than GPT-6 Astra', trained since 28 August through 'large-scale reinforcement learning on top of a previously pretrained model'. About 10,000 agents worked 88 hours (1–5 September) and GPT-6 Astra did the Lean work in 17 hours. The 'Bel' codename comes from an unconfirmed late-August leak about a 10T+ parameter pretrain succeeding 'Doug' (reportedly Astra's base). Disputed: the unforced problem stays open, Alpöge and Buckmaster posted forced-Euler results hours earlier and raised credit and data-use complaints, and Clay said on 11 September that the problem has 'apparently been settled' without accepting a solution. Update 14 Nov 2026: Clay has posted nothing since and lists the problem as 'Active', with no acceptance, rejection or formal review announced. The Lean code passes the Lean Kernel Arena's independent kernels and Buzzard's Comparator check, but Bastounis, Circelli and Hansen (arXiv 2610.08144) and Buzzard point to places where the Lean diverges from the PDF, so the written proof is still unverified. Lei and Ren's human exposition (arXiv 2609.35406, 2611.06869) calls it a major advance. The credit dispute is unresolved: Buckmaster renewed it in an IAS talk and a guest post on Tao's blog in October. OpenAI still has not named the model or confirmed 'Bel', and says the same model found a Yang–Mills existence proof on 9 Sep (separate entry). Its 6 Oct release of 721 manuscripts (github.com/openai/math) does not include the Navier–Stokes paper."
   url: https://openai.com/index/navier-stokes-solution/
 
 - id: openai-unforced-euler-blowup
@@ -2642,7 +2677,7 @@
   autonomy: autonomous
   problem: Finite-time blow-up for 3D incompressible Euler from smooth data on ℝ³
   tags: [euler, blow-up, fluid-pdes, lean]
-  summary: "A companion paper to the Navier–Stokes claim exhibits smooth, compactly supported, divergence-free initial data on ℝ³ whose unforced Euler solution blows up in finite time. That is the open case left by Elgindi's C^(1,α) blow-up and Chen–Hou's result in a bounded cylinder. OpenAI says about 100 agents produced it in roughly 50 hours as a warm-up; it builds on the Córdoba–Martínez-Zoroa amplification method and ships with a Lean certificate in OpenAI's public repository. No refereed or independent written review exists yet, and it drew far less attention than the Navier–Stokes claim."
+  summary: "A companion paper to the Navier–Stokes claim exhibits smooth, compactly supported, divergence-free initial data on ℝ³ whose unforced Euler solution blows up in finite time. That is the open case left by Elgindi's C^(1,α) blow-up and Chen–Hou's result in a bounded cylinder. OpenAI says about 100 agents produced it in roughly 50 hours as a warm-up; it builds on the Córdoba–Martínez-Zoroa amplification method and ships with a Lean certificate in OpenAI's public repository. No refereed or independent written review exists yet, and it drew far less attention than the Navier–Stokes claim. Update 14 Nov 2026: still no independent review, though its Lean code passes the Lean Kernel Arena checks. Mimi Dai used an idea from the construction to prove unforced blow-up for IPM (arXiv 2610.06712)."
   url: https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf
 
 - id: rentosertib-phase3
@@ -2717,8 +2752,42 @@
   summary: Lean 4/mathlib proof that a 2D configuration with at most mn distinct m×n
     patterns has a nonzero period; Palomar registry machine-checked it against a Mathlib-only
     statement. Submitter says GPT-6 Pro found the proof and he is not qualified to
-    digest it. No human expert review yet.
+    digest it. No human expert review yet; a 27 Sep README update added an exposition
+    written by Claude Opus 5.5, which no expert has checked either (as of 14 Nov 2026).
   url: https://github.com/boonsuan/nivat
+
+- id: zeta-5-irrationality
+  date: 2026-09-17
+  title: "ζ(5) proved irrational; Epoch counts it as a human + AI solution, with an independent Lean proof"
+  domain: math
+  field: number theory
+  system: Not described in the preprint (Epoch AI classifies the solution as human + AI)
+  org: Aabir Fauzan; Lean formalisation by Moritz Firsching
+  significance: 4
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Irrationality of ζ(5)
+  tags: [irrationality, zeta-values, lean, frontiermath-open-problems]
+  summary: "The preprint builds integer polynomials Q_n of degree 37n with 0 < Q_n(ζ(5)) < exp(−139n²/5) from normalised Hankel determinants, which proves ζ(5) irrational. It is the first specific odd zeta value beyond Apéry's ζ(3) (1979) shown irrational. Firsching's Lean formalisation proves the Formal Conjectures statement using only the standard axioms, with some local bounds done differently from the paper. Epoch marks its Breakthrough-tier Apéry problem as solved by 'human + AI', but the preprint describes no AI role, so the size of the AI contribution is unverified. Not refereed."
+  url: https://zenodo.org/records/22826419
+
+- id: landreman-grad-conjecture-astra
+  date: 2026-09-22
+  title: "GPT-6 Astra Pro finds explicit smooth 3D MHD equilibria that refute Grad's 1967 conjecture"
+  domain: math
+  field: mathematical physics (MHD equilibria)
+  system: GPT-6 Astra Pro
+  model: GPT-6 Astra Pro
+  modelId: gpt-6-astra
+  org: OpenAI model (used by Matt Landreman, University of Maryland)
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  problem: "Grad's conjecture (1967): smooth non-symmetric toroidal equilibria with non-constant pressure do not exist"
+  tags: [mhd, plasma-physics, stellarators, counterexample]
+  summary: "Two families of explicit non-axisymmetric magnetohydrostatic equilibria (equivalently, steady Euler flows) with exact nested toroidal flux surfaces and smooth non-constant pressure, written in elementary functions: one with rotational transform ι = 2 and one with sheared ι. Landreman says they were discovered using GPT-6 Astra Pro and confirmed by hand; the paper is under journal review. A day earlier Gómez-Serrano, Liehr and Taylor posted a Lean-certified existence proof of Grad counterexamples with exact C_N symmetry (arXiv 2609.24739). They used AI for details and the Lean code but say it did not supply the mathematical content. Landreman's contribution is therefore the explicit families, which serve as benchmarks for stellarator codes."
+  url: https://arxiv.org/abs/2609.26742
+
 - id: claude-art-enzyme-system
   date: 2026-09-23
   title: "Claude agents flag a CRISPR-like array-associated reverse-transcriptase system (ART)"
@@ -2729,8 +2798,554 @@
   modelId: claude-mythos-5
   org: Anthropic
   significance: 1
-  verification: claimed
+  verification: disputed
   autonomy: autonomous
   tags: [molecular-biology, reverse-transcriptase, agents]
-  summary: "From a single high-level prompt, about 950 agents screened 200k+ reverse transcriptases and spotted an unnoticed repeat array beside an RT in a jumbo phage. The resulting array-associated RT system shares traits of programmable DNA-editing systems, but its activity and function are not yet shown. Humans chose which of the agents' reports to pursue and ran the lab work. Preprint."
+  summary: "From a single high-level prompt, about 950 agents screened 200k+ reverse transcriptases and spotted an unnoticed repeat array beside an RT in a jumbo phage. The resulting array-associated RT system shares traits of programmable DNA-editing systems, but its activity and function are not yet shown. Humans chose which of the agents' reports to pursue and ran the lab work. Update 14 Nov 2026 (claimed → disputed): the preprint (bioRxiv 10.64898/2026.10.05.755809, 11 Oct) names Claude Mythos 5 and still shows only RNA-level evidence, with no enzyme activity. Nature updated its 25 Sep story with a claim by Mario Rodríguez Mestre (University of Copenhagen) that his group had studied the same system for years and uploaded information about it to Anthropic's models; Anthropic says the model was not trained on user transcripts. Hie's Stanford group independently reported repeat arrays beside unrelated RTs on 23 Sep."
   url: https://www.anthropic.com/news/claude-discovers-novel-enzyme-system
+
+- id: lila-autonomous-lab-oer-catalysts
+  date: 2026-09-24
+  title: "Lila Sciences' AI-guided lab finds iridium-free catalysts for acidic oxygen evolution"
+  domain: science
+  field: electrocatalysis (materials)
+  system: AI-guided closed-loop platform (more than 90% automated)
+  org: Lila Sciences
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  tags: [materials, catalysis, autonomous-lab, green-hydrogen]
+  summary: "A human-supervised closed loop of combinatorial sputter synthesis, high-throughput screening, machine-learning models and adaptive multi-objective optimisation tested 2,942 catalysts across 53 systems and 26 elements. The best Ir/Ru-free palladium-oxide catalyst (InMnPdOx) held its overpotential below 0.5 V for 1,000 hours in 1 M sulfuric acid; PdOx alone failed after about 200 hours. Iridium supply is a bottleneck for proton-exchange-membrane electrolysers. Preprint; all commentary so far comes from Lila staff."
+  url: https://arxiv.org/abs/2609.30133
+
+- id: nine-loop-hexagon-amplitude-claude
+  date: 2026-09-25
+  title: "Claude Fable 5.1 computes the nine-loop six-gluon amplitude in planar N=4 super-Yang–Mills"
+  domain: science
+  field: theoretical particle physics (scattering amplitudes)
+  system: Claude Fable 5.1 in Claude Science
+  model: Claude Fable 5.1
+  modelId: claude-fable-5.1
+  org: Anthropic (Liam Fitzpatrick, Siddharth Mishra-Sharma)
+  significance: 2
+  verification: expert-endorsed
+  autonomy: autonomous
+  problem: Nine-loop MHV hexagon amplitude in planar N=4 SYM
+  tags: [scattering-amplitudes, bootstrap, n4-sym, particle-physics]
+  summary: "Answering a challenge Matt von Hippel posed on 7 Aug, Claude computed the nine-loop MHV six-gluon symbol two independent ways. One was the form-factor and antipodal-duality route; the other was a direct hexagon-function bootstrap that Lance Dixon had thought too hard. Claude wrote all the code itself from a one-line prompt and 'keep going' nudges, at a total cost of about $1–2k; the two results agree, and Dixon checked them. Song He, Jirong Jing and Xiang Li had deposited the nine-loop symbol eight days earlier using GPT-6 for some constraints, and von Hippel notes Claude used known methods. Dixon received Claude credits and von Hippel was paid for his guest post."
+  url: https://www.anthropic.com/research/yes-claude-can-do-nine-loops
+
+- id: tess-planet-candidates-claude-code
+  date: 2026-09-25
+  title: "Amateurs using Claude Code find two TESS planet candidates; TESS later lists one as TOI-7930"
+  domain: science
+  field: astronomy (exoplanets)
+  system: Claude Code (Claude Opus 5.5 and others), with OpenAI models as cross-checkers
+  model: Claude Opus 5.5
+  modelId: claude-opus-5.5
+  org: Independent researchers Pavel Rabtsevich and Rishit Vora, using Anthropic models
+  significance: 1
+  verification: expert-endorsed
+  autonomy: collaborative
+  tags: [exoplanets, tess, citizen-science]
+  summary: "Rabtsevich's 25 Sep preprint reported a 1.4 Earth-radius candidate on a 3.18-day orbit around TIC 4206066, plus a tentative 11.1-day signal. On 6 Nov the TESS project listed both signals as TOI-7930, from its own QLP pipeline and credited to TESS rather than to a community submission. Separately, Vora's arXiv paper (19 Oct, submitted to AJ) reports a 3.75 Earth-radius sub-Neptune candidate with a 36.34-day period around TIC 402710280, found in an eight-day Claude Code session, with a pre-registered test of the 2027 transits. Both are candidates, not confirmed planets."
+  url: https://doi.org/10.5281/zenodo.22967456
+
+- id: list-total-colouring-conjecture-disproof
+  date: 2026-09-29
+  title: "ChatGPT 6 Astra Ultra finds a counterexample to the List Total Colouring Conjecture"
+  domain: math
+  field: graph theory
+  system: ChatGPT 6 Astra Ultra
+  model: GPT-6 Astra (Ultra)
+  modelId: gpt-6-astra
+  org: OpenAI model (used by Jonathan Noel)
+  significance: 2
+  verification: claimed
+  autonomy: autonomous
+  problem: List Total Colouring Conjecture (Borodin–Kostochka–Woodall; Juvan–Mohar–Škrekovski; Hilton–Johnson)
+  tags: [graph-theory, colouring, counterexample]
+  summary: "Exhibits a cubic graph with total chromatic number 4 and list total chromatic number 5, disproving the late-1990s conjecture that list and ordinary total chromatic numbers always agree. Noel says the model discovered the counterexample with little input from him. A six-page preprint about a finite, checkable object, but no independent check is on record."
+  url: https://arxiv.org/abs/2609.38417
+
+- id: schwartz-bootloops-claude-shaped-science
+  date: 2026-10-01
+  title: "Harvard's Matthew Schwartz uses Claude Fable 5 to produce 36 manuscripts in 18 fields"
+  domain: science
+  field: multiple (particle physics, ecology, genetics, economics)
+  system: Claude Fable 5 with the open-source BootLoops harness
+  model: Claude Fable 5
+  modelId: claude-fable-5
+  org: Matthew Schwartz (Harvard) with 19 co-authors; Anthropic
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  tags: [ai-scientist, feynman-integrals, ecology, replication]
+  summary: "From about 400 candidate 'Claude-shaped' problems, the project produced 36 manuscripts in three months. They include 30 elliptic Feynman integrals computed end to end by bootstrap (15 new), and a large-scale solution of Etienne's neutral-biodiversity equation showing Barro Colorado Island tree species turn over 4.5× faster than neutral theory allows. Others found evidence for gene conversion in 5.7 billion mutation pairs from the 1000 Genomes data, and re-ran 4,452 economics replication packages (NBER w35782), flagging discrepancies in 3,460, about a third of them at rounding level. Experts quoted in Anthropic's own post were lukewarm about some of the science, and Schwartz was an Anthropic contractor for the NBER work."
+  url: https://www.anthropic.com/research/claude-shaped-science
+
+- id: linear-hadwiger-conjecture-astra
+  date: 2026-10-04
+  title: "Linear Hadwiger conjecture proved, with the proof found by GPT-6 Astra"
+  domain: math
+  field: graph theory
+  system: GPT-6 Astra
+  model: GPT-6 Astra
+  modelId: gpt-6-astra
+  org: OpenAI model (used by Sergey Norin and Raphael Steiner)
+  significance: 3
+  verification: claimed
+  autonomy: collaborative
+  problem: "Linear Hadwiger conjecture: K_t-minor-free graphs are O(t)-colourable"
+  tags: [graph-theory, graph-minors, colouring, hadwiger]
+  summary: "Shows there is a constant C such that every K_t-minor-free graph is Ct-colourable, improving the O(t log log t) bound of Delcourt and Postle (2021). The authors say the proof was found by GPT-6 Astra following their directions. Two days later OpenAI's manuscript release claimed both a disproof of Hadwiger's exact conjecture and the stronger list-colouring bound χ_list ≤ C·h(G). Preprint; no independent check on record."
+  url: https://arxiv.org/abs/2610.05291
+
+- id: 3sum-apsp-hypotheses-refuted-claude
+  date: 2026-10-05
+  title: "Claude finds algorithms that refute the 3SUM and APSP hypotheses"
+  domain: math
+  field: fine-grained complexity
+  system: Internal Anthropic research model (one session, 16M output tokens); Lean proof by an internal model
+  model: Internal Claude research model
+  org: Anthropic model; paper by Josh Alman and Virginia Vassilevska Williams
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: 3SUM hypothesis; APSP hypothesis; Exact Triangle hypothesis
+  tags: [fine-grained-complexity, algorithms, 3sum, apsp, lean]
+  summary: "Deterministic algorithms solve 3SUM on n integers of polynomial size in O(n^1.9992) time and APSP with polynomially bounded integer weights in O(n^2.9995), the first polynomial improvements over the textbook algorithms. This refutes two of the central hardness hypotheses of fine-grained complexity, along with Exact Triangle and Zero-Weight k-Clique. Per the paper, Claude found the algorithm with no human input when it was asked to verify and improve cryptographic constructions based on Zero-k-Clique, and the authors then simplified, strengthened and wrote it up. Anthropic's Lean proof checks the headline running-time claims on a word-RAM model, verified with the independent nanoda kernel. Not yet refereed."
+  url: https://arxiv.org/abs/2610.06783
+
+- id: alphaprotein-novo-enzymes
+  date: 2026-10-05
+  title: "AlphaProtein Novo designs enzymes for non-natural reactions from scratch"
+  domain: science
+  field: protein design (enzymes)
+  system: AlphaProtein Novo with LigandMPNN and AlphaFold 3
+  model: AlphaProtein Novo
+  org: Google DeepMind, with Frances Arnold (Caltech) and Peng Liu (Pittsburgh)
+  significance: 2
+  verification: claimed
+  autonomy: tool
+  tags: [protein-design, enzymes, catalysis]
+  summary: "Given a catalytic motif, the model builds a whole new protein around it. Purified designs include a Kemp eliminase with kcat/KM of 14,600 M⁻¹s⁻¹, about 70× earlier novel-scaffold designs but still 10–100× below lab-evolved enzymes, plus serine esterases and a nitrene transferase with 99:1 regioselectivity and 94% ee. Its DEHP enzymes only perform the first hydrolysis step and are weaker than natural enzymes at room temperature, but they stay active at 90 °C and in 75% acetonitrile, where natural ones fail. Code and weights are released; preprint only."
+  url: https://www.biorxiv.org/content/10.64898/2026.10.01.756017v1
+
+- id: gemini-4-stellarator-equilibria
+  date: 2026-10-05
+  title: "Gemini 4 agents extend exact 3D plasma equilibria to break stellarator symmetry"
+  domain: science
+  field: plasma physics (fusion)
+  system: Gemini 4 as a small agent team in Google Antigravity; Gemini 4 Argon for drafting and verification code
+  model: Gemini 4 (pre-release)
+  org: Google DeepMind (Jonathan Citrin, Brendan Tracey) with Opal Issan and Matt Landreman
+  significance: 1
+  verification: claimed
+  autonomy: collaborative
+  tags: [plasma-physics, stellarators, mhd, fusion]
+  summary: "Given Landreman's two analytic families and the open questions his paper listed, the agents proposed generalisations with a symmetry-breaking parameter within hours. The result is exact non-axisymmetric MHD equilibria without stellarator symmetry, usable as test cases for stellarator equilibrium codes. The authors chose the problem, steered the agents through rounds of adversarial review, and re-derived every result. An incremental generalisation; Landreman is a co-author, so it is not independent validation of his paper."
+  url: https://arxiv.org/abs/2610.07304
+
+- id: openai-math-manuscript-release
+  date: 2026-10-06
+  title: "OpenAI releases 721 manuscripts in which an unnamed internal model claims hundreds of open problems"
+  domain: math
+  field: multiple (number theory, complexity, analysis, geometry, operator algebras)
+  system: Unnamed internal OpenAI model (about 3 hours of ChatGPT Pro compute per result; about 4,000 problems posed)
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: claimed
+  autonomy: autonomous
+  tags: [aggregate, lean, openai-math]
+  summary: "github.com/openai/math holds 721 manuscripts in 373 result families. OpenAI calls them raw research data from a fixed procedure, defers to mathematicians on credit, and lists two exceptions to the procedure (a zeta zero-free region and Hodge for CM abelian varieties). About 42% of headline results come with Lean proofs checked against Comparator statements. Claims beyond those with their own entries include: BSD in Selmer corank ≤ 1, the rational Hodge conjecture for CM abelian varieties, L = RL = BPL, a counterexample to Kaplansky's zero-divisor conjecture, Brennan's and Nagata's conjectures, Borsuk failing in dimension 9, the plane not being 5-colourable, unit distances O(n^(4/3−δ)), and claims touching 25 Erdős problems. On 7 Oct OpenAI withdrew three Hodge-related papers over a sign error and revised 14 others. Bloom notes plagiarism and priority complaints, and Buzzard (12 Nov) found that about 38 of 290 Lean bundles do not state the paper's main theorem. Most results have had no expert review; a $5M Simons Foundation contribution and community review repositories followed."
+  url: https://github.com/openai/math
+
+- id: openai-quasi-riemann-hypothesis
+  date: 2026-10-06
+  title: "OpenAI model proves the quasi-Riemann hypothesis (no zeros with Re s > 7/8) and rules out Landau–Siegel zeros"
+  domain: math
+  field: analytic number theory
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 5
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Quasi-Riemann hypothesis for Dirichlet L-functions; Landau–Siegel zeros
+  tags: [riemann-zeta, l-functions, siegel-zeros, lean, openai-math]
+  summary: "Family 003 of OpenAI's release proves that ζ(s) and every Dirichlet L-function have no zeros with Re s > 7/8, going through finite-order Hecke L-functions over Q(√−3). It also proves a uniform gap 1 − β ≥ c/log q for real zeros, which rules out Landau–Siegel zeros. Both are proved in Lean against OpenAI's Comparator statements. OpenAI says its zeta zero-free-region work did not follow its fixed procedure, and a companion Re s > 11/12 proof was human-edited. Humans have engaged seriously: Banks re-derived the Siegel-zero argument with explicit constants, Kerr posted a simpler proof, Baiying Liu nudged 7/8 to 0.87496 by the same strategy, and Frei–Sofos–Widmer used the result to make the Ellenberg–Venkatesh class-group bounds unconditional. Not refereed; the Riemann hypothesis itself is untouched."
+  url: https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf
+
+- id: openai-unique-games-conjecture
+  date: 2026-10-06
+  title: "OpenAI model proves Khot's Unique Games Conjecture"
+  domain: math
+  field: computational complexity (hardness of approximation)
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Unique Games Conjecture (Khot, 2002)
+  tags: [complexity, pcp, hardness-of-approximation, lean, openai-math]
+  summary: "Family 102 proves that, for large enough p, it is NP-hard to tell unique-games instances that are 99% satisfiable from ones that are 1% satisfiable. The conjecture implies optimal inapproximability for many problems, including Max-Cut at the Goemans–Williamson ratio and Vertex Cover at factor 2; the family also proves several of these directly. A Lean formalisation accompanies it. Dana Moshkovitz studied the proof with Subhash Khot, Johan Håstad and Dor Minzer and gave technical talks on it at the Simons Institute and UT Austin (4 Nov); Scott Aaronson calls it the crown jewel of the release. Not refereed."
+  url: https://scottaaronson.blog/?p=10232
+
+- id: openai-matmul-omega-9-4
+  date: 2026-10-06
+  title: "OpenAI model proves the matrix multiplication exponent ω ≤ 9/4"
+  domain: math
+  field: algebraic complexity
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Matrix multiplication exponent ω
+  tags: [matrix-multiplication, algebraic-complexity, lean, openai-math]
+  summary: "Family 107 proves ω ≤ 9/4 over ℂ, down from about 2.3712 after decades of laser-method refinements; the August 2026 record set with AlphaEvolve's help was 2.371177. The proof uses degenerations of polynomial-multiplication tensors in Strassen's asymptotic-spectrum framework and comes with a Lean proof. Rafael Pass gave a self-contained constructive proof with an explicit O(n^(9/4+γ)) algorithm (arXiv 2610.28627), and Doğan, Lysikov, Sakabe and Walter posted an exposition built on a different tool (arXiv 2611.09716). Not refereed."
+  url: https://arxiv.org/abs/2610.28627
+
+- id: openai-free-group-factors-isomorphic
+  date: 2026-10-06
+  title: "OpenAI model proves the free group factors are isomorphic"
+  domain: math
+  field: operator algebras
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Free group factor isomorphism problem
+  tags: [von-neumann-algebras, free-probability, lean, openai-math]
+  summary: "Family 287 proves L(F₂) ≅ L(F₃), so all interpolated free group factors, including L(F_∞), are isomorphic and their common factor has fundamental group ℝ>0. It resolves one of the best-known open problems about von Neumann algebras, where Dykema and Rădulescu had shown the answer was all-or-nothing. It ships with a Lean formalisation and a released summary of the model's reasoning. Shlyakhtenko built on it to show that C*-algebras generated by free semicircular n-tuples are isomorphic for every n ≥ 2 (arXiv 2610.19590). Not refereed."
+  url: https://arxiv.org/abs/2610.19590
+
+- id: openai-thompson-group-f-nonamenable
+  date: 2026-10-06
+  title: "OpenAI model proves Thompson's group F is not amenable"
+  domain: math
+  field: geometric group theory
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Amenability of Thompson's group F
+  tags: [group-theory, amenability, lean, openai-math]
+  summary: "Family 248 proves that F, the group of dyadic piecewise-linear homeomorphisms of the interval, is nonamenable. This settles a question open since the 1970s, with a history of failed claims in both directions. A Lean formalisation accompanies it, and Sang-hyun Kim and Yash Lodha posted a human-written exposition (arXiv 2610.18360). Not refereed."
+  url: https://arxiv.org/abs/2610.18360
+
+- id: openai-hilbert-tenth-over-q
+  date: 2026-10-06
+  title: "OpenAI model resolves Hilbert's tenth problem over ℚ negatively"
+  domain: math
+  field: number theory / logic
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: expert-endorsed
+  autonomy: autonomous
+  problem: Hilbert's tenth problem over the rationals
+  tags: [hilbert-tenth-problem, diophantine, undecidability, openai-math]
+  summary: "Family 004 proves that no algorithm decides whether an integer polynomial in any number of variables has a rational zero, the rational version of the question Matiyasevich settled for integers in 1970. There is no Lean proof. Ashay Burungale then proved independently that ℤ is Diophantine in ℚ, via a polynomial of degree at most four. He says the proof was inspired by OpenAI's work but avoids its 2-adic inputs, and it also refutes Mazur's conjecture on the topology of rational points (arXiv 2611.16130). Not refereed."
+  url: https://arxiv.org/abs/2611.16130
+
+- id: openai-erdos-3-arithmetic-progressions
+  date: 2026-10-06
+  title: "OpenAI model proves Erdős's $5,000 conjecture on arithmetic progressions (Erdős #3)"
+  domain: math
+  field: additive combinatorics
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: "Erdős #3 ($5,000): a set with divergent reciprocal sum contains arbitrarily long arithmetic progressions"
+  tags: [erdos, szemeredi, arithmetic-progressions, lean, openai-math]
+  summary: "Family 159 claims quasipolynomial bounds in Szemerédi's theorem, r_k(N) ≤ C_k·N·exp(−c_k(log N)^(ε_k)) for every k ≥ 3. That implies Erdős's conjecture that a set of positive integers with divergent reciprocal sum contains arbitrarily long arithmetic progressions; only k = 3 was known (Bloom–Sisask 2020). erdosproblems.com links a formalised proof of the original conjecture; per Bloom, the Lean code proves a weaker bound that still suffices. Bloom and James Leng read the 198-page paper as a synthesis of existing methods. Not refereed."
+  url: https://www.erdosproblems.com/3
+
+- id: openai-hadwiger-conjecture-disproof
+  date: 2026-10-06
+  title: "OpenAI model disproves Hadwiger's 1943 conjecture, even for fractional colouring"
+  domain: math
+  field: graph theory
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Hadwiger's conjecture (1943)
+  tags: [graph-theory, graph-minors, colouring, counterexample, lean, openai-math]
+  summary: "Family 157 constructs arbitrarily large graphs with independence number at most 2 whose fractional chromatic number exceeds their largest clique-minor order. This refutes Hadwiger's conjecture χ(G) ≤ h(G) and its fractional form, and also a fractional Colin de Verdière bound. In the other direction it proves χ_list(G) ≤ C·h(G), stronger than the linear Hadwiger theorem Norin and Steiner posted with GPT-6 Astra two days earlier. A Lean proof accompanies it; no expert assessment is on record yet."
+  url: https://github.com/openai/math/blob/main/lean/docs/157.md
+
+- id: openai-catalan-constant-irrational
+  date: 2026-10-06
+  title: "OpenAI model proves Catalan's constant irrational, with a Lean proof"
+  domain: math
+  field: number theory
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 3
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Irrationality of Catalan's constant
+  tags: [irrationality, number-theory, lean, frontiermath-open-problems, openai-math]
+  summary: "Family 005 proves Catalan's constant G irrational, and a community Comparator run accepted its Lean theorem catalan_irrational. The manuscript is dated 24 Sep and was released on 6 Oct. It cites Zhi-Wei Sun's disputed September proof but uses none of it. Frank Calegari remarked that it contains genuinely new ideas, or at least new optimisations, and Epoch counts it as solving the Catalan target of its Apéry-style FrontierMath problem. Not refereed."
+  url: https://github.com/openai/math/blob/main/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf
+
+- id: baker-de-novo-proteases
+  date: 2026-10-14
+  title: "Deep-learning-designed proteases cut chosen disease proteins (Baker lab, two Nature papers)"
+  domain: science
+  field: protein design (enzymes)
+  system: RFdiffusion / RFdiffusion2 with AlphaFold 3
+  org: University of Washington Institute for Protein Design (Baker lab)
+  significance: 3
+  verification: peer-reviewed
+  autonomy: tool
+  tags: [protein-design, enzymes, proteases, rfdiffusion]
+  summary: "De novo metalloproteases: 36% of 135 designs cut at the targeted bond, the best accelerated it more than 10⁸-fold, and designs selectively cleaved TDP-43, amyloid-β and serum amyloid A and released caged cytokines. De novo cysteine proteases with folds unlike natural ones: 13 of 69 were active, crystal structures matched designs within 1.2 Å, and they worked in mammalian cells. A Science paper the next day (RFdiffusion3) reported zero-shot active phosphotriesterases and zinc proteases. This is programmable, sequence-specific protein cutting designed from scratch, with AI as the design instrument."
+  url: https://www.nature.com/articles/s41586-026-11167-2
+
+- id: gpt-rosalind-perturb-seq-agents
+  date: 2026-10-16
+  title: "1,946 GPT-Rosalind agents analyse a 7.7M-cell mouse-brain Perturb-seq atlas in 32 minutes"
+  domain: science
+  field: neurogenomics
+  system: Distributed GPT-Rosalind-5.5 agents, one per perturbation
+  model: GPT-Rosalind-5.5
+  org: OpenAI, PerturbAI and Scripps Research (Xin Jin lab)
+  significance: 1
+  verification: claimed
+  autonomy: collaborative
+  tags: [genomics, agents, neuroscience]
+  summary: "Each agent analysed one gene knockout's precomputed differential-expression results, searched the literature and proposed explanations; the parallel pass took 32 minutes of wall-clock time. The agents recovered the source paper's conclusions, which had been withheld from them, and blinded reviewers preferred the multi-agent reports in 45 of 60 judgments. New leads have no wet-lab validation: a strong Tsc2 but weak Tsc1 effect in cerebellar inhibitory neurons, and Dctn1 knockout raising cholesterol-synthesis genes. Preprint; OpenAI's post followed on 21 Oct."
+  url: https://www.biorxiv.org/content/10.64898/2026.10.15.759436v1
+
+- id: scorpion-toxin-binders-claude
+  date: 2026-10-20
+  title: "Claude designs nanomolar binders against scorpion neurotoxins, confirmed by two independent labs"
+  domain: science
+  field: protein design (antitoxins)
+  system: Internal Anthropic research model in Claude Science (300+ sub-agents)
+  model: Internal Claude research model
+  org: Anthropic, with Citrini Research
+  significance: 2
+  verification: expert-endorsed
+  autonomy: autonomous
+  tags: [protein-design, binders, antivenom, agents]
+  summary: "From one 35-page prompt and four follow-up messages, a 64-hour run generated 318,484 designs with 12 tools and chose 180 for synthesis; humans added 31 more. Adaptyv Bio and Twist Bioscience measured them independently, and a hit had to pass in both labs: 17 of the 211 bound a target toxin, and the best two (Cn2-B1, Cn2-B2) reached low single-digit nM affinity at the epitope of a known neutralising antibody. No design bound several toxins, so the multi-toxin goal failed, and there is no neutralisation or animal data, so this is not yet an antivenom; Anthropic calls the 18% single-toxin hit rate typical. Not peer-reviewed; the designs are released."
+  url: https://www.anthropic.com/research/claude-scorpion-toxin-binder-design
+
+- id: omnii-1-phage-patient
+  date: 2026-10-20
+  title: "Radical Numerics' Omnii-1 genome model designs phages given to a patient; a credit dispute follows"
+  domain: science
+  field: phage therapy / genome design
+  system: Omnii-1 multimodal genome language model
+  model: Omnii-1
+  org: Radical Numerics (with Tabula Bioscience, initially uncredited)
+  significance: 2
+  verification: disputed
+  autonomy: tool
+  tags: [phage-therapy, genome-design, antibiotic-resistance]
+  summary: "Omnii-1 redesigned T7 tail fibres: 69.9% of variants with 11–15 changes stayed active, versus 4.8% for random edits, and 2,161 of 6,694 active variants beat the wild type. A designed cocktail that cleared a patient's antibiotic-resistant E. coli isolate in vitro was given to one patient through a physician-led compassionate-use pathway. The clinical outcome has not been reported, there is no preprint, and the post does not name the regulator. George Church resigned from the company over the omission of Tabula Bioscience, which did much of the work, and Radical Numerics apologised on 9 Nov. Earlier generative phage-design work makes its 'world first' framing contestable."
+  url: https://www.radicalnumerics.ai/blog/omnii-phage
+
+- id: openai-eth-refutation-and-anthropic
+  date: 2026-10-26
+  title: "OpenAI and Anthropic models independently refute the Exponential Time Hypothesis"
+  domain: math
+  field: computational complexity
+  system: Unnamed internal OpenAI model; separately, an internal Anthropic research Claude model
+  model: Unnamed internal OpenAI model / internal Claude research model
+  org: OpenAI and Anthropic (independently)
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Exponential Time Hypothesis (Impagliazzo–Paturi, 1999)
+  tags: [complexity, sat, eth, seth, lean]
+  summary: "OpenAI posted a deterministic polynomial-space algorithm that counts satisfying assignments of k-CNF formulas in 2^(O_k(n log log n/√log n)) time, which refutes ETH and so SETH. Its Lean proof establishes a slightly weaker but still subexponential bound and leaves the final step to ETH informal. About six hours later Anthropic published an independent Claude proof, by tensor-network contraction, with the same exponent; its Lean theorem ETHIsFalse is checked with the independent nanoda kernel, on Turing machines, with the RAM translation informal. The algorithms beat brute force only for astronomically large n (beyond 10^10,000 by Anthropic's estimate). A working group led by Impagliazzo, Paturi and Ryan Williams is examining OpenAI's proof and says its involvement is not certification; Lance Fortnow wrote that ETH is 'toast'. P vs NP is unaffected."
+  url: https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf
+
+- id: openai-local-smoothing-kakeya
+  date: 2026-10-26
+  title: "OpenAI model proves Sogge's local smoothing conjecture, giving Kakeya and Bochner–Riesz in every dimension"
+  domain: math
+  field: harmonic analysis
+  system: Unnamed internal OpenAI model
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Local smoothing conjecture; Kakeya conjecture; Bochner–Riesz conjecture; Fourier restriction
+  tags: [harmonic-analysis, kakeya, restriction, lean, openai-math]
+  summary: "A 59-page manuscript proves local smoothing for the wave equation in every dimension n ≥ 2, with ε loss above the sharp threshold. From it the paper derives the Bochner–Riesz conjecture, Stein's square-function bounds, and restriction for the sphere, paraboloid and cone in the interior of the conjectured range. It also derives the Kakeya and Nikodym maximal conjectures and full Hausdorff dimension of Kakeya sets in every ℝⁿ; Wang and Zahl had settled ℝ³ in 2025. Six headline theorems are Lean-checked against OpenAI's own Comparator statements, without the independent nanoda kernel. OpenAI released the model output directly, and no named expert has assessed it yet."
+  url: https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf
+
+- id: axiom-cfsg-lean-formalization
+  date: 2026-10-26
+  title: "Axiom's AI agents formalise the classification of finite simple groups in Lean"
+  domain: math
+  field: group theory (formalisation)
+  system: Swarms of AI agents directed by Axiom staff (model not named)
+  org: Axiom Math
+  significance: 2
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Classification of finite simple groups (formalisation)
+  tags: [lean, autoformalization, group-theory]
+  summary: "Over 24 days, Axiom's engineers and mathematicians directed dozens of agents to write about 43.1 million lines of Lean proving the classification, whose human proof spans roughly 15,000 pages in over 500 articles. The work turned up 34 noteworthy deviations from the published record, the largest around the Unbalanced Group Theorem, and a new group-theory result; Axiom says it will publish an errata list. Kevin Buzzard notes that the statement rests on about 5,600 lines of AI-written definitions in the Tau Ceti library that no human has checked. A formalisation of a known theorem, not new mathematics."
+  url: https://axiommath.ai/research/the-enormous-theorem-formalized/
+
+- id: openai-yang-mills-existence
+  date: 2026-10-26
+  title: "OpenAI model constructs 4D quantum Yang–Mills theory; Gross-led panel gives a first positive assessment"
+  domain: math
+  field: mathematical physics (constructive quantum field theory)
+  system: Unnamed internal OpenAI model (the Navier–Stokes model, per OpenAI)
+  model: Unnamed internal OpenAI model
+  org: OpenAI; assessment by the Yang–Mills group (Gross, Douglas, Jaffe, Klebanov, Nekrasov)
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Yang–Mills existence (existence half of the Clay Millennium Problem; mass gap not addressed)
+  tags: [yang-mills, quantum-field-theory, millennium-prize, lean]
+  summary: "On 26 Oct OpenAI said the internal model behind its Navier–Stokes claim had proved existence of four-dimensional quantum Yang–Mills theory. It also claimed QCD and a 'unified completion' of the Standard Model but has released nothing on those. An expert group chaired by David Gross, whose members Gross picked after OpenAI approached him, released its first assessment and OpenAI's Lean code on 10 Nov. It judges that the code builds a Wightman theory as a scaling limit of 4D Wilson lattice gauge theory for any compact simple gauge group, which it takes to be pure Yang–Mills. Limits: the infinite-volume limit is only subsequential, the vacuum is not characterised, and there is no mass gap, so the Clay problem is not solved. The Lean rebuild passed an axiom audit and Comparator, using Lean's own kernel only, and the reviewers say they do not yet fully understand the proof."
+  url: https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf
+
+- id: anthropic-drug-development-partners
+  date: 2026-10-27
+  title: "Anthropic reports early Claude-driven drug-development results, including a muscular-dystrophy mouse study"
+  domain: science
+  field: drug discovery
+  system: Claude (versions not stated), including Claude Code
+  model: Claude (versions not stated)
+  org: Anthropic, with Mithril Medicine (acquired), Generate Biomedicines, Divergence Labs, BigHat and Enveda
+  significance: 1
+  verification: claimed
+  autonomy: collaborative
+  tags: [drug-discovery, antibodies, cell-therapy]
+  summary: "The only in vivo result is Mithril's. In dyW mice with LAMA2 congenital muscular dystrophy, a tetravalent antibody raised evoked muscle force 1.95× over vehicle (n = 7 vs 4, P = 0.057 on the primary test). Generate reports a CAR intracellular domain about 70% shorter with about 10× receptor expression (bioRxiv, 29 Oct), and Divergence about 35,000 antibody designs in a month with in vitro hits against IgE. Nature's coverage stressed how many human scientists and contract labs were still involved. Company reports, none peer-reviewed."
+  url: https://www.anthropic.com/research/early-progress-drug-development
+
+- id: evo2-in-context-enhancers-mouse-brain
+  date: 2026-10-29
+  title: "Evo 2 designs cell-type-specific enhancers that work in the living mouse brain"
+  domain: science
+  field: genome design (gene regulation)
+  system: Evo 2 (in-context learning)
+  model: Evo 2
+  org: Arc Institute / Stanford (Brian Hie lab)
+  significance: 2
+  verification: claimed
+  autonomy: tool
+  tags: [genome-design, enhancers, aav, neuroscience]
+  summary: "Prompting Evo 2 in context produced de novo enhancers. Nine were packaged in AAV and injected into mice: seven expressed, six localised, and two labelled layer-5 extratelencephalic neurons with 73% and 95% specificity, which the authors say matches or beats the most specific commercial synthetic enhancer. It is one of the few generative-genomics designs validated in vivo. Preprints only, with no independent replication."
+  url: https://arcinstitute.org/news/evo-2-in-context-learning
+
+- id: autodna-autonomous-lab
+  date: 2026-11-04
+  title: "AutoDNA: an AI-native lab runs 11,382 molecular-biology operations from one prompt (Nature)"
+  domain: science
+  field: laboratory automation (molecular biology)
+  system: AutoDNA AI-native autonomous laboratory
+  org: Shanghai Jiao Tong University
+  significance: 1
+  verification: peer-reviewed
+  autonomy: autonomous
+  tags: [autonomous-lab, dna-synthesis, lab-automation]
+  summary: "The system drove more than 20 instrument types through 11,382 operations over about eight days. It matched expert-optimised yields for enzymatic DNA synthesis, completed a DNA data-storage write-read cycle with exact recovery, and confirmed a clinically detected KRAS G13D mutation. There were 14 hardware errors, six of which needed human hands. Outside commentators noted that restocking and maintenance were excluded from the autonomy claim and that no new biology was found."
+  url: https://www.nature.com/articles/s41586-026-11228-6
+
+- id: vault-particle-structure-claude
+  date: 2026-11-04
+  title: "Claude helps Anthropic's lab solve the first structures of bacterial and phage vault particles"
+  domain: science
+  field: structural biology
+  system: Claude models in Claude Science, Claude Code and internal tools
+  model: Claude (versions not stated)
+  org: Anthropic life-sciences lab
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  tags: [structural-biology, cryo-em, vaults, agents]
+  summary: "Vaults are giant hollow protein barrels found in most animal cells, with unknown function. Under human direction, Claude searched 15 billion proteins and found vault homologs in 29 bacterial and 4 archaeal phyla. It also designed the constructs, cut purification from three days to about 90 minutes, and processed the cryo-EM data. Seven of 15 soluble candidates formed vault-like particles and cryo-EM confirmed four. The phage L05 vault has 96 chains (about 9.5 MDa), and each copy binds an unidentified small molecule resembling coenzyme A, a first hint at function. Humans overrode Claude twice. Preprint; the only outside expert quoted is a paid consultant."
+  url: https://www.anthropic.com/research/investigating-vault-particles-with-claude
+
+- id: aaronson-ambainis-conjecture-psi
+  date: 2026-11-06
+  title: "PSI's research system, running a non-public Anthropic model, proves the Aaronson–Ambainis conjecture"
+  domain: math
+  field: quantum computing theory (analysis of Boolean functions)
+  system: PSI internal research system running instances of a non-public Anthropic model
+  model: Non-public Anthropic model
+  org: Physical Superintelligence (PSI)
+  significance: 3
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Aaronson–Ambainis conjecture (2009)
+  tags: [quantum-query-complexity, boolean-functions, lean]
+  summary: "Every bounded low-degree polynomial on the Boolean cube with constant variance has a variable of influence at least 1/poly(d). So quantum query algorithms have at most a polynomial advantage over classical ones on almost all inputs, answering a 1998 question of Fortnow and Rogers. PSI says its system had a complete, Lean-accepted proof on the third day of a run on its own infrastructure, building on Lovett–Zhang and Reimer, and later improved the bound twice. Aaronson welcomed it while noting it rules out speedups most experts already doubted. Blanc, Docter, Strassle and Tan, who settled a special case in August, are reading it. Not refereed."
+  url: https://psi.inc/research/aaronson-ambainis/
+
+- id: schoen-lens-space-yamabe-astra
+  date: 2026-11-06
+  title: "Schoen's conjecture on the Yamabe invariant of lens spaces proved, with the main proof generated by ChatGPT Astra"
+  domain: math
+  field: differential geometry (geometric analysis)
+  system: ChatGPT Astra
+  model: ChatGPT Astra (version not stated)
+  org: OpenAI model (used by Liam Mazurowski, Tongrui Wang, Xuan Yao and Xin Zhou)
+  significance: 2
+  verification: claimed
+  autonomy: autonomous
+  problem: Schoen's conjecture on the Yamabe invariant of lens spaces
+  tags: [differential-geometry, yamabe-invariant, poincare-einstein]
+  summary: "Proves that the round metric attains the Yamabe invariant of every lens space, with rigidity, as Schoen conjectured; Bray and Neves had handled ℝP³ in 2004. The key step builds a ℤ_p-equivariant Poincaré–Einstein filling for every ℤ_p-invariant Yamabe-positive conformal class on S³. The authors state that the proof of the main theorem was generated by AI. Loren (arXiv 2610.18793, 13 Oct) independently posted similar results, which the paper cites. Preprint, with no independent check yet."
+  url: https://arxiv.org/abs/2611.08957
+
+- id: dvir-real-lcc-astra
+  date: 2026-11-09
+  title: "ChatGPT Astra constructs constant-query locally correctable codes over the reals, conjectured impossible"
+  domain: math
+  field: coding theory / theoretical computer science
+  system: ChatGPT Astra
+  model: ChatGPT Astra (version not stated)
+  org: OpenAI model (used by Zeev Dvir)
+  significance: 2
+  verification: claimed
+  autonomy: autonomous
+  problem: Existence of constant-query locally correctable codes over ℝ
+  tags: [coding-theory, locally-correctable-codes, counterexample]
+  summary: "Dvir's note describes a construction found by ChatGPT Astra: low-degree polynomial evaluations on an integer grid, decoded with a smooth sampler of random quadratic curves through each point. Constant-query LCCs were known only over fields of positive characteristic and were conjectured not to exist over the reals, a question tied to Sylvester–Gallai-type rigidity. Dvir, a leading expert on the problem, wrote it up; no independent check yet."
+  url: https://arxiv.org/abs/2611.13281
+
+- id: fable-5-2-holography-results
+  date: 2026-11-09
+  title: "Claude model solves two holography problems featured in the Claude Fable 5.2 launch"
+  domain: science
+  field: theoretical physics (holography, conformal bootstrap)
+  system: Internal Claude research model; one result reproduced by Claude Opus 5.5
+  model: Internal Claude research model
+  org: Anthropic
+  significance: 2
+  verification: claimed
+  autonomy: autonomous
+  tags: [holography, conformal-bootstrap, black-holes]
+  summary: "One Hexagon preprint proves the exact optimal slope of the spinless modular bootstrap, Λ = 12π²/(π² + 4·arcsinh²1) ≈ 9.1266, where only 8.503 ≤ Λ ≤ 12 was known; public Claude Opus 5.5 later reproduced it independently. The other computes the three-loop quartic Polyakov-loop coefficient for weakly coupled N=4 super-Yang–Mills on a sphere and finds the Hawking–Page transition stays first order, completing a 2003 analysis. Both are tagged 'primarily AI-generated' and were checked by unnamed physicists. Hexagon moderates submissions but does not referee them, and no named outside expert has commented."
+  url: https://hexagonmath.org/2611.00174v1

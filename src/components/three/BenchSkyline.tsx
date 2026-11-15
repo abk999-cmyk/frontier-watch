@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { Model } from '../../../shared/types.ts';
 import { fmtBench } from '../../lib/format.ts';
+import { DPR, LOW_POWER } from '../../lib/perf.ts';
 import { useTokens } from '../../lib/tokens.ts';
 import { openModel } from '../../lib/ui-state.ts';
 import type { CellInfo, Column } from '../../tabs/bench/columns.ts';
@@ -36,7 +37,7 @@ function CameraRig({ span }: { span: number }) {
  * "Benchmark skyline": one instanced bar per filled cell. x = models in release
  * order, z = benchmark columns, height = score relative to the column's range.
  */
-export default function BenchSkyline({ models, cols, cells }: { models: Model[]; cols: Column[]; cells: Map<string, CellInfo> }) {
+export default function BenchSkyline({ models, cols, cells, active = true }: { models: Model[]; cols: Column[]; cells: Map<string, CellInfo>; active?: boolean }) {
   const t = useTokens();
   const mesh = useRef<THREE.InstancedMesh>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -78,7 +79,7 @@ export default function BenchSkyline({ models, cols, cells }: { models: Model[];
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <Canvas camera={{ position: [span * 0.78, span * 0.62, span * 0.95], fov: 38 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+    <Canvas camera={{ position: [span * 0.78, span * 0.62, span * 0.95], fov: 38 }} dpr={DPR} frameloop={active ? 'always' : 'never'} gl={{ antialias: !LOW_POWER, alpha: true, powerPreference: 'high-performance' }}>
       <CameraRig span={span} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[10, 18, 8]} intensity={1.3} />

@@ -15,6 +15,8 @@ interface PanelProps {
 export function Panel({ title, kicker, actions, footer, children, className = '', bodyClassName = '', id }: PanelProps) {
   const ref = useRef<HTMLElement>(null);
   const onMove = (e: PointerEvent) => {
+    // Mouse only: on touch, pointermove fires during scroll and would repaint the panel each frame.
+    if (e.pointerType !== 'mouse') return;
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();

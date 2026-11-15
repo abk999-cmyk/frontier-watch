@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { AsiItem, AsiStatus } from '../../../shared/types.ts';
+import { DPR, LOW_POWER } from '../../lib/perf.ts';
 import { useTokens, type Tokens } from '../../lib/tokens.ts';
 
 const RINGS: Record<1 | 2 | 3, { r: number; tilt: [number, number, number]; speed: number; label: string }> = {
@@ -138,13 +139,13 @@ function CoreStar({ score, t }: { score: number; t: Tokens }) {
   );
 }
 
-export default function AsiConstellation({ items, statuses, score, selected, onSelect }: { items: AsiItem[]; statuses: Map<number, AsiStatus>; score: number; selected: number | null; onSelect: (id: number) => void }) {
+export default function AsiConstellation({ items, statuses, score, selected, onSelect, active = true }: { items: AsiItem[]; statuses: Map<number, AsiStatus>; score: number; selected: number | null; onSelect: (id: number) => void; active?: boolean }) {
   const t = useTokens();
   const [hovered, setHovered] = useState<number | null>(null);
   const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const byPhase = useMemo(() => ({ 1: items.filter((i) => i.phase === 1), 2: items.filter((i) => i.phase === 2), 3: items.filter((i) => i.phase === 3) }), [items]);
   return (
-    <Canvas camera={{ position: [0, 7.6, 8.4], fov: 44 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }} onPointerMissed={() => setHovered(null)}>
+    <Canvas camera={{ position: [0, 7.6, 8.4], fov: 44 }} dpr={DPR} frameloop={active ? 'always' : 'never'} gl={{ antialias: !LOW_POWER, alpha: true, powerPreference: 'high-performance' }} onPointerMissed={() => setHovered(null)}>
       <CoreStar score={score} t={t} />
       {([1, 2, 3] as const).map((p) => (
         <Ring key={p} phase={p} items={byPhase[p]} statuses={statuses} t={t} selected={selected} hovered={hovered} onHover={setHovered} onSelect={onSelect} spin={!reduced} />

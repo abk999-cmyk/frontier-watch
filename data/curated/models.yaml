@@ -1,6 +1,7 @@
 # Model registry. IDs are stable; the registry research pass enriches the other fields.
 # Enriched 2026-09-24: dates verified (first public availability; announcement date for restricted/unreleased models),
 # pretrain lineage, Epoch ids (effort suffix stripped) and ECI names checked against the local Epoch snapshot.
+# Updated 2026-11-14: releases from 2026-09-24 to 2026-11-14 added; Gemini 3.5 Pro status and new ECI names re-checked.
 
 # ── OpenAI ──────────────────────────────────────────────
 - id: gpt-4
@@ -376,6 +377,7 @@
   pretrainNote: "\"Trained with similar methods as GPT-6 Astra\"; whether it shares Astra's base is undisclosed"
   openWeights: false
   epochIds: ["gpt-6-sol"]
+  eciNames: ["GPT-6 Sol"]
   sources:
     - https://openai.com/index/introducing-gpt-6-sol-and-luna/
     - https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
@@ -389,10 +391,45 @@
   pretrain: null
   pretrainNote: "\"Trained with similar methods as GPT-6 Astra\"; whether it shares Astra's base is undisclosed"
   openWeights: false
+  # gpt-6-luna-decisions (GPT-6 Luna Decisions, a classification/decision model) is a different model and is not mapped.
   epochIds: ["gpt-6-luna"]
+  eciNames: ["GPT-6 Luna"]
   sources:
     - https://openai.com/index/introducing-gpt-6-sol-and-luna/
     - https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/
+
+- id: gpt-6.1-sol
+  name: GPT-6.1 Sol
+  lab: openai
+  released: 2026-09-29
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "Successor to GPT-6 Sol; cutoff Apr 30, 2026 (same as GPT-6 Astra; GPT-6 Sol: Apr 20); base lineage undisclosed"
+  openWeights: false
+  # Launched at DevDay 2026-09-29 in ChatGPT Work, Codex and the API. OpenAI shelved GPT-6.1 Astra over alignment results (TechCrunch/WSJ).
+  epochIds: ["gpt-6.1-sol"]
+  eciNames: ["GPT-6.1 Sol"]
+  sources:
+    - https://openai.com/index/introducing-gpt-6-1-sol/
+    - https://developers.openai.com/api/docs/models/gpt-6.1-sol
+    - https://techcrunch.com/2026/09/29/openai-launches-gpt-6-1-sol-says-it-nearly-matches-gpt-6-astra-and-costs-less/
+
+- id: gpt-6.1-terra
+  name: GPT-6.1 Terra
+  lab: openai
+  released: 2026-10-26
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "Successor to GPT-5.6 Terra; cutoff moved to Jun 1, 2026 (GPT-5.6 Terra: Feb 16, 2026); base lineage undisclosed"
+  openWeights: false
+  epochIds: ["gpt-6.1-terra"]
+  eciNames: ["GPT-6.1 Terra"]
+  sources:
+    - https://openai.com/index/introducing-gpt-6-1-terra/
+    - https://developers.openai.com/api/docs/models/gpt-6.1-terra
+    - https://en.wikipedia.org/wiki/GPT-6.1
 
 # ── Anthropic ───────────────────────────────────────────
 - id: claude-3.5-sonnet
@@ -608,7 +645,9 @@
   pretrain: null
   pretrainNote: "System card: \"two configurations of a new large language model\" (Fable 5 = Mythos 5 weights with extra safeguards); whether it reuses the Mythos Preview base is undisclosed"
   openWeights: false
-  epochIds: ["claude-fable-5"]
+  # claude-fable-5-fallback is Epoch's run of this model with another Claude model answering tasks its content filters block
+  # (Epoch groups it under Claude Fable 5), so it is mapped here.
+  epochIds: ["claude-fable-5", "claude-fable-5-fallback"]
   eciNames: ["Claude Fable 5"]
   sources:
     - https://www.anthropic.com/news/claude-fable-5-mythos-5
@@ -704,10 +743,61 @@
   pretrain: null
   pretrainNote: "System card: \"an upgrade to Claude Opus 5\"; cutoff moved to June 2026; undisclosed"
   openWeights: false
-  epochIds: ["claude-opus-5-5"]
+  # claude-opus-5-5-fallback: same model with a fallback model on content-filter blocks (Epoch groups it under Opus 5.5).
+  epochIds: ["claude-opus-5-5", "claude-opus-5-5-fallback"]
+  eciNames: ["Claude Opus 5.5"]
   sources:
     - https://www.anthropic.com/news/claude-opus-5-5
     - https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf
+
+- id: claude-sonnet-5.5
+  name: Claude Sonnet 5.5
+  lab: anthropic
+  released: 2026-09-28
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "Anthropic: \"a clear upgrade over Claude Sonnet 5\", yet the cutoff moved to June 2026 (Sonnet 5: Jan 2026); undisclosed"
+  openWeights: false
+  # Claude Haiku 5.5 (2026-10-07) is out of scope (no Haiku models) and is not added.
+  epochIds: ["claude-sonnet-5-5"]
+  eciNames: ["Claude Sonnet 5.5"]
+  sources:
+    - https://www.anthropic.com/news/claude-sonnet-5-5
+    - https://www.anthropic.com/claude-sonnet-5-5-system-card
+
+- id: claude-fable-5.2
+  name: Claude Fable 5.2
+  lab: anthropic
+  released: 2026-11-09
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "System card: \"two configurations of a new large language model\" (with Mythos 5.2); same June 2026 cutoff as Fable 5.1; base lineage undisclosed"
+  openWeights: false
+  # claude-fable-5-2-fallback: same model with a fallback model on content-filter blocks (Epoch groups it under Fable 5.2).
+  epochIds: ["claude-fable-5-2", "claude-fable-5-2-fallback"]
+  eciNames: ["Claude Fable 5.2"]
+  sources:
+    - https://www.anthropic.com/claude-fable-and-mythos-5-2
+    - https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+
+- id: claude-mythos-5.2
+  name: Claude Mythos 5.2
+  lab: anthropic
+  released: 2026-11-09
+  tier: variant
+  variantOf: claude-fable-5.2
+  status: restricted
+  pretrain: null
+  pretrainNote: "Anthropic: \"the same underlying model\" as Claude Fable 5.2, without certain cyber and biology safeguards"
+  openWeights: false
+  # No Epoch entry: Epoch benchmarks this model as Claude Fable 5.2 (same model).
+  # Restricted: direct access limited to vetted organizations via the Cyber and Life Sciences Verification Programs.
+  epochIds: []
+  sources:
+    - https://www.anthropic.com/claude-fable-and-mythos-5-2
+    - https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
 
 # ── Google ──────────────────────────────────────────────
 - id: gemini-2.5-pro
@@ -827,13 +917,15 @@
   tier: flagship
   status: announced
   pretrain: null
-  pretrainNote: "Unreleased; no model card yet"
+  pretrainNote: "Never released and no model card; reported shelved (SemiAnalysis, Aug 2026) as Google moved to Gemini 4"
   openWeights: false
-  # Announced at I/O 2026-05-19 as forthcoming; still "coming soon" on deepmind.google and absent from the Gemini API changelog as of 2026-09-24.
+  # Announced at I/O 2026-05-19 as forthcoming. As of 2026-11-14 it never shipped: absent from the Gemini API changelog, and
+  # deepmind.google's Pro page now shows Gemini 4. 9to5Google's Argon story calls it cancelled; Google has not said so itself.
   epochIds: []
   sources:
     - https://techcrunch.com/2026/05/19/with-gemini-3-5-flash-google-bets-its-next-ai-wave-on-agents-not-chatbots/
     - https://deepmind.google/models/gemini/pro/
+    - https://9to5google.com/2026/09/30/gemini-4-argon-announcement/
 
 - id: gemini-3.5-flash-lite
   name: Gemini 3.5 Flash-Lite
@@ -896,6 +988,56 @@
     - https://deepmind.google/models/model-cards/gemini-3-8-flash/
     - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
     - https://ai.google.dev/gemini-api/docs/changelog
+
+- id: gemini-4-argon
+  name: Gemini 4 Argon
+  lab: google
+  released: 2026-10-13
+  tier: flagship
+  status: released
+  pretrain: true
+  pretrainNote: "Model card: \"a new frontier model, is not a modification or a fine-tune of a prior model\" (sparse MoE; March 2026 cutoff)"
+  openWeights: false
+  # Announced 2026-09-30 for Fairwind Program cyber defenders only; GA via the API and Gemini app 2026-10-13 (Epoch's date).
+  epochIds: ["gemini-4-argon"]
+  eciNames: ["Gemini 4 Argon"]
+  sources:
+    - https://deepmind.google/models/model-cards/gemini-4-argon/
+    - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+    - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
+
+- id: gemini-4-carbon
+  name: Gemini 4 Carbon
+  lab: google
+  released: 2026-11-10
+  tier: flagship
+  status: released
+  pretrain: false
+  pretrainNote: "Model card: \"Gemini 4 Carbon is based on Gemini 4 Argon\" (same March 2026 cutoff)"
+  openWeights: false
+  # Released 2026-10-28 to Fairwind Program cyber defenders only (Epoch's ECI date); GA 2026-11-10 (Epoch's benchmark date).
+  epochIds: ["gemini-4-carbon"]
+  eciNames: ["Gemini 4 Carbon"]
+  sources:
+    - https://deepmind.google/models/model-cards/gemini-4-carbon/
+    - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/
+    - https://aistudio.google.com/docs/changelog
+
+- id: gemini-4-hydrogen
+  name: Gemini 4 Hydrogen
+  lab: google
+  released: 2026-11-12
+  tier: flagship
+  status: released
+  pretrain: false
+  pretrainNote: "Model card: \"Gemini 4 Hydrogen is adapted from Gemini 4 Carbon\" (fast tier, pitched as the upgrade from 3.8 Flash)"
+  openWeights: false
+  # Only in Epoch's model_metadata.csv so far (no benchmark rows or ECI entry yet).
+  epochIds: ["gemini-4-hydrogen"]
+  sources:
+    - https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+    - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+    - https://aistudio.google.com/docs/changelog
 
 # ── xAI ─────────────────────────────────────────────────
 - id: grok-1
@@ -1115,8 +1257,9 @@
   pretrainNote: "xAI: \"uses a new, larger base model compared to Grok 4.6\""
   params: "~2.1T (per Musk)"
   openWeights: false
-  # No ECI entry yet for Grok 4.7.
+  # Grok 4.8 (~2.5T per Musk) was still unreleased on 2026-11-14 (Musk promised a soft rollout to Grok Bot users that week), so it is not added.
   epochIds: ["grok-4.7"]
+  eciNames: ["Grok 4.7"]
   sources:
     - https://x.ai/news/grok-4-7
 
@@ -1171,12 +1314,33 @@
   trainingFlop: 9.702e+24
   params: "1.6T total / 49B active (official)"
   openWeights: true
-  # Released 2026-04-24 as "V4 Preview" (open weights + API); GA update 2026-08-13 (the 0813 snapshot, mapped). V4 Flash / V4.1 Flash are different models.
+  # Released 2026-04-24 as "V4 Preview" (open weights + API); GA update 2026-08-13 (the 0813 snapshot, mapped). V4 Flash is a
+  # different model (not mapped); V4.1 Flash has its own entry. From 2026-09-14 deepseek-v4-pro API calls route to V4.1 Flash.
   epochIds: ["deepseek-v4-pro", "deepseek-v4-pro-0813"]
   eciNames: ["DeepSeek-V4-Pro", "DeepSeek V4 Pro 0813"]
   sources:
     - https://api-docs.deepseek.com/news/news260424
     - https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+
+- id: deepseek-v4.1-flash
+  name: DeepSeek-V4.1 Flash
+  lab: deepseek
+  released: 2026-09-10
+  tier: flagship
+  status: released
+  pretrain: true
+  pretrainNote: "Model card: \"trained from scratch\" on a 45T-token multimodal corpus; new causal encoder-decoder MoE architecture"
+  trainingFlop: 4.32e+24
+  params: "552B total / 8B active prefill, 16B decode (official)"
+  openWeights: true
+  # Released 2026-09-10 (DeepSeek's date; MIT weights on Hugging Face). Epoch dates it 2026-09-09. It became DeepSeek's flagship
+  # when V4-Pro traffic was routed to it; the 1017 upgrade (2026-10-17, own weights repo) is mapped here.
+  epochIds: ["deepseek-v4.1-flash", "deepseek-v4.1-flash-1017"]
+  eciNames: ["DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017"]
+  sources:
+    - https://api-docs.deepseek.com/news/news260910
+    - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+    - https://api-docs.deepseek.com/updates
 
 - id: qwen3
   name: Qwen3-235B
@@ -1235,6 +1399,22 @@
     - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
     - https://www.alibabacloud.com/help/en/model-studio/newly-released-models
 
+- id: qwen4-max
+  name: Qwen 4 Max
+  lab: alibaba
+  released: 2026-11-11
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "Alibaba: \"the next-generation flagship multimodal model in the Qwen family\"; no architecture or training details published"
+  openWeights: false
+  # Released 2026-11-11 as Qwen4-Max-Preview: a preview (to 2026-11-25) sold only through Alibaba Cloud's Token Plan subscription,
+  # no pay-as-you-go API. No Epoch entry yet.
+  epochIds: []
+  sources:
+    - https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview
+    - https://www.alibabacloud.com/help/en/model-studio/newly-released-models
+
 - id: kimi-k2
   name: Kimi K2
   lab: moonshot
@@ -1290,6 +1470,25 @@
   sources:
     - https://www.kimi.com/blog/kimi-k3
     - https://huggingface.co/moonshotai/Kimi-K3
+
+- id: kimi-k3.1-pro
+  name: Kimi K3.1 Pro
+  lab: moonshot
+  released: 2026-10-23
+  tier: flagship
+  status: released
+  pretrain: false
+  pretrainNote: "Moonshot: \"a post-trained version of Kimi K3, with substantially larger post-training compute\" (Gated MLA layers swapped for Gated DSA)"
+  trainingFlop: 2.0e+25
+  params: "2.8T total / 104B active (official)"
+  openWeights: true
+  # API and Kimi.ai from 2026-10-23; weights on Hugging Face in early November 2026 under the custom Kimi K3.1 Pro License.
+  # kimi-k3.1-pro-together is Epoch's run of the same model via Together AI. The Highspeed variant (same model, faster serving) is not separate.
+  epochIds: ["kimi-k3.1-pro", "kimi-k3.1-pro-together"]
+  eciNames: ["Kimi K3.1 Pro"]
+  sources:
+    - https://www.kimi.ai/blog/kimi-k3-1-pro
+    - https://huggingface.co/moonshotai/Kimi-K3.1-Pro
 
 - id: glm-5
   name: GLM-5

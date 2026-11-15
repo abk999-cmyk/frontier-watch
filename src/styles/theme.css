@@ -33,7 +33,7 @@
   --surface: #0e1118;
   --surface-2: #141822;
   --surface-3: #1c2130;
-  --glass: rgba(14, 17, 24, 0.72);
+  --glass: rgba(13, 16, 23, 0.9);
   --line: rgba(255, 255, 255, 0.07);
   --line-2: rgba(255, 255, 255, 0.14);
   --text: #eef2f8;
@@ -69,7 +69,7 @@
   --surface: #ffffff;
   --surface-2: #f6f7f9;
   --surface-3: #eceef3;
-  --glass: rgba(255, 255, 255, 0.78);
+  --glass: rgba(255, 255, 255, 0.93);
   --line: rgba(11, 15, 25, 0.08);
   --line-2: rgba(11, 15, 25, 0.16);
   --text: #0b0d12;
@@ -141,8 +141,8 @@ body {
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  /* No backdrop-filter: a blurred panel over a fixed background must be re-blurred on every
+     scroll frame, which was the main source of scroll jank (especially on phones). */
   isolation: isolate;
 }
 .panel::before {
@@ -271,4 +271,65 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* A few bright stars twinkle via opacity only (compositor-thread, no repaint). */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.twinkle {
+  opacity: 0.15;
+  animation: twinkle 6s ease-in-out infinite;
+  box-shadow: 0 0 6px 1px rgba(170, 215, 255, 0.55);
+}
+
+/* Touch devices: no backdrop blur anywhere (sticky bars, popovers, drawers). It's the most
+   expensive effect on mobile GPUs; surfaces fall back to their near-opaque backgrounds. */
+@media (pointer: coarse) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .header-bar {
+    background: color-mix(in oklab, var(--bg) 94%, transparent) !important;
+  }
+  /* Pointer spotlight on panels is a mouse affordance only. */
+  .panel::before,
+  .panel::after {
+    display: none;
+  }
+}
+
+/* Tab switch: short fade-up on the newly mounted tab (CSS only, no JS animation library). */
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab-enter {
+  animation: tab-enter 0.2s ease-out both;
+}
+
+/* Empty matrix cell: a faint centre dot drawn by CSS (no extra DOM node per empty cell). */
+.mx-empty::after {
+  content: '·';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center end;
+  padding-right: 6px;
+  color: color-mix(in oklab, var(--text-3) 40%, transparent);
 }

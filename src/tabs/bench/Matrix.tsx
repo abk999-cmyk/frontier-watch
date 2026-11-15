@@ -1,10 +1,11 @@
-import { memo, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Model, ScalingVector } from '../../../shared/types.ts';
 import { fmtBench, monthYear, shortDate } from '../../lib/format.ts';
 import { LAB_META, labVar } from '../../lib/labs.ts';
 import type { ScoreIndex } from '../../lib/scores.ts';
 import { openModel } from '../../lib/ui-state.ts';
 import type { CellInfo, Column } from './columns.ts';
+import { colRange, offsets, rowRange } from './virtual.ts';
 import { GROUP_LABEL } from '../../components/ModelDrawer.tsx';
 
 // ── Hover store: the tooltip re-renders on hover, the 5k cells never do. ──
@@ -32,58 +33,123 @@ interface Props {
   sotaOnly?: boolean;
 }
 
-const FIRST_W = 236;
 const COL_W = 74;
+const ROW_H = { comfortable: 48, compact: 30 } as const;
+const YEAR_H = 26;
+
+type Item = { kind: 'year'; y: string } | { kind: 'model'; m: Model; r: number };
 
 export const Matrix = memo(function Matrix({ models, cols, cells, idx, vectors, sortKey, onSort, stickyTop = '0px', density = 'comfortable', sotaOnly = false }: Props) {
-  const rowH = density === 'compact' ? 'h-[30px]' : 'h-[38px]';
   const styleRef = useRef<HTMLStyleElement>(null);
-  // The table lives in the page flow (the page scrolls vertically). Only horizontal overflow is
-  // handled here: the body scrolls sideways, and the pinned header plus a pinned bottom scrollbar
-  // mirror its scrollLeft.
+  // The table lives in the page flow (the page scrolls vertically). The body scrolls sideways;
+  // the pinned header and a pinned bottom scrollbar mirror its scrollLeft. Only the rows and
+  // columns on screen (plus overscan) are rendered, with spacer rows/columns keeping geometry.
   const headRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const syncing = useRef(false);
+
+  // Narrow screens get a slimmer sticky name column so data columns stay visible.
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
+  const FIRST_W = narrow ? 156 : 236;
   const totalW = FIRST_W + cols.length * COL_W;
+  const rowH = ROW_H[density];
+
+  // ── Row list (year dividers interleaved) and offsets ──
+  const items = useMemo(() => {
+    const out: Item[] = [];
+    let lastYear = '';
+    models.forEach((m, r) => {
+      const y = m.released.slice(0, 4);
+      if (y !== lastYear && !sortKey) out.push({ kind: 'year', y });
+      lastYear = y;
+      out.push({ kind: 'model', m, r });
+    });
+    return out;
+  }, [models, sortKey]);
+  const offs = useMemo(() => offsets(items.map((it) => (it.kind === 'year' ? YEAR_H : rowH))), [items, rowH]);
+
+  // ── Viewport tracking (rAF-throttled; state only changes when the window moves) ──
+  const [win, setWin] = useState<{ c: [number, number]; r: [number, number] }>({ c: [0, Math.min(cols.length - 1, 20)], r: [0, Math.min(items.length - 1, 30)] });
+  const measure = useCallback(() => {
+    const b = bodyRef.current;
+    if (!b) return;
+    const rect = b.getBoundingClientRect();
+    const c = colRange(b.scrollLeft, b.clientWidth, FIRST_W, COL_W, cols.length);
+    const r = rowRange(offs, -rect.top, -rect.top + window.innerHeight, 600);
+    setWin((w) => (w.c[0] === c[0] && w.c[1] === c[1] && w.r[0] === r[0] && w.r[1] === r[1] ? w : { c, r }));
+  }, [FIRST_W, cols.length, offs]);
+  const rafRef = useRef(0);
+  const schedule = useCallback(() => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(measure);
+  }, [measure]);
+  useLayoutEffect(() => {
+    measure();
+  }, [measure]);
+  useEffect(() => {
+    const onResize = () => {
+      setNarrow(window.innerWidth < 640);
+      schedule();
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(rafRef.current);
+    };
+  }, [schedule]);
+
   const syncFrom = (src: HTMLDivElement | null) => {
-    if (!src || syncing.current) return;
-    syncing.current = true;
-    for (const el of [headRef.current, bodyRef.current, barRef.current]) if (el && el !== src) el.scrollLeft = src.scrollLeft;
-    requestAnimationFrame(() => (syncing.current = false));
+    if (!src) return;
+    if (!syncing.current) {
+      syncing.current = true;
+      for (const el of [headRef.current, bodyRef.current, barRef.current]) if (el && el !== src) el.scrollLeft = src.scrollLeft;
+      requestAnimationFrame(() => (syncing.current = false));
+    }
+    schedule();
   };
   const [overflowing, setOverflowing] = useState(false);
   useEffect(() => {
     const el = bodyRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setOverflowing(el.scrollWidth > el.clientWidth + 1));
+    const ro = new ResizeObserver(() => {
+      setOverflowing(el.scrollWidth > el.clientWidth + 1);
+      schedule();
+    });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [totalW]);
+  }, [totalW, schedule]);
+
+  const [c0, c1] = win.c[1] >= cols.length ? [win.c[0], cols.length - 1] : win.c;
+  const visCols = cols.slice(c0, c1 + 1);
+  const padL = c0 * COL_W;
+  const padR = Math.max(0, (cols.length - 1 - c1) * COL_W);
   const colgroup = (
     <colgroup>
       <col style={{ width: FIRST_W }} />
-      {cols.map((c) => (
+      <col style={{ width: padL }} />
+      {visCols.map((c) => (
         <col key={c.key} style={{ width: COL_W }} />
       ))}
+      <col style={{ width: padR }} />
     </colgroup>
   );
   const colIndex = new Map(cols.map((c, i) => [c.key, i]));
   const vecById = new Map(vectors.map((v) => [v.id, v]));
 
-  // Group header spans.
+  // Group header spans over the visible window.
   const groups: { g: Column['group']; span: number }[] = [];
-  for (const c of cols) {
+  for (const c of visCols) {
     const last = groups.at(-1);
     if (last && last.g === c.group) last.span++;
     else groups.push({ g: c.group, span: 1 });
   }
   const groupStart = new Set<number>();
-  let acc = 0;
-  for (const g of groups) {
-    groupStart.add(acc);
-    acc += g.span;
-  }
+  cols.forEach((c, i) => {
+    if (i === 0 || cols[i - 1].group !== c.group) groupStart.add(i);
+  });
 
   // Crosshair via a single <style> rule (no React re-render on hover).
   const onOver = (e: React.MouseEvent) => {
@@ -103,8 +169,10 @@ export const Matrix = memo(function Matrix({ models, cols, cells, idx, vectors, 
     setHover(null);
   };
 
-  // Year dividers.
-  let lastYear = '';
+  const [r0, r1] = win.r[1] >= items.length ? [win.r[0], items.length - 1] : win.r;
+  const padTop = offs[Math.max(0, r0)] ?? 0;
+  const padBottom = Math.max(0, (offs[items.length] ?? 0) - (offs[r1 + 1] ?? 0));
+  const span = visCols.length + 3;
 
   return (
     <div className="relative">
@@ -113,7 +181,7 @@ export const Matrix = memo(function Matrix({ models, cols, cells, idx, vectors, 
         {/* Pinned column header: sticks under the site header + filter bar while the page scrolls. */}
         <div
           ref={headRef}
-          className="no-scrollbar sticky z-20 overflow-hidden border-b border-line-2 bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] backdrop-blur-xl"
+          className="no-scrollbar sticky z-20 overflow-hidden border-b border-line-2 bg-[color-mix(in_oklab,var(--bg)_92%,transparent)] backdrop-blur-xl"
           style={{ top: stickyTop }}
           onWheel={(e) => {
             const b = bodyRef.current;
@@ -127,14 +195,19 @@ export const Matrix = memo(function Matrix({ models, cols, cells, idx, vectors, 
                 <th className="mx-sticky sticky left-0 z-30 bg-[var(--bg)] px-3 py-2 text-left align-bottom" rowSpan={2}>
                   <span className="kicker">Model · released</span>
                 </th>
+                <th rowSpan={2} aria-hidden />
                 {groups.map((g, i) => (
                   <th key={i} colSpan={g.span} className="h-8 border-l border-line px-2 text-left align-middle">
-                    <span className="kicker sticky left-[244px] inline-block whitespace-nowrap !text-ink-2">{GROUP_LABEL[g.g]}</span>
+                    <span className="kicker sticky inline-block whitespace-nowrap !text-ink-2" style={{ left: FIRST_W + 8 }}>
+                      {GROUP_LABEL[g.g]}
+                    </span>
                   </th>
                 ))}
+                <th rowSpan={2} aria-hidden />
               </tr>
               <tr>
-                {cols.map((c, i) => {
+                {visCols.map((c, k) => {
+                  const i = c0 + k;
                   const sat = c.bench.saturatedOn;
                   return (
                     <th
@@ -160,92 +233,104 @@ export const Matrix = memo(function Matrix({ models, cols, cells, idx, vectors, 
 
         {/* Body: part of the page. Vertical scrolling is the page's; horizontal is synced. */}
         <div ref={bodyRef} className="no-scrollbar overflow-x-auto overflow-y-hidden" onScroll={(e) => syncFrom(e.currentTarget)}>
-        <table className="border-separate border-spacing-0 text-[12px]" style={{ width: totalW, tableLayout: 'fixed' }}>
-          {colgroup}
-          <tbody>
-            {models.map((m, r) => {
-              const y = m.released.slice(0, 4);
-              const divider = y !== lastYear && !sortKey;
-              lastYear = y;
-              const vec = m.scalingVector ? vecById.get(m.scalingVector) : undefined;
-              return [
-                divider && (
-                  <tr key={`y${y}`}>
-                    <td colSpan={cols.length + 1} className="mx-sticky border-b border-line bg-[color-mix(in_oklab,var(--surface-2)_70%,transparent)] px-3 py-1 font-mono text-[10.5px] tracking-[0.2em] text-ink-3"><span className="sticky left-3">
-                      {y}</span>
-                    </td>
-                  </tr>
-                ),
-                <tr key={m.id} className={m.status === 'announced' ? 'opacity-45' : ''}>
-                  <th
-                    scope="row"
-                    data-r={r}
-                    className="mx-sticky sticky left-0 z-10 border-b border-line bg-[var(--bg)] px-0 text-left font-normal"
-                    style={{ boxShadow: `inset 3px 0 0 ${labVar(m.labGroup)}` }}
-                  >
-                    <button onClick={() => openModel(m.id)} className={`flex w-full items-center gap-2 px-3 text-left hover:bg-surface-2 ${density === 'compact' ? 'py-0.5' : 'py-1.5'}`}>
-                      <span className="text-[10px]" style={{ color: labVar(m.labGroup) }} aria-hidden>
-                        {LAB_META[m.labGroup].glyph}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className={`block truncate text-[12.5px] ${m.tier === 'variant' ? 'text-ink-2' : 'font-medium text-ink'}`}>
-                          {m.tier === 'variant' && <span className="text-ink-3">↳ </span>}
-                          {m.name}
-                        </span>
-                        <span className={`font-mono text-[10px] text-ink-3 ${density === 'compact' ? 'hidden' : 'block'}`}>
-                          {shortDate(m.released)}
-                          {m.status !== 'released' && <span className="ml-1.5 rounded border border-line px-1">{m.status}</span>}
-                        </span>
-                      </span>
-                      {m.pretrain && (
-                        <span title={`New pre-train${m.pretrainNote ? `: ${m.pretrainNote}` : ''}`} className="text-[12px] text-ink">
-                          ◆
-                        </span>
-                      )}
-                      {vec && (
-                        <span title={`New scaling vector: ${vec.name}. ${vec.summary}`} className="text-[12px] text-accent">
-                          ⚡
-                        </span>
-                      )}
-                    </button>
-                  </th>
-                  {cols.map((c, ci) => {
-                    const cell = cells.get(`${m.id}|${c.key}`);
-                    const afterSat = c.bench.saturatedOn && m.released > c.bench.saturatedOn;
-                    return (
-                      <td
-                        key={c.key}
-                        data-r={r}
-                        data-c={ci}
-                        data-m={m.id}
-                        className={`relative ${rowH} border-b border-line px-1.5 text-right font-mono tnum ${groupStart.has(ci) ? 'border-l' : ''} ${afterSat ? 'opacity-60' : ''} ${sotaOnly && cell && !cell.sota ? 'opacity-20' : ''}`}
-                        style={cell ? { backgroundImage: `linear-gradient(color-mix(in oklab, var(--glow-a) ${Math.round(5 + cell.shade * 50)}%, transparent), color-mix(in oklab, var(--glow-a) ${Math.round(5 + cell.shade * 50)}%, transparent))` } : undefined}
-                      >
-                        {cell ? (
-                          <>
-                            <span className={`text-[12px] ${cell.shade > 0.85 ? 'font-semibold text-ink' : 'text-ink'}`}>{fmtBench(cell.value, c.bench, true)}</span>
-                            <span className="pointer-events-none absolute left-1 top-0.5 flex gap-0.5 text-[8.5px] leading-none text-ink-3">
-                              {cell.sota && <span className="text-accent">★</span>}
-                              {cell.rec.prov === 'lab' && <span title="lab-reported">○</span>}
-                              {cell.rec.tools && <span title="with tools">t</span>}
-                            </span>
-                          </>
-                        ) : (
-                          <span className="text-ink-3/40">·</span>
-                        )}
+          <table className="border-separate border-spacing-0 text-[12px]" style={{ width: totalW, tableLayout: 'fixed' }}>
+            {colgroup}
+            <tbody>
+              {padTop > 0 && (
+                <tr aria-hidden style={{ height: padTop }}>
+                  <td colSpan={span} />
+                </tr>
+              )}
+              {items.slice(r0, r1 + 1).map((it) => {
+                if (it.kind === 'year')
+                  return (
+                    <tr key={`y${it.y}`} style={{ height: YEAR_H }}>
+                      <td colSpan={span} className="mx-sticky border-b border-line bg-[color-mix(in_oklab,var(--surface-2)_70%,transparent)] px-3 font-mono text-[10.5px] tracking-[0.2em] text-ink-3">
+                        <span className="sticky left-3">{it.y}</span>
                       </td>
-                    );
-                  })}
-                </tr>,
-              ];
-            })}
-          </tbody>
-        </table>
+                    </tr>
+                  );
+                const { m, r } = it;
+                const vec = m.scalingVector ? vecById.get(m.scalingVector) : undefined;
+                return (
+                  <tr key={m.id} className={m.status === 'announced' ? 'opacity-45' : ''} style={{ height: rowH }}>
+                    <th
+                      scope="row"
+                      data-r={r}
+                      className="mx-sticky sticky left-0 z-10 overflow-hidden border-b border-line bg-[var(--bg)] px-0 text-left font-normal"
+                      style={{ boxShadow: `inset 3px 0 0 ${labVar(m.labGroup)}` }}
+                    >
+                      <button onClick={() => openModel(m.id)} className={`flex w-full items-center gap-2 text-left hover:bg-surface-2 ${narrow ? 'px-2' : 'px-3'} ${density === 'compact' ? 'py-0.5' : 'py-1.5'}`}>
+                        <span className="text-[10px]" style={{ color: labVar(m.labGroup) }} aria-hidden>
+                          {LAB_META[m.labGroup].glyph}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={`block truncate text-[12.5px] ${m.tier === 'variant' ? 'text-ink-2' : 'font-medium text-ink'}`}>
+                            {m.tier === 'variant' && <span className="text-ink-3">↳ </span>}
+                            {m.name}
+                          </span>
+                          <span className={`truncate font-mono text-[10px] text-ink-3 ${density === 'compact' ? 'hidden' : 'block'}`}>
+                            {shortDate(m.released)}
+                            {m.status !== 'released' && <span className="ml-1.5 rounded border border-line px-1">{m.status}</span>}
+                          </span>
+                        </span>
+                        {m.pretrain && (
+                          <span title={`New pre-train${m.pretrainNote ? `: ${m.pretrainNote}` : ''}`} className="text-[12px] text-ink">
+                            ◆
+                          </span>
+                        )}
+                        {vec && (
+                          <span title={`New scaling vector: ${vec.name}. ${vec.summary}`} className="text-[12px] text-accent">
+                            ⚡
+                          </span>
+                        )}
+                      </button>
+                    </th>
+                    <td aria-hidden className="border-b border-line" />
+                    {visCols.map((c, k) => {
+                      const ci = c0 + k;
+                      const cell = cells.get(`${m.id}|${c.key}`);
+                      const afterSat = c.bench.saturatedOn && m.released > c.bench.saturatedOn;
+                      return (
+                        <td
+                          key={c.key}
+                          data-r={r}
+                          data-c={ci}
+                          data-m={m.id}
+                          className={`relative border-b border-line px-1.5 text-right font-mono tnum ${cell ? '' : 'mx-empty'} ${groupStart.has(ci) ? 'border-l' : ''} ${afterSat ? 'opacity-60' : ''} ${sotaOnly && cell && !cell.sota ? 'opacity-20' : ''}`}
+                          style={cell ? { background: `color-mix(in oklab, var(--glow-a) ${Math.round(5 + cell.shade * 50)}%, transparent)` } : undefined}
+                        >
+                          {cell && (
+                            <>
+                              <span className={`text-[12px] ${cell.shade > 0.85 ? 'font-semibold text-ink' : 'text-ink'}`}>{fmtBench(cell.value, c.bench, true)}</span>
+                              {(cell.sota || cell.rec.prov === 'lab' || cell.rec.tools) && (
+                                <span className="pointer-events-none absolute left-1 top-0.5 text-[8.5px] leading-none text-ink-3">
+                                  {cell.sota && <span className="text-accent">★</span>}
+                                  {cell.rec.prov === 'lab' && '○'}
+                                  {cell.rec.tools && 't'}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        </td>
+                      );
+                    })}
+                    <td aria-hidden className="border-b border-line" />
+                  </tr>
+                );
+              })}
+              {padBottom > 0 && (
+                <tr aria-hidden style={{ height: padBottom }}>
+                  <td colSpan={span} />
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
 
         {/* Horizontal scrollbar pinned to the bottom of the screen, so you never hunt for it. */}
         {overflowing && (
-          <div ref={barRef} className="sticky bottom-0 z-20 overflow-x-auto border-t border-line bg-[color-mix(in_oklab,var(--bg)_80%,transparent)] backdrop-blur" onScroll={(e) => syncFrom(e.currentTarget)}>
+          <div ref={barRef} className="sticky bottom-0 z-20 overflow-x-auto border-t border-line bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] backdrop-blur" onScroll={(e) => syncFrom(e.currentTarget)}>
             <div style={{ width: totalW, height: 10 }} />
           </div>
         )}

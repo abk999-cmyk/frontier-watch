@@ -1,4 +1,4 @@
-# How the AI 2027 authors' own forecasts moved, Apr 2025 to Sep 2026.
+# How the AI 2027 authors' own forecasts moved, Apr 2025 to Nov 2026.
 #
 # Format (one list item per forecaster x publication x milestone)
 #   forecaster       person, or group for aggregates
@@ -25,7 +25,9 @@
 #
 # Milestone definitions: https://www.aifuturesmodel.com and https://blog.aifutures.org/p/ai-futures-model-dec-2025-update
 # From Aug 2026 the forecasts are explicitly conditional on progress going as fast as technically feasible
-# (no government slowdown).
+# (no government slowdown). The Nov 2026 update is conditional on companies not "pacing the frontier" more than
+# in the recent past. It gives SAR and TED-AI medians only (no AC or ASI medians), driven mainly by METR's
+# estimate of ~1.7x AI-attributable acceleration at Anthropic.
 
 # ───────────── Daniel Kokotajlo ─────────────
 - forecaster: Daniel Kokotajlo
@@ -172,6 +174,33 @@
   note: "Forecaster page only; the site's per-milestone adjustments put it after his TED-AI date. Consistent with his Aug 2026 80,000 Hours remark that full automation of AI R&D happens by end of 2028 at the median."
   url: https://www.aifuturesmodel.com/forecast/daniel-08-16-26
 
+- forecaster: Daniel Kokotajlo
+  published: 2026-09-30
+  milestone: superhuman-ai-researcher
+  median: 2028-12-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Senate testimony (HSGAC subcommittee): companies 'are already starting to work on training AIs to do the whole research process'; 'I personally would guess about 50% chance by end of 2028.' A restatement of his Aug 2026 view."
+  url: https://blog.aifutures.org/p/senate-testimony-sept-2026
+
+- forecaster: Daniel Kokotajlo
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-05-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Q3.5 update: 'let's say May 2027 for SAR median', down from Dec 2028 in Aug. The biggest single driver is METR's Anthropic report; also industry rumors, the 'mathopocalypse' and the Hugging Face incident."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Daniel Kokotajlo
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2027-09-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median Sep 2027 (from Nov 2028 in Aug); P(TED-AI by end of 2027) 65%."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
 # ───────────── Eli Lifland ─────────────
 - forecaster: Eli Lifland
   published: 2025-04-03
@@ -308,6 +337,24 @@
   note: "Chart p50 Jul 2033. AC to ASI median ~2 years."
   url: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
 
+- forecaster: Eli Lifland
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-08-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Q3.5 update. His model-based SAR median was Jul 2027 (AIFM Monte Carlo over METR acceleration levels gave Mar 2027); he adjusted 'longer but only by a bit' for redacted evidence and jaggedness."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Eli Lifland
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2028-09-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median Sep 2028 (from Jul 2032 in Aug); P(TED-AI by end of 2027) 35%. Model-based value before adjustment: Aug 2028."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
 # ───────────── Other AI 2027 / AI Futures Project forecasters ─────────────
 - forecaster: Nikola Jurkovic
   published: 2025-04-03
@@ -344,3 +391,75 @@
   basis: all-things-considered
   note: "Chart p50 Apr 2031. He caps takeoff length and floors very short takeoffs at 6 months with 25% probability."
   url: https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+
+- forecaster: Brendan Halstead
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-09-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Q3.5 forecast table. Mostly AECI extrapolation, adjusted for the serial time new training runs take."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Brendan Halstead
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2028-04-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median Apr 2028 (from Apr 2031 in Aug); P(TED-AI by end of 2027) 45%."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Thomas Larsen
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-11-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "AI 2027 co-author; first entry here. Q3.5 forecast table. He calls AI 2027 'a very central / modal possible outcome, but faster than my median, maybe ~40th percentile'."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Thomas Larsen
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2028-04-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median Apr 2028 (the post's history chart has him at early 2032 before); P(TED-AI by end of 2027) 35%."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Romeo Dean
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-08-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "AI 2027 co-author; first entry here. From his 'taste spikiness' variant of the AI Futures Model (P(SAR before 2028) 63%)."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Romeo Dean
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2028-09-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median Sep 2028, 'Aug 2027-Jul 2037' range (the post's history chart has him at early 2035 before); P(TED-AI by end of 2027) 38%."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Lukas Finnveden
+  published: 2026-11-10
+  milestone: superhuman-ai-researcher
+  median: 2027-11-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Co-author of the Q3.5 update; first entry here. Forecast table SAR median Nov 2027 ('sometime late-ish next year')."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Lukas Finnveden
+  published: 2026-11-10
+  milestone: ted-ai
+  median: 2028-05-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Forecast table: TED-AI median May 2028; P(TED-AI by end of 2027) 35%."
+  url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the

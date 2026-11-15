@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { BenchGroup, Effort, Model } from '../../shared/types.ts';
 import { BENCH_GROUP_ORDER } from '../../shared/types.ts';
 import { GROUP_LABEL } from '../components/ModelDrawer.tsx';
@@ -13,6 +13,7 @@ import { indexScores, type CellFilter } from '../lib/scores.ts';
 import { openModel } from '../lib/ui-state.ts';
 import { buildColumns, resolveCells } from './bench/columns.ts';
 import { Matrix } from './bench/Matrix.tsx';
+import { Lazy3D } from '../components/three/Lazy3D.tsx';
 
 const BenchSkyline = lazy(() => import('../components/three/BenchSkyline.tsx'));
 
@@ -349,10 +350,14 @@ export default function BenchmarksTab() {
 
       {view === 'skyline' && (
         <div className="full-bleed px-2 sm:px-4">
-          <div className="overflow-hidden rounded-xl border border-line" style={{ height: fillHeight }}>
-            <Suspense fallback={<Skeleton h={600} />}>
-              {sorted.length && cols.length ? <BenchSkyline models={[...sorted].sort((a, b) => a.released.localeCompare(b.released))} cols={cols} cells={cells} /> : <Empty onClear={clearAll} />}
-            </Suspense>
+          <div className="overflow-hidden rounded-xl border border-line">
+            {sorted.length && cols.length ? (
+              <Lazy3D height={fillHeight} fallback={<Skeleton h={600} />}>
+                {(active) => <BenchSkyline models={[...sorted].sort((a, b) => a.released.localeCompare(b.released))} cols={cols} cells={cells} active={active} />}
+              </Lazy3D>
+            ) : (
+              <Empty onClear={clearAll} />
+            )}
           </div>
           <p className="mt-2 text-[12px] text-ink-3">One bar per filled cell: x = models by release date, depth = benchmark columns, height = score relative to its column. Brighter bars were state of the art at release. Drag to orbit, scroll to zoom, click a bar to open the model.</p>
         </div>

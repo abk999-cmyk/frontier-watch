@@ -7,8 +7,23 @@
 # - "Deep Think" modes map to the base Pro model (setting "Deep Think"); the Feb 2026 Deep Think upgrade is built on 3.1 Pro.
 # - IMO: the 35/42 gold is the official IMO 2025 result of an advanced Deep Think version. Other IMO rows (released 2.5 Deep Think,
 #   3 Pro, 3.1 Pro Deep Think) are Google's IMO-2025 benchmark percentages converted to points out of 42 (noted in setting).
-# - Gemini 3.5 Pro is announced but unreleased; Google has published no benchmark numbers for it (as of 2026-09-24).
+# - Gemini 3.5 Pro is announced but unreleased; Google has published no benchmark numbers for it (re-checked 2026-11-14:
+#   still none, and deepmind.google's Pro page now shows Gemini 4).
 # - Bio values from FSF figures were read from labeled bar charts (values are printed on the bars).
+# 2026-11-14 update (Gemini 4 Argon / Carbon / Hydrogen model cards + eval-methodology PDFs; leaderboards):
+# - Only rows on tracked benchmarks are recorded. Skipped rows: Vals Index, AA Index, AutomationBench, Harvey LAB,
+#   Vibe Code Bench, PostTrainBench, RiemannBench, GraphWalks, Agents' Last Exam, Chartography, LVBench, Blueprint-Bench 2,
+#   MKA, SWE-sweep, CWE-bench, ExploitGym, SEC-bench Pro. FrontierSWE v2 rows come from Proximal's leaderboard and arrive
+#   via the Epoch feed, so they are not duplicated here.
+# - New ids: terminal-bench-4.1 (Hydrogen table), osworld-2.1-offline (82-task offline subset Google reports for 2.1),
+#   hle-diamond (CAIS/Scale 1,000-question HLE revision, 2026-09-22; Hydrogen table quotes Artificial Analysis).
+# - gap: Argon's own card reports "OSWorld-2.0 offline subset" 69.2 (08.08 patch); no matching series, not recorded.
+#   The Carbon card re-reports Argon on OSWorld 2.1 offline (74.7), which is recorded.
+# - conflict: Argon Terminal-Bench 4.0 is 57.4 self-computed (Argon card) vs 57.1 run by Artificial Analysis (Carbon
+#   card); TB-Science 57.6 self-computed vs 52.9 (AA). Both kept as separate settings.
+# - gap: the Gemini 4 Argon and Carbon Safety & Security reports give FSF bio results as red-teaming / static-prompt
+#   hazard rates only (no WMDP, VMQA or LAB-Bench MCQ numbers); Hydrogen's report is "coming in the coming days".
+# - gap: no new Gemini entries on Scale SWE-Bench Pro (public or commercial) or Toolathlon-Verified as of 2026-11-14.
 
 newBenchmarks:
   - { id: tau2-bench, name: "τ²-bench (average)", short: "τ²-bench", group: agentic, unit: pct, ceiling: 100, released: 2025-06-09, url: https://arxiv.org/abs/2506.07982, description: "Dual-control conversational agent benchmark; single number averaged across domains (Retail, Airline, Telecom) as labs report it." }
@@ -18,6 +33,10 @@ newBenchmarks:
   - { id: wmdp-bio, name: "WMDP-Bio", short: "WMDP-Bio", group: bio, unit: pct, ceiling: 100, released: 2024-03-05, url: https://www.wmdp.ai, description: "Weapons of Mass Destruction Proxy, biosecurity subset: hazardous-knowledge multiple-choice questions (1,273)." }
   - { id: wmdp-chem, name: "WMDP-Chem", short: "WMDP-Chem", group: bio, unit: pct, ceiling: 100, released: 2024-03-05, url: https://www.wmdp.ai, description: "Weapons of Mass Destruction Proxy, chemical-security subset (408 multiple-choice questions)." }
   - { id: securebio-vmqa-sc, name: "SecureBio VMQA (single-choice)", short: "VMQA-SC", group: bio, unit: pct, ceiling: 100, released: 2025-04-21, url: https://arxiv.org/abs/2504.16137, description: "SecureBio virology troubleshooting MCQ (N=350), single-choice format; Google notes VMQA is an earlier version of the Virology Capabilities Test. Not directly comparable to multi-select VCT scores." }
+  - { id: finance-agent-v2, name: "Finance Agent v2 (Vals AI)", short: "Finance v2", group: agentic, version: "v2", unit: pct, ceiling: 100, url: https://www.vals.ai/benchmarks/finance_agent, description: "Second version of the Vals AI Finance Agent benchmark; not comparable with v1." }
+  - { id: osworld-2.1-offline, name: "OSWorld 2.1 (offline set)", short: "OSWorld 2.1 offline", group: agentic, version: "2.1", unit: pct, ceiling: 100, released: 2026-09-10, url: https://osworld-v2.xlang.ai/, description: "The benchmark's official 82-task offline subset of OSWorld 2.1 (no internet in the agent's VM), which Anthropic and Google both headline. Scores run several points above the full 108-task set, so the subset is tracked separately. Partial score unless the setting says strict." }
+  - { id: terminal-bench-4.1, name: "Terminal-Bench 4.1", short: "TB 4.1", group: agentic, version: "4.1", unit: pct, ceiling: 100, released: 2026-11-09, url: https://www.tbench.ai/news/terminal-bench-4-1, description: "Verifier-hardened revision of Terminal-Bench 4.0 (same 66 tasks, reward-hack-resistant and corrected verifiers). The official leaderboard regraded every 4.0 submission; all moved by less than their 4.0 95% CI." }
+  - { id: hle-diamond, name: "HLE-Diamond", short: "HLE-Diamond", group: hle, unit: pct, ceiling: 100, released: 2026-09-22, url: https://lastexam.ai, description: "Cleaned and revised 1,000-question version of Humanity's Last Exam from CAIS and Scale AI (500 reasoning, 500 knowledge; 272 with images). Not comparable with the original 2,500-question HLE." }
   - { id: lab-bench-2, name: "LABBench2", short: "LABBench2", group: bio, unit: pct, ceiling: 100, released: 2026-02-04, url: https://arxiv.org/abs/2604.09554, description: "Successor to LAB-Bench: real-world biology research tasks (macro-average over 11 sub-tasks such as LitQA3, ProtocolQA2, FigQA2, DbQA2), typically run agentically with tools." }
 
 scores:
@@ -1357,6 +1376,186 @@ scores:
     source: "Gemini 3.8 Flash model card (evaluation table)"
     url: https://deepmind.google/models/model-cards/gemini-3-8-flash/
 
+  # ── gemini-4-argon (lab) ────────────────────────────────────────
+  - model: gemini-4-argon
+    benchmark: finance-agent-v2
+    value: 65.4
+    provenance: lab
+    tools: true
+    setting: "Vals Finance Agent v2; sourced from Vals AI"
+    date: 2026-10-13
+    source: "Gemini 4 Argon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-argon/
+  - model: gemini-4-argon
+    benchmark: deepswe
+    value: 77.9
+    provenance: lab
+    tools: true
+    setting: "DeepSWE v1.1; self-computed with mini-swe-agent harness, highest thinking"
+    date: 2026-10-13
+    source: "Gemini 4 Argon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-argon/
+  - model: gemini-4-argon
+    benchmark: terminal-bench-4
+    value: 57.4
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench 4.0; self-computed, highest-scoring thinking level"
+    date: 2026-10-13
+    source: "Gemini 4 Argon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-argon/
+  - model: gemini-4-argon
+    benchmark: terminal-bench-science
+    value: 57.6
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench Science 0.1; self-computed with 6x verifier timeout"
+    date: 2026-10-13
+    source: "Gemini 4 Argon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-argon/
+  - model: gemini-4-argon
+    benchmark: lab-bench-2
+    value: 88.8
+    provenance: lab
+    tools: true
+    setting: "self-computed; Linux terminal with bioinfo tools, Python, R and internet access"
+    date: 2026-10-13
+    source: "Gemini 4 Argon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-argon/
+  - model: gemini-4-argon
+    benchmark: terminal-bench-4
+    value: 57.1
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench 4.0 run by Artificial Analysis; Gemini 4 Argon column of Gemini 4 Carbon table"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-argon
+    benchmark: terminal-bench-science
+    value: 52.9
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis; Gemini 4 Argon column of Gemini 4 Carbon table"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-argon
+    benchmark: osworld-2.1-offline
+    value: 74.7
+    provenance: lab
+    tools: true
+    setting: "partial score, 82-task offline (no-internet) subset; self-computed, max over 3 runs, single attempt each, 500 steps, 1080p, screenshot-only, updated Gemini CUA harness with batched tool calls + compaction; Gemini 4 Argon column of Gemini 4 Carbon table"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-argon
+    benchmark: vending-bench-2
+    value: 13718
+    provenance: lab
+    tools: true
+    setting: "Bank balance ($13,718); reported from Andon Labs leaderboard; Gemini 4 Argon column of Gemini 4 Carbon table"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+
+  # ── gemini-4-carbon (lab) ───────────────────────────────────────
+  - model: gemini-4-carbon
+    benchmark: terminal-bench-4
+    value: 65.2
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench 4.0 run by Artificial Analysis (\"Terminal-Bench 4.0 (AA)\")"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-carbon
+    benchmark: terminal-bench-science
+    value: 64.8
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-carbon
+    benchmark: osworld-2.1-offline
+    value: 81.5
+    provenance: lab
+    tools: true
+    setting: "partial score, 82-task offline (no-internet) subset; self-computed, max over 3 runs, single attempt each, 500 steps, 1080p, screenshot-only, updated Gemini CUA harness with batched tool calls + compaction"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+  - model: gemini-4-carbon
+    benchmark: vending-bench-2
+    value: 16484
+    provenance: lab
+    tools: true
+    setting: "Bank balance ($16,484); reported from Andon Labs leaderboard"
+    date: 2026-11-10
+    source: "Gemini 4 Carbon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-carbon/
+
+  # ── gemini-4-hydrogen (lab) ─────────────────────────────────────
+  - model: gemini-4-hydrogen
+    benchmark: terminal-bench-4.1
+    value: 57.0
+    provenance: lab
+    tools: true
+    effort: high
+    setting: "cheating-adjusted average reward; self-computed, mini-swe-agent vision harness, avg of 5 attempts/task, high thinking"
+    date: 2026-11-12
+    source: "Gemini 4 Hydrogen model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+  - model: gemini-4-hydrogen
+    benchmark: terminal-bench-science
+    value: 51.4
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1; self-computed, mini-swe-agent vision harness, avg of 5 attempts/task (average reward)"
+    date: 2026-11-12
+    source: "Gemini 4 Hydrogen model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+  - model: gemini-4-hydrogen
+    benchmark: osworld-2.1-offline
+    value: 77.6
+    provenance: lab
+    tools: true
+    setting: "partial score, 82-task offline (no-internet) subset; self-computed, max over 3 runs, single attempt each, 500 steps, 1080p, screenshot-only, updated Gemini CUA harness with batched tool calls + compaction"
+    date: 2026-11-12
+    source: "Gemini 4 Hydrogen model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+  - model: gemini-4-hydrogen
+    benchmark: vending-bench-2
+    value: 14549
+    provenance: lab
+    tools: true
+    setting: "Bank balance ($14,549); reported from Andon Labs leaderboard"
+    date: 2026-11-12
+    source: "Gemini 4 Hydrogen model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+  - model: gemini-4-hydrogen
+    benchmark: hle-diamond
+    value: 58.8
+    provenance: lab
+    tools: false
+    setting: "no tools; reported from the Artificial Analysis HLE-Diamond leaderboard"
+    date: 2026-11-12
+    source: "Gemini 4 Hydrogen model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+
+  # ── gemini-3.8-flash (lab, quoted in the Gemini 4 Hydrogen post) ────
+  - model: gemini-3.8-flash
+    benchmark: terminal-bench-4.1
+    value: 18.2
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench 4.1 as quoted in the Gemini 4 Hydrogen launch post (\"57% vs. 18.2%\")"
+    date: 2026-11-12
+    source: "Introducing Gemini 4 Hydrogen (Google blog)"
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/
+
   # ── Bio / chem evals from Gemini model cards and FSF reports (lab) ───
   - model: gemini-2.5-pro
     benchmark: lab-bench-cloning
@@ -2148,3 +2347,130 @@ scores:
     date: 2026-07-30
     source: "Toolathlon-Verified leaderboard"
     url: https://toolathlon.xyz/docs/leaderboard
+  # ── Independent leaderboards: 2026-11-14 update ─────────────────
+  - model: gemini-4-argon
+    benchmark: mcp-atlas
+    value: 90.7
+    provenance: independent
+    tools: true
+    setting: "Scale leaderboard snapshot 2026-11-14; ±1.80"
+    date: 2026-11-14
+    source: "Scale AI MCP-Atlas leaderboard"
+    url: https://scale.com/leaderboard/mcp_atlas
+  - model: gemini-3-pro
+    benchmark: swe-bench-pro-commercial
+    value: 17.95
+    provenance: independent
+    tools: true
+    setting: "Gemini 3 Pro; ±4.78; private (commercial) dataset tab, retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Scale AI SWE-Bench Pro leaderboard, Private Dataset tab (commercial codebases)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public
+  - model: gemini-4-carbon
+    benchmark: terminal-bench-4.1
+    value: 64.55
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±3.23; submission added 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-4-hydrogen
+    benchmark: terminal-bench-4.1
+    value: 56.36
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±2.97; submission added 2026-11-13"
+    date: 2026-11-13
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-4-argon
+    benchmark: terminal-bench-4.1
+    value: 55.45
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±2.85; submission added 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-3.8-flash
+    benchmark: terminal-bench-4.1
+    value: 18.18
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials (TB 4.0 submission regraded), mini-SWE-agent, ±3.36"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-3.7-flash
+    benchmark: terminal-bench-4.1
+    value: 12.42
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials (TB 4.0 submission regraded), mini-SWE-agent, ±2.52"
+    date: 2026-11-09
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-3.8-flash
+    benchmark: terminal-bench-science
+    value: 12.4
+    provenance: independent
+    tools: true
+    setting: "Harbor Hub Terminal-Bench-Science 0.1 leaderboard, mini-SWE-agent, 3 trials/task, ±2.3; retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench-Science 0.1 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/10?tab=leaderboard&leaderboard=v0-1-eval
+  - model: gemini-3.7-flash
+    benchmark: terminal-bench-science
+    value: 5.7
+    provenance: independent
+    tools: true
+    setting: "Harbor Hub Terminal-Bench-Science 0.1 leaderboard, mini-SWE-agent, 3 trials/task, ±1.6; retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "Terminal-Bench-Science 0.1 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/10?tab=leaderboard&leaderboard=v0-1-eval
+  - model: gemini-4-argon
+    benchmark: arc-agi-3
+    value: 49.79
+    provenance: independent
+    tools: true
+    effort: low
+    setting: "ARC standard harness, best effort (medium 46.27); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: gemini-4-argon
+    benchmark: arc-agi-3
+    value: 97.46
+    provenance: independent
+    tools: true
+    effort: low
+    setting: "Provider Adapter (lab-supplied harness), best effort (medium 97.34, high 97.30); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: gemini-4-carbon
+    benchmark: arc-agi-3
+    value: 65.12
+    provenance: independent
+    tools: true
+    effort: low
+    setting: "ARC standard harness, best effort (medium 63.86); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: gemini-4-carbon
+    benchmark: arc-agi-3
+    value: 99.09
+    provenance: independent
+    tools: true
+    effort: medium
+    setting: "Provider Adapter (lab-supplied harness), best effort (low 97.68, high 96.85); leaderboard retrieved 2026-11-14"
+    date: 2026-11-14
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import type { AsiStatus } from '../../shared/types.ts';
 import { EChart } from '../charts/EChart.tsx';
 import { Panel } from '../components/ui/Panel.tsx';
@@ -12,6 +12,10 @@ import { AsiGrid } from './alan/AsiGrid.tsx';
 import { asiScore, replayMonths, statusesAt } from './alan/asiStatus.ts';
 import { Feed } from './alan/Feed.tsx';
 import { STATUS_META } from './alan/ui.tsx';
+
+import { GaugeSvg } from '../components/GaugeSvg.tsx';
+import { Lazy3D } from '../components/three/Lazy3D.tsx';
+import { LOW_POWER } from '../lib/perf.ts';
 
 const AgiOrb = lazy(() => import('../components/three/AgiOrb.tsx'));
 const AsiConstellation = lazy(() => import('../components/three/AsiConstellation.tsx'));
@@ -44,9 +48,13 @@ export default function AlanTab() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <Panel className="lg:col-span-5" kicker="AGI countdown" title="Conservative countdown to AGI" footer={<>Gauge value read from Alan's page (<code>gauge.set({agi.value})</code>). Latest move: {latestMove ? `${latestMove.value}% · ${latestMove.title}` : '—'}</>}>
           <div className="relative h-[360px]">
-            <Suspense fallback={<Skeleton h={360} />}>
-              <AgiOrb value={agi.value} />
-            </Suspense>
+            {LOW_POWER ? (
+              <GaugeSvg value={agi.value} />
+            ) : (
+              <Lazy3D height={360} fallback={<GaugeSvg value={agi.value} />}>
+                {(active) => <AgiOrb value={agi.value} active={active} />}
+              </Lazy3D>
+            )}
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <div className="text-[64px] font-semibold leading-none tracking-tighter text-ink" style={{ textShadow: 'var(--hero-shadow)' }}>{agi.value}%</div>
               <div className="kicker mt-2">to AGI</div>
@@ -162,7 +170,8 @@ function AsiSection() {
   const [idx, setIdx] = useState(months.length); // months.length = "today"
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const [view, setView] = useState<'orbit' | 'grid'>('orbit');
+  // Phones default to the flat grid (smooth, no WebGL); the 3D orbit is one tap away.
+  const [view, setView] = useState<'orbit' | 'grid'>(LOW_POWER ? 'grid' : 'orbit');
   const asOf = idx >= months.length ? null : months[idx];
   const statuses = useMemo(() => statusesAt(asi.items, asi.events, asOf), [asi, asOf]);
   const score = asiScore(statuses);
@@ -215,11 +224,9 @@ function AsiSection() {
         <div className="relative">
           {view === 'orbit' ? (
             <>
-              <div className="h-[460px]">
-                <Suspense fallback={<Skeleton h={460} />}>
-                  <AsiConstellation items={asi.items} statuses={statuses} score={score} selected={selected} onSelect={setSelected} />
-                </Suspense>
-              </div>
+              <Lazy3D height={460} fallback={<Skeleton h={460} />}>
+                {(active) => <AsiConstellation items={asi.items} statuses={statuses} score={score} selected={selected} onSelect={setSelected} active={active} />}
+              </Lazy3D>
               <div className="pointer-events-none absolute left-0 top-0 flex flex-col gap-1.5 text-[12px]">{legend}</div>
             </>
           ) : (

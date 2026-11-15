@@ -1,68 +1,85 @@
 import { Float } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { DPR, REDUCED_MOTION } from '../../lib/perf.ts';
 import { useTokens } from '../../lib/tokens.ts';
 
-/** Progress arc as a torus whose vertex colours sweep glow-a → glow-b → accent along its length. */
+const RING_SEGMENTS = 220;
+
+/** Ring geometry with a per-vertex arc position (0..1), so one mesh can be revealed progressively. */
+function ringGeometry(tube: number, radial: number) {
+  const g = new THREE.TorusGeometry(1.6, tube, radial, RING_SEGMENTS, Math.PI * 2);
+  const n = g.attributes.position.count;
+  const arc = new Float32Array(n);
+  // TorusGeometry lays vertices out ring by ring: index = j * (tubular + 1) + i, u = i / tubular.
+  for (let v = 0; v < n; v++) arc[v] = (v % (RING_SEGMENTS + 1)) / RING_SEGMENTS;
+  g.setAttribute('arcT', new THREE.BufferAttribute(arc, 1));
+  return g;
+}
+
+const RING_VERT = /* glsl */ `
+  attribute float arcT;
+  varying float vT;
+  void main() {
+    vT = arcT;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }`;
+const RING_FRAG = /* glsl */ `
+  uniform float uProgress;
+  uniform float uOpacity;
+  uniform vec3 uA;
+  uniform vec3 uB;
+  uniform vec3 uC;
+  varying float vT;
+  void main() {
+    if (vT > uProgress) discard;
+    float k = vT / max(uProgress, 0.0001);
+    vec3 col = k < 0.5 ? mix(uA, uB, k * 2.0) : mix(uB, uC, (k - 0.5) * 2.0);
+    gl_FragColor = vec4(col, uOpacity);
+    #include <colorspace_fragment>
+  }`;
+
+/**
+ * Progress arc whose colour sweeps glow-a → glow-b → accent along the filled length.
+ * One geometry + a fragment discard: the fill animation is a single uniform update per frame
+ * (it used to pre-build 202 torus geometries, a ~650 ms main-thread stall).
+ */
 function ProgressRing({ value, colors }: { value: number; colors: [string, string, string] }) {
-  const mesh = useRef<THREE.Mesh>(null);
-  const glow = useRef<THREE.Mesh>(null);
   const progress = useRef(0);
-  const geos = useMemo(() => {
-    const make = (arc: number) => {
-      const g = new THREE.TorusGeometry(1.6, 0.075, 24, 220, Math.max(arc, 0.0001));
-      const pos = g.attributes.position;
-      const col = new Float32Array(pos.count * 3);
-      const [a, b, c] = colors.map((x) => new THREE.Color(x));
-      const tmp = new THREE.Color();
-      for (let i = 0; i < pos.count; i++) {
-        const ang = Math.atan2(pos.getY(i), pos.getX(i));
-        const t = ((ang < 0 ? ang + Math.PI * 2 : ang) / (Math.PI * 2)) / Math.max(arc / (Math.PI * 2), 0.0001);
-        const k = Math.min(1, Math.max(0, t));
-        if (k < 0.5) tmp.copy(a).lerp(b, k * 2);
-        else tmp.copy(b).lerp(c, (k - 0.5) * 2);
-        col.set([tmp.r, tmp.g, tmp.b], i * 3);
-      }
-      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      return g;
-    };
-    // Pre-build 101 arcs so the fill animation is just a geometry swap.
-    return Array.from({ length: 101 }, (_, i) => make((Math.PI * 2 * i) / 100));
+  const [core, halo] = useMemo(() => [ringGeometry(0.075, 24), ringGeometry(0.22, 12)], []);
+  const mats = useMemo(() => {
+    const make = (opacity: number, additive: boolean) =>
+      new THREE.ShaderMaterial({
+        vertexShader: RING_VERT,
+        fragmentShader: RING_FRAG,
+        transparent: opacity < 1,
+        depthWrite: !additive,
+        blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+        uniforms: {
+          uProgress: { value: 0 },
+          uOpacity: { value: opacity },
+          uA: { value: new THREE.Color(colors[0]) },
+          uB: { value: new THREE.Color(colors[1]) },
+          uC: { value: new THREE.Color(colors[2]) },
+        },
+      });
+    return [make(1, false), make(0.18, true)];
   }, [colors]);
-  const glowGeos = useMemo(
-    () =>
-      geos.map((g) => {
-        const p = (g as THREE.TorusGeometry).parameters;
-        const w = new THREE.TorusGeometry(p.radius, 0.22, 16, 220, p.arc);
-        const src = g.attributes.color as THREE.BufferAttribute;
-        const col = new Float32Array(w.attributes.position.count * 3);
-        for (let i = 0; i < w.attributes.position.count; i++) {
-          const j = Math.min(src.count - 1, Math.floor((i / w.attributes.position.count) * src.count));
-          col.set([src.getX(j), src.getY(j), src.getZ(j)], i * 3);
-        }
-        w.setAttribute('color', new THREE.BufferAttribute(col, 3));
-        return w;
-      }),
-    [geos],
-  );
+  useEffect(() => () => mats.forEach((m) => m.dispose()), [mats]);
+  useEffect(() => () => [core, halo].forEach((g) => g.dispose()), [core, halo]);
 
   useFrame((_, dt) => {
+    if (progress.current >= value) return;
     progress.current = Math.min(value, progress.current + dt * 45);
-    const g = geos[Math.round(progress.current)];
-    if (mesh.current) mesh.current.geometry = g;
-    if (glow.current) glow.current.geometry = glowGeos[Math.round(progress.current)];
+    for (const m of mats) m.uniforms.uProgress.value = progress.current / 100;
   });
 
   return (
     <group rotation={[0, 0, Math.PI / 2]} scale={[-1, 1, 1]}>
-      <mesh ref={mesh} geometry={geos[0]}>
-        <meshBasicMaterial vertexColors toneMapped={false} />
-      </mesh>
+      <mesh geometry={core} material={mats[0]} />
       {/* Soft additive halo in place of post-processing bloom (keeps the canvas transparent). */}
-      <mesh ref={glow} geometry={geos[0]} scale={[1, 1, 1]}>
-        <meshBasicMaterial vertexColors transparent opacity={0.18} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
-      </mesh>
+      <mesh geometry={halo} material={mats[1]} />
     </group>
   );
 }
@@ -128,13 +145,12 @@ function Ticks({ color }: { color: string }) {
   );
 }
 
-export default function AgiOrb({ value }: { value: number }) {
+export default function AgiOrb({ value, active = true }: { value: number; active?: boolean }) {
   const t = useTokens();
   const colors = useMemo(() => [t.glowA, t.glowB, t.accent] as [string, string, string], [t.glowA, t.glowB, t.accent]);
-  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   return (
-    <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
-      <Float speed={reduced ? 0 : 1.4} rotationIntensity={0.35} floatIntensity={0.4}>
+    <Canvas camera={{ position: [0, 0, 5.2], fov: 45 }} dpr={DPR} frameloop={active ? 'always' : 'never'} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
+      <Float speed={REDUCED_MOTION ? 0 : 1.4} rotationIntensity={0.35} floatIntensity={0.4}>
         <group rotation={[-0.18, 0.28, 0]}>
           <mesh rotation={[0, 0, 0]}>
             <torusGeometry args={[1.6, 0.03, 12, 200]} />

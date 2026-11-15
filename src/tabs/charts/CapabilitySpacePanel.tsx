@@ -10,6 +10,7 @@ import { frontier } from '../../lib/fit.ts';
 import { fmtFlop, monthYear, yearFrac } from '../../lib/format.ts';
 import { LAB_META, labVar } from '../../lib/labs.ts';
 import { useTokens } from '../../lib/tokens.ts';
+import { LOW_POWER } from '../../lib/perf.ts';
 import { openModel } from '../../lib/ui-state.ts';
 import { ClearFiltersButton, DataTable, EmptyState, fmtHorizon, LabCell, useReducedMotion, ViewToggle, type View } from './common.tsx';
 import { ALL_GROUPS, useChartFilters, useModelScope } from './filters.tsx';
@@ -160,6 +161,8 @@ export default function CapabilitySpacePanel() {
   const box = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [visible, setVisible] = useState(false);
+  // Phones/low-power: the WebGL scene loads only on an explicit tap (no surprise stall mid-scroll).
+  const [tapped, setTapped] = useState(false);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -231,7 +234,17 @@ export default function CapabilitySpacePanel() {
       ) : (
         <>
           <div ref={box} className="relative h-[420px] overflow-hidden rounded-2xl border border-line sm:h-[540px]" style={{ background: t.theme === 'dark' ? t.bg : t.surface2 }}>
-            {near && (
+            {near && LOW_POWER && !tapped && (
+              <button
+                type="button"
+                onClick={() => setTapped(true)}
+                className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[13px] text-ink-2"
+              >
+                <span className="rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-ink shadow-[0_0_24px_-4px_var(--accent)]">Tap to load the 3D view</span>
+                <span className="text-[11.5px] text-ink-3">Loaded on demand to keep the page smooth on phones · or use Table</span>
+              </button>
+            )}
+            {near && (!LOW_POWER || tapped) && (
               <ErrorBoundary label="3D view">
                 <Suspense fallback={<Skeleton h={540} className="absolute inset-0 !h-full !rounded-none !border-0" />}>
                   <CapabilitySpace
