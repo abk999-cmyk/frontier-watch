@@ -1200,6 +1200,13 @@
     ]
   },
   {
+    "base": "muse-ember-1.0",
+    "org": "Meta AI",
+    "files": [
+      "otis_mock_aime_2024_2025.csv"
+    ]
+  },
+  {
     "base": "muse-glimmer",
     "org": "Meta AI",
     "files": [
@@ -1274,6 +1281,7 @@
     "base": "muse-wonder-1.0",
     "org": "Meta AI",
     "files": [
+      "frontierswe_external.csv",
       "vending_bench_2_external.csv",
       "critpt_external.csv",
       "scicode_external.csv",
@@ -2074,9 +2082,20 @@
     ]
   },
   {
+    "base": "inkling-2-mini",
+    "org": "Thinking Machines",
+    "files": [
+      "gpqa_diamond.csv",
+      "otis_mock_aime_2024_2025.csv",
+      "arc_agi_external.csv",
+      "arc_agi_2_external.csv"
+    ]
+  },
+  {
     "base": "inkling-2-small",
     "org": "Thinking Machines",
     "files": [
+      "frontierswe_external.csv",
       "scicode_external.csv",
       "arc_agi_external.csv",
       "arc_agi_2_external.csv"

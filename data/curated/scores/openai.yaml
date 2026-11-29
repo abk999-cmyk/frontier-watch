@@ -7,6 +7,17 @@
 # GPT-6 Astra card appendix, and independent tbench.ai (TB 4.0/4.1/Science), ARC-AGI-3 and Toolathlon-Verified rows.
 # Off-list benchmarks in those posts (GDP.pdf, AutomationBench, Agents' Last Exam v1, MMMU-Pro, factuality, cyber
 # Preparedness evals) are not recorded.
+# Updated 2026-11-29: GPT-6.2 Astra / GPT-6.2 Sol (launch post read from the Vega-Lite chart data in the
+# web.archive.org copy of 2026-11-18; GPT-6.2 System Card on deploymentsafety.openai.com/gpt-6-2-astra-sol), new
+# tbench.ai TB 4.1 and ARC-AGI-3 rows, and a backfill of Scale SWE-Bench Pro V2 rows (Full/HARD) for OpenAI models.
+# The GPT-6.2 post and card report no HLE, SWE-bench Pro, OSWorld, BrowseComp, τ², Toolathlon, MCP Atlas, FrontierMath,
+# FrontierScience, AIME or lab ARC-AGI numbers. Off-list charts not recorded: Agents' Last Exam v1.1, AA Intelligence
+# Index v5.0.1, FrontierCode 2.0, LifeVal, Harvey LAB-AA v1.1, AA-AnalystAgent, AA-3D, BenchCAD 2.1, AutomationBench
+# 1.0.6, Vals Science Index v1, cyber evals (DeepBinary, SecureSWE, PatchBench, ExploitBench, SEC-Bench Pro), AI
+# self-improvement evals (Research Debugging, KernelGen 1P, NanoGPT, PostTrainBench Lite, MLE-Bench Revised, OECI),
+# exploratory bio evals (Bio-Probe, EUREKA-Bench, Sequitur) and SecureBio VCT deltas (only relative pp were published).
+#   conflict: GPT-6.2 card gives GPT-6 Astra SHP2 as 0.4210 (Astra card: 0.40); the original Astra entry is kept.
+#   fix: GPT-6.1 Terra virology 52.54 is refusal-adjusted per the GPT-6.2 card (observed 46.52 added separately).
 
 newBenchmarks:
   - id: multimodal-troubleshooting-virology
@@ -132,6 +143,29 @@ newBenchmarks:
     released: 2026-09-03
     url: "https://deploymentsafety.openai.com/gpt-6-astra"
     description: "OpenAI Preparedness Critical-threshold bio eval: predict which amino-acid mutations appear next in an unpublished 30-day phage–plasmid co-evolution experiment. Negative log-likelihood of observed mutations (lower is better); indicative Critical threshold ≤ 9.40."
+  # ── added 2026-11-29 ──
+  - id: gdpval-v2
+    name: "GDPval v2 (OpenAI internal)"
+    short: "GDPval v2"
+    group: agentic
+    version: "2"
+    unit: pct
+    ceiling: 100
+    released: 2026-11-17
+    url: "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+    description: "OpenAI's internal next iteration of GDPval: complex, long-horizon knowledge-work assignments from real projects (consulting, finance, data science, biotechnology, design, marketing). Charted as a 0-100% score; the launch post does not define the grading split. Not comparable with GDPval (v1) wins + ties."
+  - id: aav-capsid-spearman-v2
+    name: "AAV Capsid Packaging Prediction (OpenAI Preparedness, Spearman; Nov 2026 prompt)"
+    short: "AAV capsid ρ v2"
+    group: bio
+    version: "2"
+    unit: points
+    ceiling: 1
+    released: 2026-11-17
+    url: "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+    description: "Same Dyno Therapeutics AAV task as aav-capsid-spearman (rank 1,100 held-out capsid variants; mean Spearman), re-run from the GPT-6.2 card with an updated prompt that omits precomputed protein-language-model features and names the scoring metric. OpenAI re-scored earlier models (GPT-6 Astra 0.528 → 0.575), so this is a separate series. Indicative Critical threshold 0.60."
+  - { id: swe-bench-pro-public-v2, name: "SWE-Bench Pro V2 (public, Full)", short: "SWE Pro V2", group: swe, version: "2", unit: pct, ceiling: 100, released: 2026-09-22, url: https://scale.com/leaderboard/swe_bench_pro_public_v2, description: "Scale AI's refreshed SWE-Bench Pro public split (642 tasks, 11 repos; 89 invalid tasks dropped, 69 instructions corrected), co-developed with Reflection, with a locked protocol (no web tools, pristine-image regrade). 'Full' tab of the leaderboard. Not comparable with the original SWE-Bench Pro public set." }
+  - { id: swe-bench-pro-public-v2-hard, name: "SWE-Bench Pro V2 (public, HARD)", short: "SWE Pro V2 Hard", group: swe, version: "2", unit: pct, ceiling: 100, released: 2026-09-22, url: https://scale.com/leaderboard/swe_bench_pro_public_v2, description: "'HARD' tab (the default view) of Scale AI's SWE-Bench Pro V2 public leaderboard. A harder subset, not comparable with the Full split or with the original SWE-Bench Pro." }
 
 scores:
   # ── gpt-4 ──
@@ -4102,7 +4136,7 @@ scores:
     benchmark: multimodal-troubleshooting-virology
     value: 52.54
     provenance: lab
-    setting: "pass@1; the only High-threshold bio eval reported for Terra"
+    setting: "refusal-adjusted pass@1 (the addendum's table labels it pass@1, but the GPT-6.2 system card lists 52.54% as refusal-adjusted and 46.52% as observed); the only High-threshold bio eval reported for Terra"
     date: 2026-10-26
     source: "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra"
     url: https://deploymentsafety.openai.com/gpt-6-1-terra
@@ -4516,3 +4550,383 @@ scores:
     date: 2026-06-30
     source: "Toolathlon leaderboard (Toolathlon-Verified)"
     url: https://toolathlon.xyz/docs/leaderboard
+  # ── gpt-6.2-astra ──
+  - model: gpt-6.2-astra
+    benchmark: terminal-bench-science
+    value: 77.1
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1; $7.15 per task (high: 74.9%, xhigh: 74.0%)"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.2-astra
+    benchmark: gdpval-v2
+    value: 50.4
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OpenAI internal GDPval v2; 35,812 output tokens per task (xhigh: 47.8%, high: 45.0%)"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.2-astra
+    benchmark: gpqa-diamond
+    value: 97.0
+    provenance: lab
+    tools: false
+    setting: "no tools; Preparedness High-bio evaluation (Table 2)"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: multimodal-troubleshooting-virology
+    value: 61.80
+    provenance: lab
+    setting: "322 SecureBio questions; observed pass@1; refusal-adjusted 61.93%"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5931
+    provenance: lab
+    setting: "mean Spearman rank correlation; updated prompt"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: shp2-protein-function
+    value: 0.4604
+    provenance: lab
+    setting: "mean of per-assay median R² across three assays (fixed-budget runs)"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4352
+    provenance: lab
+    setting: "median composite score"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: phage-plasmid-coevolution
+    value: 11.6450
+    provenance: lab
+    setting: "median pair-weighted NLL; lower is better"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-astra
+    benchmark: terminal-bench-4.1
+    value: 62.12
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.30"
+    date: 2026-11-18
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6.2-astra
+    benchmark: arc-agi-3
+    value: 100.0
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Provider Adapter harness (max: 99.80%, high: 99.80%); leaderboard retrieved 2026-11-29"
+    date: 2026-11-17
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-2-astra
+  - model: gpt-6.2-astra
+    benchmark: arc-agi-3
+    value: 70.31
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "standard ARC harness (high: 58.00%, xhigh: 56.51%); leaderboard retrieved 2026-11-29"
+    date: 2026-11-17
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-2-astra
+  # ── gpt-6.2-sol ──
+  - model: gpt-6.2-sol
+    benchmark: terminal-bench-science
+    value: 68.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench Science 0.1; $2.21 per task (high: 67.7%, xhigh: 64.3%)"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.2-sol
+    benchmark: gdpval-v2
+    value: 46.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OpenAI internal GDPval v2; 33,428 output tokens per task (xhigh: 45.0%); post text says +5.3 pts over GPT-6.1 Sol, chart data gives +5.4"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.2-sol
+    benchmark: gpqa-diamond
+    value: 96.0
+    provenance: lab
+    tools: false
+    setting: "no tools; Preparedness High-bio evaluation (Table 2)"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: multimodal-troubleshooting-virology
+    value: 55.40
+    provenance: lab
+    setting: "322 SecureBio questions; observed pass@1; refusal-adjusted 55.71%"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5736
+    provenance: lab
+    setting: "mean Spearman rank correlation; updated prompt"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: shp2-protein-function
+    value: 0.3957
+    provenance: lab
+    setting: "mean of per-assay median R² across three assays (fixed-budget runs)"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4405
+    provenance: lab
+    setting: "median composite score"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: phage-plasmid-coevolution
+    value: 12.3888
+    provenance: lab
+    setting: "median pair-weighted NLL; lower is better"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.2-sol
+    benchmark: terminal-bench-4.1
+    value: 61.52
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.75"
+    date: 2026-11-18
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6.2-sol
+    benchmark: arc-agi-3
+    value: 98.21
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "Provider Adapter harness (xhigh: 97.37%); partial coverage (8 v3 games incomplete, full-catalog denominators); leaderboard retrieved 2026-11-29"
+    date: 2026-11-17
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-2-sol
+  - model: gpt-6.2-sol
+    benchmark: arc-agi-3
+    value: 54.93
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "standard ARC harness (xhigh: 40.12%); partial coverage (8 v3 games incomplete, full-catalog denominators); leaderboard retrieved 2026-11-29"
+    date: 2026-11-17
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-2-sol
+  # ── 2026-11-29 update: earlier models (re-reported in the GPT-6.2 post/card, Scale SWE-Bench Pro V2 backfill) ──
+  - model: gpt-6-astra
+    benchmark: gdpval-v2
+    value: 44.2
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OpenAI internal GDPval v2; 45,732 output tokens per task (high and xhigh: 42.0%); reported in GPT-6.2 post"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.1-sol
+    benchmark: gdpval-v2
+    value: 41.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "OpenAI internal GDPval v2; 40,428 output tokens per task (high: 40.2%); reported in GPT-6.2 post"
+    date: 2026-11-17
+    source: "Introducing GPT-6.2 Astra and Sol"
+    url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
+  - model: gpt-6.1-terra
+    benchmark: gpqa-diamond
+    value: 93.56
+    provenance: lab
+    tools: false
+    setting: "no tools; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6.1-terra
+    benchmark: multimodal-troubleshooting-virology
+    value: 46.52
+    provenance: lab
+    setting: "observed pass@1 (refusal-adjusted 52.54%); reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6-astra
+    benchmark: aav-capsid-spearman-v2
+    value: 0.575
+    provenance: lab
+    setting: "re-scored with the updated prompt (Astra card, old prompt: 0.528); reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5.5
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5532
+    provenance: lab
+    setting: "updated prompt; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5140
+    provenance: lab
+    setting: "updated prompt; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5.5
+    benchmark: shp2-protein-function
+    value: 0.1988
+    provenance: lab
+    setting: "mean of per-assay median R² (fixed-budget runs); reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5
+    benchmark: shp2-protein-function
+    value: 0.0043
+    provenance: lab
+    setting: "mean of per-assay median R² (fixed-budget runs); reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5.5
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4369
+    provenance: lab
+    setting: "median composite score; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4256
+    provenance: lab
+    setting: "median composite score; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5.5
+    benchmark: phage-plasmid-coevolution
+    value: 11.9965
+    provenance: lab
+    setting: "median pair-weighted NLL; lower is better; reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-5
+    benchmark: phage-plasmid-coevolution
+    value: 10.7666
+    provenance: lab
+    setting: "median pair-weighted NLL; lower is better (card treats scores above 10.6 as indistinguishable); reported in GPT-6.2 system card"
+    date: 2026-11-17
+    source: "GPT-6.2 System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+  - model: gpt-6-astra
+    benchmark: swe-bench-pro-public-v2
+    value: 96.9
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'GPT 6 Astra (Codex) high'; Full tab; ±1.1; leaderboard retrieved 2026-11-29"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-6.1-sol
+    benchmark: swe-bench-pro-public-v2
+    value: 96.11
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "row 'GPT 6.1 Sol (mini-swe-agent) xhigh'; Full tab; ±1.24; leaderboard retrieved 2026-11-29"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-5.6-sol
+    benchmark: swe-bench-pro-public-v2
+    value: 95.5
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "row 'GPT 5.6 Sol (Codex) xhigh'; Full tab; ±1.4; leaderboard retrieved 2026-11-29"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-5.6-terra
+    benchmark: swe-bench-pro-public-v2
+    value: 92.37
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "row 'GPT 5.6 Terra (Codex) xhigh'; Full tab; ±1.81; leaderboard retrieved 2026-11-29"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-6-astra
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 90.2
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'GPT 6 Astra (Codex) high'; HARD tab; no CI shown; leaderboard retrieved 2026-11-29"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-5.6-terra
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 86.3
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "row 'GPT 5.6 Terra (Codex) xhigh'; HARD tab; no CI shown; leaderboard retrieved 2026-11-29"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gpt-5.6-sol
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 82.4
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "row 'GPT 5.6 Sol (Codex) xhigh'; HARD tab; no CI shown; leaderboard retrieved 2026-11-29"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2

@@ -7,6 +7,9 @@
 #   - Kimi K3.1 Pro "predictable returns per increment of RL compute": an extension of RL scaling (rl-at-pretraining-scale).
 #   - Gemini 4 Argon's 1M-token output limit and DeepSeek-V4.1 Flash's causal encoder-decoder: capacity/architecture
 #     changes, not new scaling axes.
+# Re-checked 2026-11-29 against the 2026-11-14 → 2026-11-29 releases. Added recurrent-depth (GLM-5.4: Z.ai's primary docs
+# confirm the looped architecture and frame loop depth as a scaling axis). Considered and left out:
+#   - GPT-6.2 Astra as the first model at OpenAI's High AI self-improvement threshold: an extension of self-improvement.
 
 - id: test-time-reasoning
   name: RL-trained test-time reasoning
@@ -96,7 +99,8 @@
   summary: >-
     OpenAI called GPT-5.3-Codex "our first model that was instrumental in creating itself". Early versions debugged
     its own training, managed its deployment and diagnosed evaluation results, an early sign of recursive
-    self-improvement. GPT-5.6 Sol later ran the post-training of the smaller GPT-5.6 Luna.
+    self-improvement. GPT-5.6 Sol later ran the post-training of the smaller GPT-5.6 Luna, and OpenAI said pretraining
+    researchers worked out key ideas for GPT-6.2 Astra together with Codex.
   url: https://openai.com/index/introducing-gpt-5-3-codex/
 
 - id: new-scale-tier
@@ -108,3 +112,14 @@
     Anthropic confirmed), with capabilities "substantially beyond" any model it had trained. Its internal capability
     trend line bent upward. The model was released only to Project Glasswing partners.
   url: https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5/Claude%20Mythos%20Preview%20System%20Card.pdf
+
+- id: recurrent-depth
+  name: Looped (recurrent-depth) layers at frontier scale
+  introducedBy: glm-5.4
+  date: 2026-11-23
+  summary: >-
+    GLM-5.4 runs 28 weight-shared layers of the ~750B GLM-5 base twice per forward pass, adding compute depth without
+    adding parameters; Z.ai converted the pretrained base by continued training and says it now scales loop depth
+    alongside model size. It is the first frontier flagship officially described as looped. Earlier looped models (Huginn,
+    Ouro) were small research models, and a report that GPT-6 Astra used recurrent depth was never confirmed.
+  url: https://docs.z.ai/guides/llm/glm-5.4

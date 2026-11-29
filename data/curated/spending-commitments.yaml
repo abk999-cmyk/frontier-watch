@@ -1,6 +1,7 @@
 # Major AI compute and infrastructure commitments, 2023 to today, as dated events.
 # Researched 2026-09-24; events from 2026-09-24 to 2026-11-14 and status changes added 2026-11-14 (largely from SEC
-# filings: Anthropic's S-1 and amendments, SpaceX, TeraWulf). Every event's figures were checked against its `url` or one of its `sources`, unless the
+# filings: Anthropic's S-1 and amendments, SpaceX, TeraWulf); events to 2026-11-29 and status changes (Anthropic's final
+# prospectus and IPO close, Oracle's funding statement) added 2026-11-29. Every event's figures were checked against its `url` or one of its `sources`, unless the
 # note says otherwise. openai.com blocks automated fetches, so those posts were read through the Wayback Machine.
 # WSJ, Reuters and NYT links are paywalled; they are cited for attribution, and the numbers were confirmed in
 # another listed source unless the note says otherwise.
@@ -106,9 +107,11 @@
   supersededBy: null
   note: >-
     First reported by the WSJ. OpenAI confirmed on 2025-09-23 that the 4.5 GW Oracle partnership "exceeds $300 billion
-    between the two companies over the next five years".
+    between the two companies over the next five years". On 2026-11-20 Oracle said it "has secured all the funding we
+    need to fulfill our contract with OpenAI" (vendor financing included); Abilene is "nearly complete" and Shackelford,
+    the next gigawatt-scale campus, is fully permitted, with Vera Rubin racks handed over "in the coming weeks".
   url: https://www.wsj.com/business/openai-oracle-sign-300-billion-computing-deal-among-biggest-in-history-ff27c8fe
-  sources: [https://openai.com/index/five-new-stargate-sites/]
+  sources: [https://openai.com/index/five-new-stargate-sites/, https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/]
 
 - id: openai-nvidia-10gw-loi
   date: 2025-09-22
@@ -318,6 +321,23 @@
   url: https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute
   sources: [https://www.reuters.com/business/media-telecom/nvidia-invest-15-billion-sb-energy-under-openai-data-center-deal-2026-08-17/]
 
+- id: openai-tensorwave-457mw
+  date: 2026-11-16
+  company: openai
+  counterparties: [TensorWave, AMD]
+  title: TensorWave to provide OpenAI 457 MW of AMD MI455X capacity
+  usdBillions: null
+  gigawatts: 0.457
+  horizon: "six years; first capacity 1H 2027, fully deployed early 2028"
+  status: contracted
+  supersededBy: null
+  note: >-
+    TensorWave: "TensorWave & OpenAI sign multi-year, 457 MW partnership" on AMD Instinct MI455X GPUs in Helios racks.
+    No value was disclosed. OpenAI called it a way to "advance our previously announced partnership with AMD"
+    (openai-amd-6gw); whether it counts toward the 6 GW was not stated. Term and timeline are from TNW.
+  url: https://tensorwave.com/blog/tensorwave-to-provide-openai-with-457-megawatts-of-amd-powered-ai-infrastructure
+  sources: [https://thenextweb.com/news/tensorwave-openai-457mw-amd-helios]
+
 # ---------------------------------------------------------------- Anthropic
 - id: anthropic-amazon-4b
   date: 2023-09-25
@@ -499,9 +519,9 @@
     Agreements signed in May, June and August 2026 and first found here in the S-1 filed 2026-10-26. Fees accrue only
     as capacity is delivered. The August agreement (about $34.9B of the total) became terminable by either party
     because Lambda did not secure the facility lease in time; neither side had given notice, and Anthropic said it
-    does not intend to terminate.
+    does not intend to terminate (S-1/A of 2026-11-10; unchanged in the final prospectus of 2026-11-19).
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm
-  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm]
+  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm, https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm]
 
 - id: anthropic-google-csp-121b
   date: 2026-10-26
@@ -570,9 +590,11 @@
     Purchase commitments and leases (including leases not yet commenced) entered into as of and after 2026-09-30,
     "substantially all of which is related to compute and infrastructure"; about $70.7B is due in the 12 months after
     2026-09-30. First given as $895.4B in the S-1/A of 2026-11-02 (the original S-1 left it blank) and updated to
-    $900.9B on 2026-11-10. This is a total of the deals in this section and others, not a new deal.
+    $900.9B on 2026-11-10, unchanged in S-1/A No. 3 (2026-11-17) and the final prospectus (424B4, 2026-11-19), which
+    also keep every per-partner figure above. About $105.7B of it was signed after 2026-09-30. This is a total of the
+    deals in this section and others, not a new deal.
   url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
-  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm]
+  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm, https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm, https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm]
 
 - id: anthropic-terawulf-google-19b
   date: 2026-11-04
@@ -600,14 +622,35 @@
   usdBillions: null
   gigawatts: null
   horizon: null
-  status: announced
-  supersededBy: null
+  status: revised
+  supersededBy: anthropic-ipo-119-5b
   note: >-
     825M shares offered, 801.35M of them by Anthropic, at $70.00-78.00. That implies about $56-62.5B of gross
     proceeds to Anthropic before the underwriters' option (our arithmetic; no proceeds figure was stated). The S-1 says
-    proceeds help fund its compute commitments. Equity, not a compute purchase; the S-1 was filed 2026-10-26.
+    proceeds help fund its compute commitments. Equity, not a compute purchase; the S-1 was filed 2026-10-26. The
+    offering was upsized and priced above the range on 2026-11-18 (anthropic-ipo-119-5b).
   url: https://www.anthropic.com/news/roadshow-launch
   sources: [https://www.anthropic.com/news/s1-sec, https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm]
+
+- id: anthropic-ipo-119-5b
+  date: 2026-11-20
+  company: anthropic
+  counterparties: [Goldman Sachs, Morgan Stanley, AMD, Broadcom, Google, Micron, Microsoft, Nvidia, TSMC]
+  title: Anthropic closes its IPO at $83 a share; about $119.5B raised with a $26B supplier private placement
+  usdBillions: 119.5
+  gigawatts: null
+  horizon: null
+  status: contracted
+  supersededBy: null
+  note: >-
+    Priced 2026-11-18 at $83.00 and closed 2026-11-20: 1,127M Class A shares (1,103.35M by Anthropic, including the
+    fully exercised 147M-share option) plus a concurrent $26.0B private placement of non-voting Class N stock to AMD,
+    Broadcom, Google, Micron, Microsoft, Nvidia and TSMC (Google and Nvidia about $10.0B each, AMD about $2.5B).
+    $119.5B is the 8-K's aggregate gross, including about $2.0B to selling stockholders (our arithmetic); the prospectus puts
+    Anthropic's net at about $117.0B with the option. Equity raised largely from its compute suppliers to fund
+    commitments, not a compute purchase.
+  url: https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm
+  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026074937/anthropicpbc-fwppricing.htm, https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm]
 
 # ---------------------------------------------------------------- xAI / SpaceXAI
 - id: xai-series-b
@@ -733,8 +776,28 @@
     A binding commitment letter for a master finance lease: the lessor buys GPU pods and related equipment and leases
     them to SpaceX for data centers it selects, delivered in tranches. SpaceX "expects aggregate principal payments
     ... to total approximately $40 billion". Closing is subject to conditions and expected before year end, so it is
-    not yet a definitive lease.
+    not yet a definitive lease. As of 2026-11-29 SpaceX had filed no closing 8-K.
   url: https://www.sec.gov/Archives/edgar/data/1181412/000110465926118614/tm2628247d1_8k.htm
+
+- id: spacex-74b-starbase-cochise
+  date: 2026-11-12
+  company: xai
+  counterparties: []
+  title: SpaceX plans over $74B for two supercompute campuses (Starbase, Texas and Cochise County, Arizona)
+  usdBillions: 74
+  gigawatts: 6
+  horizon: null
+  status: announced
+  supersededBy: null
+  note: >-
+    "More than $74 billion in planned American investment": more than $24B at Starbase, which will generate its own
+    power off-grid, and "a roughly $50 billion supercompute campus" in Cochise County with "up to six gigawatts of
+    power for this site" and a 24 GWh battery. gigawatts is that Arizona site power, not IT capacity; no Starbase power
+    figure was given by SpaceX (Fortune cites a 750 MW gas-turbine air permit). Musk later named the Arizona campus
+    Colossus 3 (AZFamily, 2026-11-27); its county permit vote was pending and Arizona's attorney general asked for a
+    delay.
+  url: https://www.spacex.com/updates
+  sources: [https://www.spacex.com/sites/cochise-county, https://fortune.com/2026/11/22/spacex-74-billion-ai-data-centers-texas-arizona-who-pays/, https://www.azfamily.com/2026/11/28/spacex-data-center-campus-cochise-county-named-colossus-3/]
 
 # ---------------------------------------------------------------- Meta
 - id: meta-prometheus-hyperion
@@ -928,7 +991,7 @@
   url: https://www.nisource.com/news/article/nisource-announces-long-term-agreement-with-microsoft-expected-to-increase-customer-savings-and-support-indiana-s-economic-growth
   sources: [https://www.sec.gov/Archives/edgar/data/1111711/000111171126000099/]
 
-# ---------------------------------------------------------------- Google, Amazon
+# ---------------------------------------------------------------- Google, Amazon, Oracle, other builders
 - id: google-texas-40b
   date: 2025-11-14
   company: google
@@ -986,6 +1049,40 @@
     supply, not campus IT capacity, so gigawatts is null. No completion date was given.
   url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/wyoming-data-center/
 
+- id: amazon-blackstone-bxdc-5b
+  date: 2026-11-16
+  company: amazon
+  counterparties: [Blackstone Digital Infrastructure Trust]
+  title: AWS sells 75.1% of two built data-center campuses (647 MW) to Blackstone's BXDC and leases them back
+  usdBillions: 5.0
+  gigawatts: 0.647
+  horizon: "12-year weighted initial lease term (32 years extended)"
+  status: contracted
+  supersededBy: null
+  note: >-
+    A definitive agreement signed 2026-11-11 (8-K filed 2026-11-16): Amazon Data Services affiliates contribute 13
+    newly built data centers (nine in northern Indiana, four in Mississippi) with "647 megawatts of aggregate
+    information technology power capacity" to a JV, keeping 24.9%, at an "aggregate gross value of $5.0 billion" and a
+    7.0% cap rate, then lease them back triple-net, guaranteed by Amazon. Closing is pending; either side can walk away
+    after 2026-12-31. A sale-leaseback of existing capacity, so the $ is property value, not new spending.
+  url: https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm
+
+- id: applied-digital-hyperscaler-5-4b
+  date: 2026-11-23
+  company: other
+  counterparties: [Applied Digital, unnamed investment-grade hyperscaler]
+  title: Unnamed hyperscaler signs an 18-year, 150 MW lease with Applied Digital (~$5.4B)
+  usdBillions: 5.4
+  gigawatts: 0.15
+  horizon: "18 years (33 with renewals); delivery from 1H 2028"
+  status: contracted
+  supersededBy: null
+  note: >-
+    An "18-year lease agreement" with a "tier-one investment-grade hyperscaler" for "150 MW of critical IT capacity",
+    worth "approximately $5.4 billion in base-term contracted revenue, or approximately $12.7 billion if all renewal
+    options are exercised". The tenant and campus were not named.
+  url: https://www.sec.gov/Archives/edgar/data/1144879/000149315226054002/ex99-1.htm
+
 # ---------------------------------------------------------------- National and multilateral programs
 - id: france-109b-eur
   date: 2025-02-09
@@ -1015,8 +1112,10 @@
   note: >-
     Launched by von der Leyen at the Paris AI Action Summit to "mobilise EUR 200 billion", including "a new European
     fund of EUR 20 billion for AI gigafactories". This adds to the existing EUR 10B for AI Factories, which Euractiv
-    argued was largely existing money.
-  sources: [https://web.archive.org/web/20250307161653/https://www.euractiv.com/section/tech/news/debunked-commissions-e10-billion-for-public-ai-is-old-money-not-fully-public-and-not-for-ai/]
+    argued was largely existing money. The EuroHPC tender to select gigafactory consortia slipped again: on
+    2026-11-05 Lot 1's deadline moved to 2027-02-04 and all earlier submissions were voided, and on 2026-11-25 Lot 2's
+    deadline was set at 2026-12-30.
+  sources: [https://web.archive.org/web/20250307161653/https://www.euractiv.com/section/tech/news/debunked-commissions-e10-billion-for-public-ai-is-old-money-not-fully-public-and-not-for-ai/, https://eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en]
   url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_467
 
 - id: saudi-humain-nvidia

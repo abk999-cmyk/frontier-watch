@@ -1,4 +1,4 @@
-# Measurable proxies for "how far is reality behind (or ahead of) AI 2027?", as of 2026-11-14.
+# Measurable proxies for "how far is reality behind (or ahead of) AI 2027?", as of 2026-11-29.
 #
 # Method: matched value. For each proxy, pick a value that reality has reached and find the date when
 # the scenario path reached the same value. Lag = realityDate - scenarioDate, in months.
@@ -27,15 +27,17 @@
 #   note            caveats
 #   sources         [url, ...]
 #
-# Computed lags as of 2026-11-14 (months, + = behind; Sep 2026 value in brackets):
-# compute-1e27 +9.1 [+9.1] · leading-lab-datacenter +0.3 [+0.3] · global-h100e -2.5 [-0.5] ·
-# coding-time-horizon -1.1 [-1.1] · ai-rd-uplift -5.0 [+11.1] · revenue -5.8 [-6.7] · valuation +6.4 [+4.0] ·
-# global-ai-datacenter-spending -12.0 [-12.0] · agent-1-mini -4.1 [-3.9] · china-centralization >= +3.4 [>= +1.8] (lower bound) ·
-# superhuman-coder +0.5 [+5.0] (projected) · public-salience +12.4 [+14.4]
-# Weight-weighted median (the headline): -1.1 [+0.3]. Median over all 12 (lower bound used for china): -0.4 [+1.1].
-# Weighted mean: +0.2 [+2.0]. Median of the 7 weight-1 proxies: -1.1 [+0.3].
-# The swing comes mainly from ai-rd-uplift: METR's Nov 2026 Anthropic report moved the R&D-acceleration proxy from
-# a year behind to ~5 months ahead, matching the authors' own Nov 2026 reading. Valuation and training compute still lag.
+# Computed lags as of 2026-11-29 (months, + = behind; 2026-11-14 value in brackets):
+# compute-1e27 +9.1 [+9.1] · leading-lab-datacenter +0.3 [+0.3] · global-h100e -2.1 [-2.5] ·
+# coding-time-horizon -1.1 [-1.1] · ai-rd-uplift -5.0 [-5.0] · revenue -5.8 [-5.8] · valuation +2.5 [+6.4] ·
+# global-ai-datacenter-spending -12.0 [-12.0] · agent-1-mini -4.1 [-4.1] · china-centralization >= +3.9 [>= +3.4] (lower bound) ·
+# superhuman-coder +0.5 [+0.5] (projected) · public-salience +12.4 [+12.4]
+# Weight-weighted median (the headline): -1.1 [-1.1]. Median over all 12 (lower bound used for china): -0.4 [-0.4].
+# Weighted mean: -0.2 [+0.2]. Median of the 7 weight-1 proxies: -1.1 [-1.1].
+# Nov 14 -> Nov 29: valuation moved closer (Anthropic's IPO, ~$1.8T fully diluted on 2026-11-19; +6.5 on outstanding
+# shares, which also leaves the headline at -1.1), and global-h100e moved slightly toward behind as Epoch filled in Q3.
+# The headline is unchanged because both proxies stay on the same side of the median. Earlier (Sep -> Nov 14),
+# METR's Anthropic report swung ai-rd-uplift from +11.1 to -5.0 and the headline from +0.3 to -1.1.
 
 - id: compute-1e27
   name: First ~10^27 FLOP training run
@@ -51,7 +53,7 @@
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Counted as reaching ~1e27 because 9.4e26 is within 0.03 OOM of it and Epoch's CI spans 1e27; on a strict reading no public run has yet reached 1e27. Scenario date is the Late 2025 section, where Agent-0 is OpenBrain's latest public model; the compute supplement has its run finishing in May 2025, which would make the lag ~16 months. Epoch's next-largest runs are Grok 4 (5e26) and GPT-4.5 (3.8e26). Epoch has no estimate yet for Claude Mythos 5, Fable 5.x, Gemini 4 or GPT-6.1; the AI Futures Project put Claude Mythos 5 (Jun 2026) at ~1.5e27 including RL (80% CI 1e27-3e27), which would make the lag ~6 months."
+  note: "Counted as reaching ~1e27 because 9.4e26 is within 0.03 OOM of it and Epoch's CI spans 1e27; on a strict reading no public run has yet reached 1e27. Scenario date is the Late 2025 section, where Agent-0 is OpenBrain's latest public model; the compute supplement has its run finishing in May 2025, which would make the lag ~16 months. Epoch's next-largest runs are Grok 4 (5e26) and GPT-4.5 (3.8e26). Nov 29 check: Epoch's model database (CSV pulled 2026-11-29) lists GPT-6.2 Astra (2026-11-17), Gemini 4 Neon (2026-11-18), Claude Fable 5.2 and Mythos 5.2 (2026-11-09) with no compute estimate, and also none yet for Mythos 5, Gemini 4 or GPT-6.1. So no public run is known to be above 1e27. The AI Futures Project put Claude Mythos 5 (Jun 2026) at ~1.5e27 including RL (80% CI 1e27-3e27), which would make the lag ~6 months."
   sources:
     - https://epoch.ai/data/ai-models
     - https://epoch.ai/models/gpt-6-astra
@@ -72,7 +74,7 @@
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Late 2025 says the new datacenters can train 10^28 FLOP; the scenario path has the leading company at ~2 GW by end-2025 and passes 1.9 GW around 2025-12-22 (authors' grading). It is ambiguous whether the 1.9 GW is IT load or total facility power. Nov 2026 check: Epoch's data-center hub (2026-11-06) has the largest single sites at ~0.8-1.0 GW IT power (Anthropic-Amazon New Carlisle ~1.04 GW, Colossus 2 ~0.95 GW, Stargate Abilene ~0.82 GW with all 8 buildings estimated operational), and per-lab totals across tracked sites of roughly 2.5-3 GW. No lab has published a comparable end-to-end figure since Friar's, so the matched value is unchanged; against the scenario's 6 GW OpenBrain peak for 2026, ~3 GW in late 2026 would be roughly half a year behind."
+  note: "Late 2025 says the new datacenters can train 10^28 FLOP; the scenario path has the leading company at ~2 GW by end-2025 and passes 1.9 GW around 2025-12-22 (authors' grading). It is ambiguous whether the 1.9 GW is IT load or total facility power. Nov 29 check: in Epoch's data-center hub (download of 2026-11-29), Colossus 2 is now the first single site above 1 GW of IT power, at ~1.25 GW IT (~1.68 GW total) from 2026-10-28, with SpaceXAI and Anthropic among its users. Next are Anthropic-Amazon New Carlisle (~1.04 GW IT), Stargate Abilene (~0.82 GW, all 8 buildings estimated operational from 2026-11-01) and Fairwater Atlanta (~0.64 GW). Per-lab totals across tracked sites are still roughly 2.5-3 GW. No lab has published an end-to-end figure comparable to Friar's since, so the matched value is unchanged. Against the scenario's 6 GW OpenBrain peak for 2026, ~3 GW in late 2026 would be roughly half a year behind."
   sources:
     - https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/
     - https://docs.google.com/spreadsheets/d/1Ncol1SYIeLhGKdOUHKSYPxCTjkUwQVxkIbp393hveyA/edit?gid=145629229
@@ -83,21 +85,22 @@
   name: Global stock of AI compute (H100-equivalents)
   metric: globalH100e
   unit: H100e
-  scenarioDate: 2026-09-15
+  scenarioDate: 2026-12-03
   scenarioRef: agent-1-mini
-  scenarioValue: 3.161e7
-  realityDate: 2026-06-30
-  realityValue: 3.161e7
-  realityRef: "Epoch AI chip-sales data (updated 2026-10-21): ~31.6M cumulative H100e shipped by end of Q2 2026 (20.3M end-2025, 25.3M end-Q1 2026), after an upward revision of ~4M"
+  scenarioValue: 3.763e7
+  realityDate: 2026-09-30
+  realityValue: 3.763e7
+  realityRef: "Epoch AI chip-sales data (estimates regenerated 2026-11-24, after Nvidia's quarter to 2026-10-25): ~37.6M cumulative H100e shipped by end of Q3 2026 (20.3M end-2025, 25.3M end-Q1, 31.6M end-Q2; +6.0M in Q3)"
   status: reached
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Scenario path: 18M H100e end-2025 to 40M end-2026 (compute supplement table), log-interpolated. Sum of Epoch's per-chip quarterly medians. Q3 2026 is still incomplete (only Nvidia to late Jul and TPUs to early Aug are in, giving ~33.5M as a floor). Epoch counts cumulative shipments with no retirements. In Sep 2026 (older data: 27.6M at end-Q2) this proxy read -0.5 months."
+  note: "Scenario path: 18M H100e end-2025 to 40M end-2026 (compute supplement table), log-interpolated. Sum of Epoch's per-chip quarterly medians; Epoch counts cumulative shipments with no retirements. Epoch's Q3 2026 rows are still missing AMD, Amazon Trainium, Huawei and Cambricon (together ~0.77M H100e in Q2), and Google TPUs only run to Broadcom's quarter ending 2026-08-02, so 37.6M is a floor, likely by ~1M. Including Epoch's partial Q4 (Nvidia only, to 2026-10-25) gives ~39.2M, which the scenario reaches on ~2026-12-22, i.e. about -1.9 months. Earlier readings: -2.5 months on 2026-11-14 (31.6M at end-Q2) and -0.5 in Sep 2026 (27.6M at end-Q2, before Epoch's upward revision). Nvidia reported $107.6B of data-center revenue for the quarter to 2026-10-25 (up 110% year on year)."
   sources:
     - https://epoch.ai/data/ai-chip-sales
     - https://ai-2027.com/research/compute-forecast
     - https://docs.google.com/spreadsheets/d/1JfEJRIwGe7fSCIW14eC7q0sEhVWHEdetykVh9g9XnF8/edit?gid=1928509176
+    - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/
 
 - id: coding-time-horizon
   name: METR 80% coding time horizon (AI 2027 timelines-model trajectory)
@@ -113,7 +116,7 @@
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Authors' grading (Aug 2026): pace 1.05x against a central AI-2027-speed trajectory of their Apr 2025 timelines model. Against the erroneous graph published with AI 2027, reality is ~3.5 months behind. This proxy is now frozen: METR marked its time-horizons page 'no longer actively updated' on 2026-09-08 and has published no horizons for Claude Fable 5.x, Opus 5.5, GPT-6 Astra or Gemini 4. Mythos Preview has restricted access, and measurements above ~16h are unreliable."
+  note: "Authors' grading (Aug 2026): pace 1.05x against a central AI-2027-speed trajectory of their Apr 2025 timelines model. Against the erroneous graph published with AI 2027, reality is ~3.5 months behind. This proxy is now frozen: METR marked its time-horizons page 'no longer actively updated' on 2026-09-08; its last addition is still Mythos Preview (added 2026-05-08). As of 2026-11-29 there are no METR horizons for Claude Fable 5.x, Opus 5.5, GPT-6 Astra, GPT-6.2 Astra (2026-11-17), Gemini 4 or Gemini 4 Neon (2026-11-18), and METR's posts since 2026-11-14 cover other topics. Mythos Preview has restricted access, and measurements above ~16h are unreliable. A rough substitute signal comes from OpenAI's own internal data (2026-11-18): zero-intervention agent success on researcher-delegated tasks rose from 23% to 46% for 2-4h tasks and from 13% to 35% for 4-8h tasks between Mar and Oct 2026."
   sources:
     - https://metr.org/time-horizons/
     - https://docs.google.com/spreadsheets/d/1JfEJRIwGe7fSCIW14eC7q0sEhVWHEdetykVh9g9XnF8/edit?gid=1928509176
@@ -133,12 +136,16 @@
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Re-operationalized in Nov 2026 to follow the authors' own update: in an AI Futures Model trajectory tuned to match AI 2027, 1.7x acceleration over the 2024.0-2025.5 pace arrives 'in roughly April 2027', so reality is ~5 months ahead. The old version (overall software R&D uplift 1.2x, scenario Sep 2025, reality Aug 2026) read +11.1 months; the authors now say their Aug estimates of the pace were too low. Reading the scenario's sidebar multiplier as software R&D uplift instead (implied ~2.05x in Nov 2026 vs the sidebar's 2x at end-2026) gives ~2 months ahead. Caveats: most of METR's evidence was redacted by Anthropic, the 80% share is a subjective guess, and it covers one lab. Anthropic's S-1/A says it has met its RSP AI R&D capability threshold."
+  note: "Re-operationalized in Nov 2026 to follow the authors' own update: in an AI Futures Model trajectory tuned to match AI 2027, 1.7x acceleration over the 2024.0-2025.5 pace arrives 'in roughly April 2027', so reality is ~5 months ahead. The old version (overall software R&D uplift 1.2x, scenario Sep 2025, reality Aug 2026) read +11.1 months; the authors now say their Aug estimates of the pace were too low. Reading the scenario's sidebar multiplier as software R&D uplift instead (implied ~2.05x in Nov 2026 vs the sidebar's 2x at end-2026) gives ~2 months ahead. Caveats: most of METR's evidence was redacted by Anthropic, the 80% share is a subjective guess, and it covers one lab. Anthropic's S-1/A says it has met its RSP AI R&D capability threshold. Nov 29: no new METR estimate or AI Futures number has been published, so the matched value is unchanged. New evidence from a second lab points the same way without giving a comparable multiplier. OpenAI's research-acceleration report (2026-11-18) gives these figures. Agents complete 46% of 2-4h research tasks with no human intervention, up from 23% in Mar. Agent use is 5.7 agent-workdays per researcher per day, up from 0.5. API-equivalent agent spend is ~2x non-equity researcher pay (Sep). Logged experiments per experimenter are 1.68x the 2025 baseline. Researchers say work would take ~3x longer without coding agents. OpenAI's internal ECI frontier rises 16.4 points/yr vs Epoch's ~14. Codex helped with key pretraining ideas for GPT-6.2 Astra, OpenAI's first released model to meet its High threshold for AI self-improvement (2026-11-17). METR (2026-11-24) notes OpenAI's published pretraining loss has fallen ~7x faster since Feb 2026, though OpenAI credits automation only 'in a smaller part'. A LessWrong critique (2026-11-28) argues that AI-induced R&D-compute scale-up would cut the AI-attributed share below 50%."
   sources:
     - https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
     - https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
     - https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
     - https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    - https://openai.com/index/research-acceleration-jagged-frontier/
+    - https://openai.com/index/introducing-gpt-6-2-astra-sol/
+    - https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/
+    - https://www.lesswrong.com/posts/Foq3GrbvKoLGbfxdc/r-and-d-compute-explains-much-of-anthropic-s-acceleration
 
 - id: revenue
   name: Leading AI company annualized revenue
@@ -154,8 +161,9 @@
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Scenario sidebar: OpenBrain $74.2B (2027-03-31) to $81.9B (2027-04-30), log-interpolated. Anthropic's run-rate is the trailing 28 days of usage fees x13 plus current subscriptions x12, so it is not recognized revenue. OpenAI was at ~$50B annualized at end-Sep 2026 (Bloomberg/FT, excluding cloud-partner revenue). In Sep 2026 ($65B at end-Jul) this proxy read -6.7 months."
+  note: "Scenario sidebar: OpenBrain $74.2B (2027-03-31) to $81.9B (2027-04-30), log-interpolated. Anthropic's run-rate is the trailing 28 days of usage fees x13 plus current subscriptions x12, so it is not recognized revenue. Nov 29 check: the final IPO prospectus (424B4, 2026-11-19) repeats ~$81B as of 2026-10-31, and no newer company figure has been published, so the value is unchanged. OpenAI was at ~$50B annualized at end-Sep 2026 (Bloomberg/FT, excluding cloud-partner revenue; Axios had ~$70B ARR). In Sep 2026 ($65B at end-Jul) this proxy read -6.7 months."
   sources:
+    - https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
     - https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
     - https://www.bloomberg.com/news/articles/2026-10-08/openai-s-annualized-revenue-nears-50-billion-ft-says
     - https://www.cnbc.com/2026/08/17/anthropic-says-annualized-revenue-climbed-to-65-billion-in-july.html
@@ -165,18 +173,22 @@
   name: Leading AI company valuation
   metric: valuation
   unit: USD
-  scenarioDate: 2026-04-26
-  scenarioRef: coding-automation
-  scenarioValue: 1.25e12
-  realityDate: 2026-11-06
-  realityValue: 1.25e12
-  realityRef: "OpenAI reportedly raised ~$11B of a ~$20B round at a $1.25T valuation (Bloomberg via TechCrunch, 2026-11-06; CNBC reported $15B by 2026-11-12). Earlier: Anthropic Series H $965B post-money (2026-05-28)."
+  scenarioDate: 2026-09-04
+  scenarioRef: agent-1-mini
+  scenarioValue: 1.8e12
+  realityDate: 2026-11-19
+  realityValue: 1.8e12
+  realityRef: "Anthropic's Nasdaq debut (ANT): priced at $83 on 2026-11-18 (above the $70-78 range; 980M shares, ~$81B, plus a $26B private placement at $83), closed day one at $97.17, a ~$1.8T fully diluted market value per Reuters and Bloomberg (scaling the FT's $1.49T at $83 gives ~$1.74T) or ~$1.3T on the 13.22B shares outstanding. Earlier: OpenAI ~$11B at $1.25T (2026-11-06)."
   status: reached
   projectedDate: null
   projectionNote: null
   weight: 1
-  note: "Scenario sidebar: $900B (2025-12-31) to $1.265T (2026-04-30), log-interpolated; the end-2026 value is $2.5T. The OpenAI round had not formally closed by 2026-11-14, and reports differ on whether $1.25T is pre- or post-money; the target was cut from $30B at $1.4T. Anthropic's IPO (Nasdaq: ANT) is set to price around 2026-11-18 at $70-78 a share, about $0.9-1.0T on shares outstanding after the offering and more fully diluted. Using the May 2026 $965B instead gives +4.0 months (the Sep 2026 reading)."
+  note: "Scenario sidebar: $1.265T (2026-04-30) to $1.778T (2026-08-31) to $2.5T (2026-12-31), log-interpolated. The fully diluted figure is used because it is like-for-like with the private post-money valuations used before (Series H $965B in May 2026; $83 a share was ~$1.49T fully diluted, per the FT). On outstanding shares (~$1.28-1.3T) the lag would be ~+6.5 months, about the Nov 14 reading of +6.4 (OpenAI $1.25T). The price is volatile: it opened at $111.50 and hit $115.10 intraday on day one, and an aggregator had $99.09 on 2026-11-20. The OpenAI round was still not fully closed. In Sep 2026 (Anthropic $965B) this proxy read +4.0 months."
   sources:
+    - https://www.anthropic.com/news/anthropic-prices-initial-public-offering
+    - https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+    - https://fourweekmba.com/ai-anthropic-closes-day-one-at-97-17-up-17-from-83-ipo/
+    - https://thenextweb.com/news/anthropic-ipo-prices-83-share-1-5-trillion-record-raise
     - https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/
     - https://www.cnbc.com/2026/10/31/openai-fundraising-20-billion-valuation.html
     - https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm
@@ -197,11 +209,12 @@
   projectedDate: null
   projectionNote: null
   weight: 0.5
-  note: "Scenario sidebar: $400B (end-2025), $600B (end-2026), ~$880B (Sep 2027). The definitions do not match cleanly: the sidebar and the 2026 key-metrics box ($1T cost of ownership) measure different things. About 5-10% of the 2026 dollar growth is memory price inflation rather than added compute. No newer AI Futures estimate as of 2026-11-14; Q3 2026 earnings left 2026 capex guidance at roughly Microsoft ~$170B, Alphabet $195-205B, Amazon ~$220B and Meta $135-145B (secondary tracker), consistent with the Aug bottom-up, and the authors expected the run rate to exit 2026 near $1T/yr."
+  note: "Scenario sidebar: $400B (end-2025), $600B (end-2026), ~$880B (Sep 2027). The definitions do not match cleanly: the sidebar and the 2026 key-metrics box ($1T cost of ownership) measure different things. About 5-10% of the 2026 dollar growth is memory price inflation rather than added compute. There is still no newer AI Futures estimate as of 2026-11-29. Q3 2026 earnings left 2026 capex guidance at roughly Microsoft ~$170B, Alphabet $195-205B, Amazon ~$220B and Meta $135-145B (secondary tracker), consistent with the Aug bottom-up, and the authors expected the run rate to exit 2026 near $1T/yr. A supply-side check points the same way: Nvidia alone booked $107.6B of data-center revenue in the quarter to 2026-10-25 (~$430B annualized) and guided $130B total revenue for the next quarter."
   sources:
     - https://docs.google.com/spreadsheets/d/1JfEJRIwGe7fSCIW14eC7q0sEhVWHEdetykVh9g9XnF8/edit?gid=1928509176
     - https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
     - https://www.yieldtheory.app/research/hyperscaler-ai-capex-tracker-2026
+    - https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/
 
 - id: agent-1-mini
   name: Agent-1-mini-like release (early-2026-flagship capability at >=10x lower price)
@@ -217,7 +230,7 @@
   projectedDate: null
   projectionNote: null
   weight: 0.5
-  note: "Operationalization is ours: Agent-1 is taken to be the early-2026 public flagship (GPT-5.4 level). Epoch's Nov 2026 Bayesian re-fit of ECI widened the Luna-GPT-5.4 gap from 0.6 to 1.2 points, still well inside both CIs, so Luna still counts as roughly GPT-5.4-level. On a strict ECI >= GPT-5.4 reading the first qualifier is Claude Haiku 5.5 (2026-10-07; ECI 160.4 at $0.10/$0.50 for prompts up to 100k tokens, ~25-30x cheaper), which gives -1.8 months. GPT-6 Luna (2026-09-22, $0.10/$0.50) scores 156.4. The scenario's downstream effects (+30% stocks, mass protest) have not followed."
+  note: "Operationalization is ours: Agent-1 is taken to be the early-2026 public flagship (GPT-5.4 level). Epoch's Nov 2026 Bayesian re-fit of ECI widened the Luna-GPT-5.4 gap from 0.6 to 1.2 points, still well inside both CIs, so Luna still counts as roughly GPT-5.4-level. On a strict ECI >= GPT-5.4 reading the first qualifier is Claude Haiku 5.5 (2026-10-07; ECI 160.4 at $0.10/$0.50 for prompts up to 100k tokens, ~25-30x cheaper), which gives -1.8 months. GPT-6 Luna (2026-09-22, $0.10/$0.50) scores 156.4. Nov 29: no new qualifier and no change to the first-reached date. The Nov releases are near or at the frontier, not cheap minis: GPT-6.2 Sol (ECI 162.6) keeps GPT-6.1 Sol's $2/$10 price, and GPT-6.2 Astra is $8/$40. The scenario's downstream effects have not followed (S&P 500 ~+7% YTD on 2026-11-18 vs +30%; no 10k DC protest)."
   sources:
     - https://ai2027-tracker.com/predictions/agent-mini-cost-reduction/
     - https://epoch.ai/data/eci_scores.csv
@@ -232,16 +245,18 @@
   scenarioRef: china-wakes-up
   scenarioValue: 1
   realityDate: null
-  realityRef: "No consolidation observed by 2026-11-14. The 15th Five-Year Plan and the March 2026 government report prioritize AI Plus, and a 2026-09-12 State Council meeting covered networked compute and resource dispatch, but DeepSeek, Alibaba, ByteDance, Moonshot and Zhipu still compete independently."
+  realityRef: "No consolidation observed by 2026-11-29. The 15th Five-Year Plan and the March 2026 government report prioritize AI Plus, and a 2026-09-12 State Council meeting covered networked compute and resource dispatch, but DeepSeek, Alibaba, ByteDance, Moonshot and Zhipu still compete independently (e.g. Qwen4-Max, 2026-11-16). China's Oct 2026 draft export-catalogue revision adds 23 AI technologies, which is control, not consolidation."
   status: not-yet
   projectedDate: null
-  projectionNote: "No defensible basis for a date. The lag is at least 3.4 months (scenario date to 2026-11-14) and grows every month it does not happen."
+  projectionNote: "No defensible basis for a date. The lag is at least 3.9 months (scenario date to 2026-11-29) and grows every month it does not happen."
   weight: 0.5
-  note: "The authors (Aug 2026) grade this as the biggest miss of mid-2026; the tracker (2026-11-09) keeps it 'Emerging' on policy intent only. The same section's side claims hold: the best Chinese model (Kimi K3.1 Pro, ECI 161.4, Oct 2026) is ~6 months behind the US frontier, and Epoch puts China at ~10% of AI compute delivered 2022-Jun 2026."
+  note: "The authors (Aug 2026) grade this as the biggest miss of mid-2026. On 2026-11-22 the tracker moved it from 'Emerging' to 'Not Yet Testable' (70%): the evidence shows policy priority and resource coordination, not the research collective, the Tianwan site or the compute and chip shares. The same section's side claims hold: the best Chinese model (Kimi K3.1 Pro, ECI 161.1 after Epoch's re-fit) is ~6 months behind the US frontier (Claude Fable 5.2 173.2, Gemini 4 Neon 171.8, GPT-6.2 Astra 171.6), and Epoch puts China at ~10% of AI compute delivered 2022-Jun 2026."
   sources:
     - https://ai2027-tracker.com/predictions/china-centralization/
     - https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer
     - https://blog.aifutures.org/p/q25-2026-timelines-update-uplift
+    - https://thediplomat.com/2026/11/what-happened-to-the-china-us-ai-talks/
+    - https://epoch.ai/data/eci_scores.csv
 
 - id: superhuman-coder
   name: Superhuman / Automated Coder
@@ -254,12 +269,15 @@
   realityRef: "Not reached. The authors (Nov 2026) put ~10% on AC already reached by Anthropic's internal 'Model 4', but Anthropic says Mythos 5.2 'does not seem close' to substituting for its research scientists and engineers."
   status: not-yet
   projectedDate: 2027-03-16
-  projectionNote: "Derived from the authors' Nov 2026 all-things-considered SAR medians (Daniel May, Eli Aug, Romeo Aug, Brendan Sep, Lukas Nov, Thomas Nov 2027; median ~2027-08-16, vs the scenario's SAR in Aug 2027), shifted back by the scenario's own SC-to-SAR gap of 5 months. The post gives no AC medians; AC must precede SAR, and its example model trajectories have AC in Nov-Dec 2026. The Aug 2026 pace method (75% of AI 2027's speed) gave 2027-08-01."
+  projectionNote: "Derived from the authors' Nov 2026 all-things-considered SAR medians (Daniel May, Eli Aug, Romeo Aug, Brendan Sep, Lukas Nov, Thomas Nov 2027; median ~2027-08-16, vs the scenario's SAR in Aug 2027), shifted back by the scenario's own SC-to-SAR gap of 5 months. The post gives no AC medians; AC must precede SAR, and its example model trajectories have AC in Nov-Dec 2026. The Aug 2026 pace method (75% of AI 2027's speed) gave 2027-08-01. Checked 2026-11-29: no author has published a new SAR or AC median since Nov 10, so the projection is unchanged. Later author posts fit it: the Nov 18 pacing post's no-pacing model run reaches SAR in Aug 2027 ('best guess' full AI R&D automation before EOY 2027), and the Nov 24 Lifland-Dean post uses a racing baseline of SAR in Jul 2027."
   weight: 0.5
-  note: "This is a forecast, not an observation, so it is down-weighted. AI 2027's 'superhuman coder' is slightly stronger than the AI Futures Model's 'automated coder'. The forecasts are conditional on no deliberate slowdown."
+  note: "This is a forecast, not an observation, so it is down-weighted. AI 2027's 'superhuman coder' is slightly stronger than the AI Futures Model's 'automated coder'. The forecasts are conditional on no deliberate slowdown. Reality check (2026-11-18): OpenAI says agents finish 46% of 2-4h and 35% of 4-8h research tasks with no human help, but 'humans remain a core part of the AI research loop'. Agent success is 25% on inference and serving code and 29% on building eval and RL environments."
   sources:
     - https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
     - https://ai-2027.com/research/timelines-forecast
+    - https://blog.aifutures.org/p/pacing-ai-via-compute-reallocation
+    - https://www.lesswrong.com/posts/e758PJCpwAwyodvEj/comparing-ai-r-and-d-compute-caps-and-deployment-lags
+    - https://openai.com/index/research-acceleration-jagged-frontier/
 
 - id: public-salience
   name: Share of Americans naming AI the most important problem (Gallup)
@@ -275,7 +293,7 @@
   projectedDate: null
   projectionNote: null
   weight: 0.5
-  note: "Scenario path: 0.6% (Apr 2025), 0.8% (Aug 2025), 1% end-2025, ~1.7% Apr 2026, ~2.3% Aug 2026, 20% by Oct 2027, log-interpolated. The authors call this their biggest predictive error but suspect the operationalization is poor, since AI salience feels much higher. Gallup reports '*' (<0.5%) for some months, which the authors treat as 0.5%. In Sep 2026 this proxy read +14.4 months."
+  note: "Scenario path: 0.6% (Apr 2025), 0.8% (Aug 2025), 1% end-2025, ~1.7% Apr 2026, ~2.3% Aug 2026, 20% by Oct 2027, log-interpolated. The authors call this their biggest predictive error but suspect the operationalization is poor, since AI salience feels much higher. Gallup reports '*' (<0.5%) for some months, which the authors treat as 0.5%. Checked 2026-11-29: Gallup's table still ends at Oct 2026 (no Nov reading yet), so the value is unchanged. In Sep 2026 this proxy read +14.4 months."
   sources:
     - https://news.gallup.com/poll/1675/most-important-problem.aspx
     - https://docs.google.com/spreadsheets/d/1JfEJRIwGe7fSCIW14eC7q0sEhVWHEdetykVh9g9XnF8/edit?gid=1928509176

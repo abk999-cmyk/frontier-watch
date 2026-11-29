@@ -8,6 +8,9 @@
 #   (its post reports LMArena/EQ-Bench only). Grok 4.20 and 4.3 have no x.ai capability tables for these benchmarks.
 # - Updated 2026-11-14: no Grok model was released between 2026-09-24 and 2026-11-14 (Grok 4.8 still unreleased).
 #   Added independent tbench.ai Terminal-Bench 4.1 and Terminal-Bench-Science rows and Grok 4.7 ARC-AGI-3 rows.
+# - Updated 2026-11-29: no Grok model was released between 2026-11-14 and 2026-11-29 (x.ai/news lists only Grok Bot
+#   product posts). Re-checked tbench.ai (TB 4.1/4.0/3.0/2.1), terminal-bench-science.ai, ARC Prize (ARC-AGI-3),
+#   Toolathlon(-Verified), Scale SWE-Bench Pro (original and V2) and MCP Atlas: no new or changed Grok rows.
 
 newBenchmarks:
   - { id: wmdp-bio, name: "WMDP-Bio", short: "WMDP-Bio", group: bio, unit: pct, ceiling: 100, released: 2024-03-05, url: https://www.wmdp.ai, description: "Weapons of Mass Destruction Proxy, biosecurity subset: hazardous-knowledge multiple-choice questions (1,273)." }

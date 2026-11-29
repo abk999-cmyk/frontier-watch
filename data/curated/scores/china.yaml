@@ -6,6 +6,13 @@
 # (Scale SWE-Bench Pro V2, tbench.ai TB 4.0/4.1, Terminal-Bench-Science). Qwen4-Max-Preview
 # has no published benchmark numbers yet. terminal-bench-4.1 and osworld-2.1 are declared in
 # openai.yaml, terminal-bench-science in anthropic.yaml/openai.yaml.
+# Updated 2026-11-29: Qwen4-Max full release (2026-11-16 launch chart, plus the Qwen3.8-Max-0902
+# comparison bars) and ARC-AGI-3 rows for DeepSeek-V4.1 Flash. No other DeepSeek/Kimi/GLM/Qwen
+# LLM release 2026-11-14 → 11-29; no new Chinese rows on Scale SWE-Bench Pro (V1/V2), MCP Atlas,
+# Toolathlon-Verified or tbench.ai TB 4.1, and no new benchmark versions there.
+# GLM-5.4 (2026-11-23, Coding Plan only) has no published benchmark scores yet: the Z.ai blog/docs
+# show only pairwise win rates (vs GLM-5.3, Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1017) and a 30B
+# loop-ablation table, and a Z.ai team member said scores will come later. No leaderboard rows either.
 #
 # Conventions used in this file:
 # - `setting` starting with "checkpoint: <name>" marks a later same-name checkpoint
@@ -2341,3 +2348,116 @@ scores:
     date: 2026-09-05
     source: "Terminal-Bench-Science 0.1 leaderboard"
     url: https://www.terminal-bench-science.ai/
+
+  # ══ added 2026-11-29 ══════════════════════════════════════════════════════
+  # ── Qwen4-Max (full release 2026-11-16). The 2026-11-11 Token-Plan preview published no numbers;
+  #    qwen4-max-preview was retired 2026-11-25 and now routes to qwen4-max. Values are read from the
+  #    launch bar chart (an image) in the Qwen blog. Its TB 4.0 bars match the Xhigh points of the blog's
+  #    token-efficiency chart; the other bars state no effort (API default: high). The blog page's HTML
+  #    byline says "August 3, 2026" (a Qwen3.8 template leftover); Qwen's article API and Alibaba's
+  #    release list date it 2026-11-16. ──
+  - model: qwen4-max
+    benchmark: terminal-bench-4
+    value: 48.5
+    provenance: lab
+    tools: false
+    effort: xhigh
+    setting: "Terminal-Bench 4.0; Xhigh effort (matches the Xhigh point of the blog's token-efficiency chart); harness not stated"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+  - model: qwen4-max
+    benchmark: deepswe
+    value: 75.7
+    provenance: lab
+    tools: false
+    effort: unknown
+    setting: "DeepSWE v1.1; effort and harness not stated"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+  - model: qwen4-max
+    benchmark: hle
+    value: 51.7
+    provenance: lab
+    tools: false
+    effort: unknown
+    setting: "tools not stated; filed as no-tools because the chart's comparison bars match no-tools figures (Kimi K3.1 51.1 = Moonshot's no-tools score; Qwen3.8-Max-0902 43.9 vs Qwen3.8-Max 43.6 no-tools / 56.2 with tools); effort not stated"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+  # ── Qwen3.8-Max-0902 numbers first published as comparison bars in the Qwen4-Max blog ──
+  - model: qwen3.8-max
+    benchmark: terminal-bench-4
+    value: 38.9
+    provenance: lab
+    tools: false
+    effort: xhigh
+    setting: "checkpoint: Qwen3.8-Max-0902, as reported in the Qwen4-Max blog (comparison bar); Terminal-Bench 4.0, Xhigh per the blog's token-efficiency chart; harness not stated"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+  - model: qwen3.8-max
+    benchmark: deepswe
+    value: 69.3
+    provenance: lab
+    tools: false
+    effort: unknown
+    setting: "checkpoint: Qwen3.8-Max-0902, as reported in the Qwen4-Max blog (comparison bar); DeepSWE v1.1"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+  - model: qwen3.8-max
+    benchmark: hle
+    value: 43.9
+    provenance: lab
+    tools: false
+    effort: unknown
+    setting: "checkpoint: Qwen3.8-Max-0902, as reported in the Qwen4-Max blog (comparison bar); tools not stated (close to the original's 43.6 no-tools)"
+    date: 2026-11-16
+    source: "Qwen4-Max: Your New Teammate Has Arrived (Qwen blog, launch chart)"
+    url: https://qwen.ai/blog?id=qwen4-max
+
+  # ── Independent: ARC Prize ARC-AGI-3 (semi-private). Not new since 2026-11-14: the rows are already in
+  #    the 2026-11-09 Wayback snapshot (earlier archived copies carry no leaderboard data), but this file
+  #    had no ARC-AGI-3 entries. No Kimi, GLM or Qwen ARC-AGI-3 rows exist; retrieved 2026-11-29. ──
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 0.85
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "original V4.1-Flash; ARC standard harness, best effort (high 0.48, low 0.35, none 0.34); ARC notes partial dataset coverage scored on full-catalog denominators"
+    date: 2026-11-09
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 3.26
+    provenance: independent
+    tools: false
+    effort: low
+    setting: "original V4.1-Flash; Provider Adapter harness (listed separately by ARC Prize), best effort (high 3.15, max 2.68, none 0.48)"
+    date: 2026-11-09
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 0.22
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1017 (row 'DeepSeek V4.1 Flash 1017 (Max)'); ARC standard harness; only max effort evaluated"
+    date: 2026-11-09
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 5.81
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1017; Provider Adapter harness (listed separately by ARC Prize); only max effort evaluated"
+    date: 2026-11-09
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard

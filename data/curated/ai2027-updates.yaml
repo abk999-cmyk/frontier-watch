@@ -28,6 +28,11 @@
 # (no government slowdown). The Nov 2026 update is conditional on companies not "pacing the frontier" more than
 # in the recent past. It gives SAR and TED-AI medians only (no AC or ASI medians), driven mainly by METR's
 # estimate of ~1.7x AI-attributable acceleration at Anthropic.
+# Checked 2026-11-29: the six AIFP forecasters published no new medians after Nov 10. Their later posts
+# give only illustrative model runs, not medians: the Nov 18 pacing post (no-pacing run SAR Aug 2027,
+# TED-AI Oct 2027) and the Nov 24 Lifland-Dean post (baseline SAR Jul 2027, TED-AI Nov 2027).
+# FutureSearch's Nov 26 RSI forecast set has no AC/SAR/TED-AI/ASI question. The only new median is
+# Nikola Jurkovic's (Nov 13).
 
 # ───────────── Daniel Kokotajlo ─────────────
 - forecaster: Daniel Kokotajlo
@@ -364,6 +369,15 @@
   basis: all-things-considered
   note: "Co-author of the timelines supplement (then at METR). Superhuman coder, all-things-considered, 80% CI 2026-2040."
   url: https://ai-2027.com/research/timelines-forecast
+
+- forecaster: Nikola Jurkovic
+  published: 2026-11-13
+  milestone: asi
+  median: 2028-03-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "'Orienting to 1 year AGI timelines' (LessWrong): 'my current all-things-considered median date for superintelligence without a slowdown or other major intervention is around March 2028', driven by METR's Anthropic report and Anthropic's S-1 RSP-threshold disclosure. He uses 'superintelligence' and ASI interchangeably and does not restate the AIFP definition."
+  url: https://www.lesswrong.com/posts/biFHYdJnMSCmW9Xou/orienting-to-1-year-agi-timelines
 
 - forecaster: FutureSearch (aggregate of 3 forecasters)
   published: 2025-04-03

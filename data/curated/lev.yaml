@@ -1,5 +1,5 @@
 # Longevity Escape Velocity (LEV): forecasts, milestones, the "top-to-bottom" LEV chart, and life-expectancy data.
-# Researched 2026-09-24; forecasts, Manifold and annotations refreshed 2026-11-14. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
+# Researched 2026-09-24; forecasts, Manifold and annotations refreshed 2026-11-14 and 2026-11-29. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
 #
 # Format
 #   lastChecked            date of the last verification pass
@@ -23,7 +23,7 @@
 #
 # Probabilities are 0-100. Dates are ISO; month-only dates use the 1st with datePrecision: month.
 
-lastChecked: 2026-11-14
+lastChecked: 2026-11-29
 
 definition:
   text: >-
@@ -47,14 +47,14 @@ forecasts:
         Both endpoints return 403 "The API is only available to authenticated users. Please create an account and use
         your API token". The HTML page is behind a Cloudflare challenge for curl (403); in a real browser the full
         aggregation history is embedded in the page's Next.js payload (aggregations.recency_weighted.history, values are
-        0-1 positions on the linear date scale). Values below were read that way on 2026-09-24 and 2026-11-14.
+        0-1 positions on the linear date scale). Values below were read that way on 2026-09-24, 2026-11-14 and 2026-11-29.
     communityMedian:
-      asOf: 2026-11-14
-      windowStart: 2026-10-18
-      forecasters: 147
-      q1: 2038-10-25
-      median: 2053-11-22
-      q3: 2096-08-09
+      asOf: 2026-11-29
+      windowStart: 2026-11-25
+      forecasters: 149
+      q1: 2038-10-30
+      median: 2053-04-17
+      q3: 2091-11-25
     history:
       - { date: 2021-03-26, forecasters: 22, q1: 2050-12-07, median: 2083-04-06, q3: 2129-07-01 }
       - { date: 2021-09-20, forecasters: 44, q1: 2057-08-03, median: 2098-07-14, q3: 2200-01-01, q3AtUpperBound: true }
@@ -71,11 +71,14 @@ forecasts:
       - { date: 2026-06-14, forecasters: 147, q1: 2039-03-10, median: 2055-04-05, q3: 2122-05-12 }
       - { date: 2026-09-17, forecasters: 149, q1: 2038-05-13, median: 2053-05-03, q3: 2110-07-13 }
       - { date: 2026-11-14, forecasters: 147, q1: 2038-10-25, median: 2053-11-22, q3: 2096-08-09, windowStart: 2026-10-18 }
+      - { date: 2026-11-29, forecasters: 149, q1: 2038-10-30, median: 2053-04-17, q3: 2091-11-25, windowStart: 2026-11-25 }
     note: >-
-      On 2026-11-14 the page served 197 aggregation points (2021-03-21 to 2026-10-18; 204 were counted on
-      2026-09-24). The median fell from ~2083 (Mar 2021) to its lowest, 2049-12-26 (Mar 2025), then drifted back to
-      2052-2059 through 2026; it dipped to 2052-04-13 in early Oct 2026. The current window (from 2026-10-18) has 147
-      forecasters; the page header shows "Nov 2053 (Oct 2038 - 2096)" and 150 forecasters in total. The legacy "Metaculus Prediction" stopped
+      On 2026-11-29 the page served 197 aggregation points (2021-03-21 to 2026-11-25; also 197 on 2026-11-14, when
+      they ended 2026-10-18, and 204 on 2026-09-24, so the served series is thinned). The median fell from ~2083
+      (Mar 2021) to its lowest, 2049-12-26 (Mar 2025), then drifted back to 2052-2059 through 2026; it dipped to
+      2052-04-13 in early Oct 2026 and 2052-04-09 on 2026-11-19. The upper quartile reached 2090-06-04 on 2026-11-22,
+      its lowest in the question's history. The current window (from 2026-11-25) has 149 forecasters; the page header
+      shows "Apr 2053 (Oct 2038 - 2091)" and 152 forecasters in total. The legacy "Metaculus Prediction" stopped
       updating on 2024-10-07 (137 forecasters; median 2039-07-19, IQR 2030-02-16 to 2133-06-20).
 
   manifold:
@@ -84,7 +87,7 @@ forecasts:
       url: https://manifold.markets/Jack1/longevity-escape-velocity-before-20
       probability: 10.6
       bettors: 8
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2029-12-31
       resolved: false
     - id: CAU6a6z6X13Qj8Lumji4
@@ -92,7 +95,7 @@ forecasts:
       url: https://manifold.markets/AutopoieticErgodicity/life-extension-velocity-lev-where-f
       probability: 33.8
       bettors: 13
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2037-01-01
       resolved: false
       note: Last trade 2025-06-01; thin market.
@@ -101,7 +104,7 @@ forecasts:
       url: https://manifold.markets/BB/will-we-find-a-way-to-live-forever
       probability: 29.1
       bettors: 96
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2047-01-01
       resolved: false
       note: The most-traded LEV-adjacent market found (volume ~18.9k mana; 26.9 on 2026-09-24).
@@ -110,7 +113,7 @@ forecasts:
       url: https://manifold.markets/Lazy/will-human-life-expectancy-eventual
       probability: 47.0
       bettors: 11
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 3000-01-01
       resolved: false
     - id: 2zAySZAng2
@@ -118,7 +121,7 @@ forecasts:
       url: https://manifold.markets/programjames/will-aging-be-solved-by-eoy-2035
       probability: 6.0
       bettors: 9
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2035-12-31
       resolved: false
     - id: l03UrsByQ3ff6JeIuC8s
@@ -126,14 +129,14 @@ forecasts:
       url: https://manifold.markets/MinhTruong/will-there-be-a-solution-to-aging-b
       probability: 60.4
       bettors: 45
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2100-01-01
       resolved: false
     - id: 9J5xvjSeArzihkJReqrm
       question: What will be true about AGI and longevity in 2040? (multiple choice)
       url: https://manifold.markets/OlegEterevsky/what-will-be-true-about-agi-and-lon
       bettors: 46
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2040-01-02
       resolved: false
       note: >-
@@ -144,7 +147,7 @@ forecasts:
       url: https://manifold.markets/AllisonDuettmann/will-one-person-currently-alive-rea
       probability: 47.8
       bettors: 51
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2024-11-23
       resolved: false
       note: Closed to trading on 2024-11-23 and never resolved, so the number is frozen.
@@ -152,12 +155,14 @@ forecasts:
       question: Will the Robust Mouse Rejuvenation Study by the LEVF succeed in increasing mouse lifespan 12 months?
       url: https://manifold.markets/justifieduseofFallibilism/will-the-robust-mouse-rejuvenation
       bettors: 29
-      asOf: 2026-11-14
+      asOf: 2026-11-29
       closes: 2025-06-06
       resolved: true
       resolution: "NO"
       note: Resolved NO on 2025-06-06, consistent with LEVF calling RMR1 only a "qualified win".
     # API for refresh: GET https://api.manifold.markets/v0/market/{id} (probability is 0-1 there; x100 here).
+    # 2026-11-29: every market above was re-read through the API; none had traded since the 2026-11-14 pass (latest
+    # bet 2026-09-25), so the values are unchanged. Searching new markets found no new LEV market with more than 2 bettors.
     # Search: https://api.manifold.markets/v0/search-markets?term=longevity%20escape%20velocity
 
   named:
@@ -222,6 +227,9 @@ forecasts:
     # in this pass (web-search budget exhausted); LEVF's 2025-2026 posts discuss RMR timing, not a LEV year.
     # 2026-11-14: no new named LEV year or probability found for 2026 (search was partial; the only 2026 item,
     # Popular Mechanics 2026-04-29, restates Kurzweil's 2024 "2029").
+    # 2026-11-29: still none verified. The widely repeated "Kurzweil: aging ends by 2032" (Business Today 2026-06-20,
+    # Ynet) is a paraphrase with no direct quote or named interview, so it is not added. De Grey's "50/50 in 12-15 years"
+    # appears only in podcast blurbs and restates his 2022 estimate.
 
 annotations:
   - id: alphafold2-casp14
@@ -426,8 +434,56 @@ annotations:
       Trained on over 107M single-cell profiles across 68 tissues. On the TenK10K benchmark it found 30% of causal
       variants (vs 16% for the previous best) and 43% of directional gene effects (vs 23%).
     url: https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/
+  - id: isomorphic-series-c-5b
+    date: 2026-11-17
+    category: ai-drug
+    title: Isomorphic Labs raises $5B Series C
+    summary: >-
+      Co-led by Greenoaks and Sequoia with a16z, continued investment from Alphabet and all existing investors, to scale
+      its IsoDDE drug-design engine and AI-designed pipeline; no valuation given. On 2026-11-19 it signed a research
+      collaboration with MSD (terms not disclosed).
+    url: https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round
+    sources: [https://www.isomorphiclabs.com/articles/isomorphic-labs-enters-into-a-research-collaboration-with-msd]
+  - id: arc-virtual-cell-challenge-2026
+    date: 2026-11-19
+    category: ai-biology
+    title: Arc Virtual Cell Challenge 2026 results
+    summary: >-
+      805 teams made final entries to predict responses to 300 CRISPRi knockdowns in three cell lines from control cells
+      only. Illumina's winning entry scored 0.440 (0 = the cell-context mean, 1 = a replicate experiment); Arc: "we still
+      have a long way to go", with cell-line-specific effects largely missed.
+    url: https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up
+  - id: rhoagent-rna-design
+    date: 2026-11-19
+    category: ai-biology
+    title: RhoAgent, an agentic "virtual scientist" for functional RNA design (Nature Biotechnology)
+    summary: >-
+      The agent designs RNA with a diffusion model and refines it on lab feedback. It made active ribozymes with only
+      40-70% sequence similarity to wild type, raised hovlinc ribozyme cleavage up to sixfold, and made an aptamer
+      scaffold with 230% more fluorescence.
+    url: https://doi.org/10.1038/s41587-026-03362-3
+  - id: llm-protein-design-gpt6-claude
+    date: 2026-11-24
+    category: protein-structure
+    title: General-purpose LLMs show protein-design skills (OpenAI GPT-6.2; Claude)
+    summary: >-
+      OpenAI: GPT-6.2 wrote code to design minibinder structures, and 35 of 322 (10.9%) bound their targets in lab tests
+      (sequences from SolubleMPNN); its own sequences bound in 75 of 88 MDM2 designs. Full structure prediction remained
+      "a clear weakness". A 16 Nov third-party test found the latest Claude models predict unstudied protein sequences
+      as well as or better than open protein language models.
+    url: https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/
+    sources: [https://www.nature.com/articles/d41586-026-03836-z, https://xinmingtu.cn/blog/2026/claude-opus-5-5-protein-sequences/]
+  - id: oridtp-dual-target-peptides
+    date: 2026-11-25
+    category: ai-drug
+    title: ORIDTP designs dual-target therapeutic peptides (Nature)
+    summary: >-
+      The AI platform's GLP-1R/GCGR co-agonists included six more potent than the strongest natural binders; the lead
+      caused weight loss in obese mice without nausea or aversion. Of 15 zero-shot PD-1/CTLA-4 peptides, 8 blocked both
+      and the lead cut tumour volume 94.2% in mice.
+    url: https://www.nature.com/articles/s41586-026-11338-1
   # First AI-designed drug APPROVAL: none found. openFDA drugs@FDA returned "No matches found" for rentosertib and
-  # zasocitinib on 2026-09-24 and again on 2026-11-14: https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
+  # zasocitinib on 2026-09-24, 2026-11-14 and 2026-11-29: https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
 
 topToBottomCurve:
   bestGuess: degrey-2004-escape-velocity-figure

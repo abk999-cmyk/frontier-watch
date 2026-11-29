@@ -24,6 +24,20 @@
 # - gap: the Gemini 4 Argon and Carbon Safety & Security reports give FSF bio results as red-teaming / static-prompt
 #   hazard rates only (no WMDP, VMQA or LAB-Bench MCQ numbers); Hydrogen's report is "coming in the coming days".
 # - gap: no new Gemini entries on Scale SWE-Bench Pro (public or commercial) or Toolathlon-Verified as of 2026-11-14.
+# 2026-11-29 update (Gemini 4 Neon model card / eval-methodology PDF / launch post / Safety & Security report; leaderboards):
+# - Neon's table has only TB 4.1, TB-Science 0.1 and HLE-Diamond on tracked ids (+ Vending-Bench 2 in the launch post).
+#   Skipped untracked rows: AA Index, Vals Index, CursorBench 4.1, FrontierCode 2.0, SWE-sweep, AutomationBench, Agents'
+#   Last Exam, RiemannBench, MKA, Chartography, LVBench, GraphWalks, CWE-Bench v2, SEC-bench Pro, WebExploitBench, AutoBaxBench.
+# - gap: Neon reports no original HLE (with/without tools), SWE-bench family, OSWorld 2.x, BrowseComp, τ², Toolathlon, MCP Atlas,
+#   GPQA, AIME, FrontierMath or ARC-AGI numbers. ARC Prize lists Neon on ARC-AGI-1/2 only (no ARC-AGI-3 yet; same for Hydrogen).
+# - gap: Neon's Safety & Security report carries the FSF CBRN results forward from Argon (no MCC); the Hydrogen report (now
+#   published) rules out the bio CCL via expert red-teaming only. Neither has WMDP / VMQA / LAB-Bench numbers.
+# - Carbon and Hydrogen model cards / eval PDFs are unchanged since 2026-11-14 (same tables); nothing missing.
+# - conflict: Neon Terminal-Bench 4.1 is 65.2 in Google's table (run by Artificial Analysis, Antigravity-CLI 1.5.9) vs 61.21
+#   (xhigh) on the official tbench.ai leaderboard. Both kept.
+# - Scale SWE-Bench Pro V2 (ids declared in china.yaml, copied here) had Argon and 3.8 Flash rows from Sep-Oct that were not
+#   recorded on 2026-11-14; added now. The Harbor Hub TB 4.0 board (tbench.ai now shows 4.1 only) has Argon and 3.1 Pro rows
+#   that were absent from the 2026-11-04 tbench.ai snapshot; added with the retrieval date.
 
 newBenchmarks:
   - { id: tau2-bench, name: "τ²-bench (average)", short: "τ²-bench", group: agentic, unit: pct, ceiling: 100, released: 2025-06-09, url: https://arxiv.org/abs/2506.07982, description: "Dual-control conversational agent benchmark; single number averaged across domains (Retail, Airline, Telecom) as labs report it." }
@@ -37,6 +51,8 @@ newBenchmarks:
   - { id: osworld-2.1-offline, name: "OSWorld 2.1 (offline set)", short: "OSWorld 2.1 offline", group: agentic, version: "2.1", unit: pct, ceiling: 100, released: 2026-09-10, url: https://osworld-v2.xlang.ai/, description: "The benchmark's official 82-task offline subset of OSWorld 2.1 (no internet in the agent's VM), which Anthropic and Google both headline. Scores run several points above the full 108-task set, so the subset is tracked separately. Partial score unless the setting says strict." }
   - { id: terminal-bench-4.1, name: "Terminal-Bench 4.1", short: "TB 4.1", group: agentic, version: "4.1", unit: pct, ceiling: 100, released: 2026-11-09, url: https://www.tbench.ai/news/terminal-bench-4-1, description: "Verifier-hardened revision of Terminal-Bench 4.0 (same 66 tasks, reward-hack-resistant and corrected verifiers). The official leaderboard regraded every 4.0 submission; all moved by less than their 4.0 95% CI." }
   - { id: hle-diamond, name: "HLE-Diamond", short: "HLE-Diamond", group: hle, unit: pct, ceiling: 100, released: 2026-09-22, url: https://lastexam.ai, description: "Cleaned and revised 1,000-question version of Humanity's Last Exam from CAIS and Scale AI (500 reasoning, 500 knowledge; 272 with images). Not comparable with the original 2,500-question HLE." }
+  - { id: swe-bench-pro-public-v2, name: "SWE-Bench Pro V2 (public, Full)", short: "SWE Pro V2", group: swe, version: "2", unit: pct, ceiling: 100, released: 2026-09-22, url: https://scale.com/leaderboard/swe_bench_pro_public_v2, description: "Scale AI's refreshed SWE-Bench Pro public split (642 tasks, 11 repos; 89 invalid tasks dropped, 69 instructions corrected), co-developed with Reflection, with a locked protocol (no web tools, pristine-image regrade). 'Full' tab of the leaderboard. Not comparable with the original SWE-Bench Pro public set." }
+  - { id: swe-bench-pro-public-v2-hard, name: "SWE-Bench Pro V2 (public, HARD)", short: "SWE Pro V2 Hard", group: swe, version: "2", unit: pct, ceiling: 100, released: 2026-09-22, url: https://scale.com/leaderboard/swe_bench_pro_public_v2, description: "'HARD' tab (the default view) of Scale AI's SWE-Bench Pro V2 public leaderboard. A harder subset, not comparable with the Full split or with the original SWE-Bench Pro." }
   - { id: lab-bench-2, name: "LABBench2", short: "LABBench2", group: bio, unit: pct, ceiling: 100, released: 2026-02-04, url: https://arxiv.org/abs/2604.09554, description: "Successor to LAB-Bench: real-world biology research tasks (macro-average over 11 sub-tasks such as LitQA3, ProtocolQA2, FigQA2, DbQA2), typically run agentically with tools." }
 
 scores:
@@ -2474,3 +2490,123 @@ scores:
     date: 2026-11-14
     source: "ARC Prize leaderboard (ARC-AGI-3)"
     url: https://arcprize.org/leaderboard
+
+  # ── 2026-11-29 update: gemini-4-neon (lab) ──────────────────────
+  - model: gemini-4-neon
+    benchmark: terminal-bench-4.1
+    value: 65.2
+    provenance: lab
+    tools: true
+    setting: "cheating-adjusted accuracy; run by Artificial Analysis with the public Antigravity-CLI harness v1.5.9 (official leaderboard has 61.21 at xhigh)"
+    date: 2026-11-18
+    source: "Gemini 4 Neon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-neon/
+  - model: gemini-4-neon
+    benchmark: terminal-bench-science
+    value: 70.5
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1; self-computed, mini-swe-agent vision harness, avg of 5 attempts/task (average reward)"
+    date: 2026-11-18
+    source: "Gemini 4 Neon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-neon/
+  - model: gemini-4-neon
+    benchmark: hle-diamond
+    value: 71.3
+    provenance: lab
+    tools: false
+    setting: "no tools; reported from the Artificial Analysis HLE-Diamond leaderboard"
+    date: 2026-11-18
+    source: "Gemini 4 Neon model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-4-neon/
+  - model: gemini-4-neon
+    benchmark: vending-bench-2
+    value: 16843
+    provenance: lab
+    tools: true
+    setting: "Bank balance ($16,843), #1 overall on Andon Labs' Vending-Bench 2 per the launch post (not in the model-card table)"
+    date: 2026-11-18
+    source: "Introducing Gemini 4 Neon (Google blog)"
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+
+  # ── Independent leaderboards: 2026-11-29 update ─────────────────
+  - model: gemini-4-neon
+    benchmark: terminal-bench-4.1
+    value: 61.21
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±2.85; submission added 2026-11-20"
+    date: 2026-11-20
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-3.1-pro
+    benchmark: terminal-bench-4.1
+    value: 2.73
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±1.68; submission added 2026-11-16; likely harness failure: trials averaged ~4,600 s vs ~180 s for other models (9/330 trials passed)"
+    date: 2026-11-16
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-4-argon
+    benchmark: terminal-bench-4
+    value: 54.8
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "Harbor Hub Terminal-Bench 4.0 leaderboard, Antigravity CLI agent, ±3.0; not in the 2026-11-04 tbench.ai 4.0 snapshot; retrieved 2026-11-29"
+    date: 2026-11-29
+    source: "Terminal-Bench 4.0 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4?tab=leaderboard&leaderboard=4-0-0
+  - model: gemini-3.1-pro
+    benchmark: terminal-bench-4
+    value: 2.7
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "Harbor Hub Terminal-Bench 4.0 leaderboard, Antigravity CLI agent, ±1.7; not in the 2026-11-04 tbench.ai 4.0 snapshot; retrieved 2026-11-29; probably the same harness failure as its TB 4.1 row (trials there averaged ~4,600 s vs ~180 s for other models)"
+    date: 2026-11-29
+    source: "Terminal-Bench 4.0 leaderboard (Harbor Hub)"
+    url: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench/4?tab=leaderboard&leaderboard=4-0-0
+  - model: gemini-4-argon
+    benchmark: swe-bench-pro-public-v2
+    value: 99.22
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'Gemini 4 Argon (mini-swe-agent) high'; Full tab; ±0.45"
+    date: 2026-10-14
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gemini-3.8-flash
+    benchmark: swe-bench-pro-public-v2
+    value: 94.86
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'Gemini 3.8 Flash (mini-swe-agent) high'; Full tab; ±1.46"
+    date: 2026-10-07
+    source: "Scale SWE-Bench Pro V2 leaderboard (Full)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gemini-4-argon
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 92.16
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'Gemini 4 Argon (mini-swe-agent) high'; HARD tab; no CI shown"
+    date: 2026-10-14
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  - model: gemini-3.8-flash
+    benchmark: swe-bench-pro-public-v2-hard
+    value: 58.8
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "row 'Gemini 3.8 Flash (mini-swe-agent) high'; HARD tab; no CI shown"
+    date: 2026-09-22
+    source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
+    url: https://scale.com/leaderboard/swe_bench_pro_public_v2
