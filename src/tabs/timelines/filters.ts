@@ -1,6 +1,6 @@
-// Pure filter logic for the Timelines tab (no React). Tested in filters.test.ts.
+// Pure filter logic for the Forecasts section (no React). Tested in filters.test.ts.
 
-import { inRange, isDateActive, isRangeActive, matchAny, matchDate, textMatch, type DateFilterValue, type RangeValue } from '../../lib/filters.ts';
+import { inRange, isRangeActive, matchAny, matchDate, textMatch, type DateFilterValue, type RangeValue } from '../../lib/filters.ts';
 import type { DriftModel, DriftRow } from './drift.ts';
 import type { ProxyLag } from './lag.ts';
 import type { Milestone, MilestoneStatus, Plan, Precondition, Proxy, Stage } from './types.ts';
@@ -19,7 +19,6 @@ export interface TrackFilter {
 export type TrackFacet = keyof TrackFilter;
 export const TRACK_EMPTY: TrackFilter = { q: '', branches: [], statuses: [], date: { mode: 'any' }, hasProxy: false };
 
-export const trackActive = (f: TrackFilter) => !!f.q.trim() || f.branches.length > 0 || f.statuses.length > 0 || isDateActive(f.date) || f.hasProxy;
 
 export const milestoneHaystack = (m: Milestone) =>
   [m.title, m.summary, m.statusNote, ...(m.claims ?? []).flatMap((c) => [c.metric, c.note, typeof c.value === 'string' || typeof c.value === 'number' ? String(c.value) : ''])].filter(Boolean).join(' ');
@@ -37,17 +36,6 @@ export function matchMilestone(m: Milestone, f: TrackFilter, ctx: { now: string;
   );
 }
 export const filterMilestones = (ms: Milestone[], f: TrackFilter, ctx: { now: string; proxies: Proxy[] }, skip?: TrackFacet) => ms.filter((m) => matchMilestone(m, f, ctx, skip));
-
-/**
- * Proxies that stay bright on the track while milestones are filtered: those linked to a matching
- * milestone. A proxy linked to no milestone at all only stays bright while no filter is on.
- */
-export function proxiesInView(proxies: Proxy[], milestones: Milestone[], matched: Set<string>, active: boolean): Set<string> {
-  if (!active) return new Set(proxies.map((p) => p.id));
-  const out = new Set<string>();
-  for (const m of milestones) if (matched.has(m.id)) for (const p of linkedProxies(m, proxies)) out.add(p.id);
-  return out;
-}
 
 // ── Proxy ledger ────────────────────────────────────────────────────────────
 export interface ProxyRow {
@@ -77,7 +65,7 @@ export function matchProxy(r: ProxyRow, f: ProxyFilter, skip?: ProxyFacet): bool
     (skip === 'metrics' || matchAny(proxyMetric(r.p), f.metrics))
   );
 }
-export const filterProxies = (rows: ProxyRow[], f: ProxyFilter, skip?: ProxyFacet) => rows.filter((r) => matchProxy(r, f, skip));
+export const filterProxies = <R extends ProxyRow>(rows: R[], f: ProxyFilter, skip?: ProxyFacet): R[] => rows.filter((r) => matchProxy(r, f, skip));
 
 /** Whole-month lag domain that always includes 0 (on schedule). */
 export function lagDomain(lags: (number | null)[]): [number, number] {
@@ -85,24 +73,6 @@ export function lagDomain(lags: (number | null)[]): [number, number] {
   const lo = Math.floor(Math.min(0, ...xs));
   const hi = Math.ceil(Math.max(0, ...xs));
   return [lo, hi > lo ? hi : lo + 1];
-}
-
-export type ProxySortKey = 'name' | 'scenario' | 'reality' | 'lag' | 'status' | 'weight';
-export function proxySortValue(r: ProxyRow, key: ProxySortKey): string | number | null {
-  switch (key) {
-    case 'name':
-      return r.p.name;
-    case 'scenario':
-      return r.p.scenarioDate;
-    case 'reality':
-      return r.l.kind === 'reached' || r.l.kind === 'projected' ? r.l.endDate : null;
-    case 'lag':
-      return r.l.months;
-    case 'status':
-      return r.p.status;
-    case 'weight':
-      return r.p.weight;
-  }
 }
 
 // ── Forecast drift ──────────────────────────────────────────────────────────
@@ -113,7 +83,6 @@ export interface DriftFilter {
 }
 export type DriftFacet = keyof DriftFilter;
 export const DRIFT_EMPTY: DriftFilter = { forecasters: [], milestones: [], published: { mode: 'any' } };
-export const driftActive = (f: DriftFilter) => f.forecasters.length > 0 || f.milestones.length > 0 || isDateActive(f.published);
 
 /** Canonical milestone key, or the raw name for milestones the chart doesn't plot. */
 export const driftMilestone = (r: Pick<DriftRow, 'key' | 'milestone'>) => r.key ?? `raw:${r.milestone}`;

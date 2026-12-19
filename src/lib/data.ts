@@ -1,5 +1,6 @@
 import { use } from 'react';
-import type { AlanData, CoreData, ScoresData, TrendsData } from '../../shared/types.ts';
+import type { TabId } from './ui-state.ts';
+import type { BreakthroughsData, CoreData, LeaderboardData, OverviewData, ScoresData, SummaryData, TrendsData } from '../../shared/types.ts';
 
 declare const __DATA_VERSION__: string;
 /** Changes on every build, so data URLs can be cached hard by browsers and the CDN. */
@@ -22,40 +23,49 @@ export function load<T>(name: string): Promise<T> {
   return p as Promise<T>;
 }
 
-export interface SummaryData {
-  generatedAt: string;
-  ticker: { k: string; v: string; s?: string; date?: string }[];
-}
-
+/** Shell only: the header's "Data as of". Tiny; never load the big bundles from the shell. */
 export const useSummary = () => use(load<SummaryData>('summary'));
+/** Now page first paint (< 12 KB): vitals, countdown, ASI items, frontier by lab, changes, watch next. */
+export const useOverview = () => use(load<OverviewData>('overview'));
+/** Models leaderboard first paint: flagships × headline benchmarks, without scores.json. */
+export const useLeaderboard = () => use(load<LeaderboardData>('leaderboard'));
+/** Curated breakthroughs, lean (Log's feed, Trends › Science). Not in charts.json. */
+export const useBreakthroughs = () => use(load<BreakthroughsData>('breakthroughs'));
 export const useCore = () => use(load<CoreData>('core'));
 export const useScores = () => use(load<ScoresData>('scores'));
 export const useTrends = () => use(load<TrendsData>('trends'));
-export const useAlan = () => use(load<AlanData>('alan'));
+/** Trends' cost, spending and longevity panels (capex, commitments, LEV, survival, inference cost). */
 export const useCharts = () => use(load<any>('charts'));
 export const useTimelines = () => use(load<any>('timelines'));
 
-/** Data each tab needs on first render: fetched in parallel with the tab's code. */
-const TAB_DATA: Record<string, string[]> = {
-  alan: ['alan'],
-  benchmarks: ['core', 'scores'],
-  charts: ['core', 'trends', 'charts', 'scores'],
-  timelines: ['timelines'],
-  references: ['references'],
+/**
+ * Data each section needs on first render: fetched in parallel with the section's code.
+ * Section owners: keep this in step with what your page reads before its first paint
+ * (e.g. Models switches to ['leaderboard'] once the leaderboard is the default view).
+ */
+const TAB_DATA: Record<TabId, string[]> = {
+  now: ['overview'],
+  models: ['leaderboard'],
+  trends: ['core', 'trends'],
+  forecasts: ['timelines'],
+  log: ['alan', 'breakthroughs'],
+  sources: ['references'],
 };
-const TAB_CODE: Record<string, () => Promise<unknown>> = {
-  alan: () => import('../tabs/AlanTab.tsx'),
-  benchmarks: () => import('../tabs/BenchmarksTab.tsx'),
-  charts: () => import('../tabs/ChartsTab.tsx'),
-  timelines: () => import('../tabs/TimelinesTab.tsx'),
-  references: () => import('../tabs/ReferencesTab.tsx'),
+/** Section code chunks. Must match the lazy imports in src/App.tsx. */
+export const TAB_CODE: Record<TabId, () => Promise<{ default: () => React.JSX.Element }>> = {
+  now: () => import('../tabs/NowTab.tsx'),
+  models: () => import('../tabs/BenchmarksTab.tsx'),
+  trends: () => import('../tabs/ChartsTab.tsx'),
+  forecasts: () => import('../tabs/TimelinesTab.tsx'),
+  log: () => import('../tabs/LogTab.tsx'),
+  sources: () => import('../tabs/ReferencesTab.tsx'),
 };
 
-const warmed = new Set<string>();
-/** Start downloading a tab's code and data (on hover/touch of its button, or at startup). Idempotent. */
-export function prefetchTab(tab: string) {
+const warmed = new Set<TabId>();
+/** Start downloading a section's code and data (on hover/touch/focus of its link, or at startup). Idempotent. */
+export function prefetchTab(tab: TabId) {
   if (warmed.has(tab)) return;
   warmed.add(tab);
-  TAB_CODE[tab]?.().catch(() => warmed.delete(tab));
-  for (const d of TAB_DATA[tab] ?? []) load(d).catch(() => {});
+  TAB_CODE[tab]().catch(() => warmed.delete(tab));
+  for (const d of TAB_DATA[tab]) load(d).catch(() => {});
 }

@@ -1,7 +1,8 @@
 /**
  * Shape of public/data/references.json (written by scripts/build-references.ts) plus the
- * display metadata the References tab needs. Pure: no DOM, safe to import from scripts.
+ * display metadata the Sources page needs. Pure: no DOM, safe to import from scripts.
  */
+import type { SectionId } from '../../lib/ui-state.ts';
 
 export const SECTIONS = ['Countdown', 'Benchmarks', 'Charts Lab', 'Timelines', 'Registry'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -99,12 +100,21 @@ export const KIND_META: Record<Kind, { label: string; short: string; glyph: stri
 };
 
 /** Which dashboard tab each section lives on (for "go to tab" links). */
-export const SECTION_TAB: Record<Section, 'alan' | 'benchmarks' | 'charts' | 'timelines'> = {
-  Countdown: 'alan',
-  Benchmarks: 'benchmarks',
-  'Charts Lab': 'charts',
-  Timelines: 'timelines',
-  Registry: 'benchmarks',
+export const SECTION_TAB: Record<Section, SectionId> = {
+  Countdown: 'log',
+  Benchmarks: 'models',
+  'Charts Lab': 'trends',
+  Timelines: 'forecasts',
+  Registry: 'models',
+};
+
+/** What each index section is called on the site now (the index keeps its build-time names). */
+export const SECTION_LABEL: Record<Section, string> = {
+  Countdown: 'Log',
+  Benchmarks: 'Models',
+  'Charts Lab': 'Trends',
+  Timelines: 'Forecasts',
+  Registry: 'Model registry',
 };
 
 export const SECTION_HINT: Record<Section, string> = {

@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { useEscape } from '../../lib/layers.ts';
 
 interface Props {
   open: boolean;
@@ -12,9 +12,10 @@ interface Props {
 }
 
 /**
- * Floating panel anchored to a trigger. Portalled to <body> so it escapes
- * overflow/transform containers; flips above the trigger when there's no room
- * below; closes on outside press and Esc; follows scroll/resize.
+ * Floating panel anchored to a trigger. Portalled to <body> so it escapes overflow/transform
+ * containers; flips above the trigger when there's no room below; closes on outside press and
+ * Esc (topmost layer only); follows scroll/resize. Night Edition: a flat surface-2 card with a
+ * line-2 hairline, radius 12, 120ms CSS fade-in (no animation library).
  */
 export function Popover({ open, onClose, anchor, children, align = 'start', width = 300 }: Props) {
   const panel = useRef<HTMLDivElement>(null);
@@ -39,6 +40,8 @@ export function Popover({ open, onClose, anchor, children, align = 'start', widt
     if (open) place();
   }, [open, place]);
 
+  useEscape(open, onClose);
+
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
@@ -46,37 +49,27 @@ export function Popover({ open, onClose, anchor, children, align = 'start', widt
       if (panel.current?.contains(t) || anchor.current?.contains(t)) return;
       onClose();
     };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     const onMove = () => place();
     document.addEventListener('pointerdown', onDown, true);
-    window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onMove);
     window.addEventListener('scroll', onMove, true);
     return () => {
       document.removeEventListener('pointerdown', onDown, true);
-      window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onMove);
       window.removeEventListener('scroll', onMove, true);
     };
   }, [open, onClose, anchor, place]);
 
+  if (!open || !pos) return null;
   return createPortal(
-    <AnimatePresence>
-      {open && pos && (
-        <motion.div
-          ref={panel}
-          role="dialog"
-          initial={{ opacity: 0, y: pos.up ? 6 : -6, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: pos.up ? 6 : -6, scale: 0.98 }}
-          transition={{ duration: 0.14, ease: 'easeOut' }}
-          className="fixed z-[60] overflow-y-auto rounded-2xl border border-line-2 bg-surface-2/95 p-3 text-[12.5px] text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] backdrop-blur-xl"
-          style={{ left: pos.left, top: pos.top, width: Math.min(width, window.innerWidth - 16), maxHeight: pos.maxH, translate: pos.up ? '0 -100%' : undefined }}
-        >
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>,
+    <div
+      ref={panel}
+      role="dialog"
+      className="ne-pop t-small fixed z-[60] overflow-y-auto rounded-[12px] border border-line-2 bg-surface-2 p-3 text-ink"
+      style={{ left: pos.left, top: pos.top, width: Math.min(width, window.innerWidth - 16), maxHeight: pos.maxH, transform: pos.up ? 'translateY(-100%)' : undefined }}
+    >
+      {children}
+    </div>,
     document.body,
   );
 }

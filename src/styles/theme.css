@@ -1,106 +1,199 @@
 @import 'tailwindcss';
+/* Only scan app code for class names (not data JSON, reports, docs or scripts). */
+@source not '../../public';
+@source not '../../data';
+@source not '../../reports';
+@source not '../../docs';
+@source not '../../scripts';
+@source not '../../dist';
+
+/* ── Night Edition ─────────────────────────────────────────────────────────
+   A calm, editorial dark theme: graphite ground, hairlines instead of glass, one type family.
+   The five lab colours are the only saturated hues in the data; signal (lime) means "now" and
+   nothing else. Spec: docs/DESIGN.md. */
 
 @theme {
   --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
-  --color-bg: var(--bg);
-  --color-bg-2: var(--bg-2);
+
+  /* Canonical Night Edition classes: bg-ground, bg-surface, bg-surface-2, border-line,
+     border-line-2, border-line-soft, text-ink, text-ink-2, text-ink-3, text-signal / bg-signal. */
+  --color-ground: var(--ground);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
-  --color-ink: var(--text);
-  --color-ink-2: var(--text-2);
-  --color-ink-3: var(--text-3);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
   --color-good: var(--good);
   --color-warn: var(--warn);
+  --color-serious: var(--serious);
   --color-critical: var(--critical);
 }
 
-/* ── Tokens ────────────────────────────────────────────────────────────────
-   Lab colours are the dataviz reference palette's categorical slots, validated
-   (scripts/validate_palette.js) in both modes for adjacent CVD ΔE ≥ 8 and the
-   normal-vision floor. Scatter forms carry >3 series, so every lab also has a
-   marker shape (secondary encoding) — see src/lib/labs.ts. */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #05070b;
-  --bg-2: #080b11;
-  --surface: #0e1118;
-  --surface-2: #141822;
-  --surface-3: #1c2130;
-  --glass: rgba(13, 16, 23, 0.9);
-  --line: rgba(255, 255, 255, 0.07);
-  --line-2: rgba(255, 255, 255, 0.14);
-  --text: #eef2f8;
-  --text-2: #a9b1c1;
-  --text-3: #6f7789;
-  --accent: #c6f432;
-  --accent-ink: #0b0f02;
-  --accent-soft: rgba(198, 244, 50, 0.12);
-  --glow-a: #7c5cff;
-  --glow-b: #22c7f0;
+  --ground: #0c0e12;
+  --surface: #12151b;
+  --surface-2: #181c23;
+  --line: #232831;
+  --line-2: #2f3540;
+  /* Row rules inside dense tables (between line and ground). */
+  --line-soft: #1c2027;
+  --ink: #eef1f5;
+  --ink-2: #aab2bf;
+  --ink-3: #808998;
+  --signal: #c6f432;
+  --signal-ink: #0c0e12;
+  /* Hover fill for rows and menu items. */
+  --hover: #161a20;
+
   --lab-openai: #199e70;
   --lab-anthropic: #d95926;
   --lab-google: #3987e5;
   --lab-xai: #c98500;
   --lab-china: #d55181;
   --lab-other: #5d6475;
+
+  /* State only (achieved, partial, off-track…), always with an icon or a word. */
   --good: #0ca30c;
   --warn: #fab219;
   --serious: #ec835a;
   --critical: #d03b3b;
-  --grid: #1c212c;
-  --axis: #343a48;
+
+  /* Charts: recessive grid, hairline axes. */
+  --grid: #1c2027;
+  --axis: #2f3540;
   --seq-lo: #184f95;
   --seq-hi: #86b6ef;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 60px -30px rgba(0, 0, 0, 0.8);
-  --hero-shadow: 0 0 24px rgba(0, 0, 0, 0.65);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f5f7;
-  --bg-2: #eceef2;
+  --ground: #f7f7f5;
   --surface: #ffffff;
-  --surface-2: #f6f7f9;
-  --surface-3: #eceef3;
-  --glass: rgba(255, 255, 255, 0.93);
-  --line: rgba(11, 15, 25, 0.08);
-  --line-2: rgba(11, 15, 25, 0.16);
-  --text: #0b0d12;
-  --text-2: #4a5160;
-  --text-3: #7c8394;
-  --accent: #4d7c0f;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(77, 124, 15, 0.1);
-  --glow-a: #7c5cff;
-  --glow-b: #0ea5c6;
+  --surface-2: #f0f0ec;
+  --line: #e2e2dc;
+  --line-2: #cfcfc8;
+  --line-soft: #ebebe6;
+  --ink: #111318;
+  --ink-2: #454b56;
+  --ink-3: #646a75;
+  --signal: #4d7c0f;
+  --signal-ink: #ffffff;
+  --hover: #efefea;
+
   --lab-openai: #1baf7a;
   --lab-anthropic: #eb6834;
   --lab-google: #2a78d6;
   --lab-xai: #eda100;
   --lab-china: #e87ba4;
   --lab-other: #9aa0ab;
-  --grid: #e6e8ec;
-  --axis: #c3c7cf;
+
+  --grid: #ebebe6;
+  --axis: #cfcfc8;
   --seq-lo: #cde2fb;
   --seq-hi: #184f95;
-  --shadow: 0 1px 2px rgba(11, 15, 25, 0.04), 0 12px 40px -24px rgba(11, 15, 25, 0.25);
-  --hero-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+}
+
+/* ── Type scale: 8 sizes ────────────────────────────────────────────────────
+   Display 54/58 · Vital 40/44 · Title 36/42 · Heading 28/34 · Subhead 20/28 · Body 15/24 ·
+   Small 13/20 · Mono 12/16. On phones (< 640px) the four big steps drop one notch.
+   No letter-spaced caps labels anywhere: plain 13px sentence case (t-small). */
+@utility t-display {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 54px;
+    line-height: 58px;
+    letter-spacing: -0.035em;
+  }
+}
+@utility t-vital {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  @media (width >= 40rem) {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -0.03em;
+  }
+}
+@utility t-title {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  @media (width >= 40rem) {
+    font-size: 36px;
+    line-height: 42px;
+  }
+}
+@utility t-heading {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  @media (width >= 40rem) {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.02em;
+  }
+}
+@utility t-subhead {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility t-body {
+  font-size: 15px;
+  line-height: 24px;
+}
+@utility t-small {
+  font-size: 13px;
+  line-height: 20px;
+}
+@utility t-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+}
+/* The one sanctioned extra size: hero ledes on Now and Forecasts (18/28, ink-2). */
+@utility t-lede {
+  font-size: 15px;
+  line-height: 24px;
+  text-wrap: pretty;
+  @media (width >= 40rem) {
+    font-size: 18px;
+    line-height: 28px;
+  }
 }
 
 html,
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--ground);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Body 15/24 is the default text. Set on body, not html: rem stays 16px so Tailwind spacing
+   (4 · 8 · 12 · 16 · 24 · 32 · 48 · 88) lands on whole pixels. */
+body {
+  font-size: 15px;
+  line-height: 24px;
 }
 
 html {
@@ -109,11 +202,14 @@ html {
 body {
   min-height: 100vh;
   overflow-x: clip;
+  /* viewport-fit=cover: keep content clear of a landscape notch. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 /* Hairline scrollbars */
@@ -126,101 +222,27 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.kicker {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-3);
+/* In-page anchors land below the sticky header. */
+[id] {
+  scroll-margin-top: calc(var(--hdr, 64px) + 16px);
 }
 
-/* Glass panel with a pointer-following spotlight. --mx/--my set from JS. */
-.panel {
-  position: relative;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  /* No backdrop-filter: a blurred panel over a fixed background must be re-blurred on every
-     scroll frame, which was the main source of scroll jank (especially on phones). */
-  isolation: isolate;
-}
-.panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--glow-a) 12%, transparent), transparent 42%);
-}
-.panel::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  padding: 1px;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--glow-b) 55%, transparent), transparent 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-.panel:hover::before,
-.panel:hover::after {
-  opacity: 1;
-}
-
-/* Animated gradient text for hero figures (decorative ink, not data colour). */
-.text-aurora {
-  background: linear-gradient(100deg, var(--text) 10%, color-mix(in oklab, var(--glow-b) 70%, var(--text)) 45%, var(--accent) 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* Loading placeholder: an opacity pulse (compositor only, no repaint per frame). */
 .shimmer {
-  background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  background: var(--surface);
+  animation: ne-pulse 1.2s ease-in-out infinite alternate;
 }
-@keyframes shimmer {
+@keyframes ne-pulse {
+  from {
+    opacity: 0.55;
+  }
   to {
-    background-position: -200% 0;
+    opacity: 1;
   }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 60s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 6px transparent;
-  }
-}
-.live-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink-2);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -241,7 +263,7 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--ink);
   border: 3px solid var(--surface-2);
   box-shadow: 0 0 0 1px var(--line-2);
   cursor: grab;
@@ -251,18 +273,53 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--ink);
   border: 3px solid var(--surface-2);
   cursor: grab;
 }
 .range-thumb::-webkit-slider-runnable-track {
   background: transparent;
 }
+/* Touch: the same 16px thumb drawn in the middle of a 44px transparent hit box. */
+@media (pointer: coarse) {
+  .range-thumb::-webkit-slider-thumb {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    box-shadow: none;
+    background: radial-gradient(circle, var(--ink) 0 5px, var(--surface-2) 5px 8px, var(--line-2) 8px 9px, transparent 9px);
+  }
+  .range-thumb::-moz-range-thumb {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: radial-gradient(circle, var(--ink) 0 5px, var(--surface-2) 5px 8px, var(--line-2) 8px 9px, transparent 9px);
+  }
+}
 
-/* Full-bleed: break a block out of the centred max-width container to span the viewport. */
-.full-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+/* Tap targets: on touch screens every control answers to at least a 44 × 44px area, without
+   changing what's drawn (desktop density stays as designed). An invisible ::after centred on
+   the control grows its hit box; a tap on it is a tap on the control. Add `hit` to any small
+   interactive element (it needs no overflow clipping of its own; already-positioned elements
+   keep their position). Rows stacked edge to edge use `pointer-coarse:min-h-11` instead. */
+@media (pointer: coarse) {
+  .hit:not(.absolute, .fixed, .sticky) {
+    position: relative;
+  }
+  .hit::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
+  /* A scroller that holds hit targets (SegmentedControl): room for their hit boxes. */
+  .hit-room {
+    padding-block: 6px;
+    margin-block: -6px;
+  }
 }
 
 /* Scroll containers driven by a synced control (e.g. the benchmark table body). */
@@ -273,54 +330,17 @@ body {
   display: none;
 }
 
-/* A few bright stars twinkle via opacity only (compositor-thread, no repaint). */
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-.twinkle {
-  opacity: 0.15;
-  animation: twinkle 6s ease-in-out infinite;
-  box-shadow: 0 0 6px 1px rgba(170, 215, 255, 0.55);
-}
-
-/* Touch devices: no backdrop blur anywhere (sticky bars, popovers, drawers). It's the most
-   expensive effect on mobile GPUs; surfaces fall back to their near-opaque backgrounds. */
-@media (pointer: coarse) {
-  *,
-  *::before,
-  *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-  .header-bar {
-    background: color-mix(in oklab, var(--bg) 94%, transparent) !important;
-  }
-  /* Pointer spotlight on panels is a mouse affordance only. */
-  .panel::before,
-  .panel::after {
-    display: none;
-  }
-}
-
-/* Tab switch: short fade-up on the newly mounted tab (CSS only, no JS animation library). */
+/* Section switch: a short fade on the newly mounted section (CSS only, < 200ms). */
 @keyframes tab-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 .tab-enter {
-  animation: tab-enter 0.2s ease-out both;
+  animation: tab-enter 0.16s ease-out both;
 }
 
 /* Empty matrix cell: a faint centre dot drawn by CSS (no extra DOM node per empty cell). */
@@ -331,5 +351,146 @@ body {
   display: grid;
   place-items: center end;
   padding-right: 6px;
-  color: color-mix(in oklab, var(--text-3) 40%, transparent);
+  color: color-mix(in oklab, var(--ink-3) 40%, transparent);
+}
+
+/* ── Night Edition layout helpers (used by src/components/ne) ─────────────── */
+
+/* Vitals: a hairline grid of big numbers. 2 columns on phones, `data-cols` (2 or 4) from lg. */
+.ne-vitals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.ne-vitals > * {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 12px 12px 0;
+}
+.ne-vitals > :nth-child(2n) {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+@media (width >= 40rem) {
+  .ne-vitals > * {
+    padding: 20px 24px 20px 0;
+  }
+  .ne-vitals > :nth-child(2n) {
+    padding-left: 24px;
+  }
+}
+@media (width >= 64rem) {
+  .ne-vitals[data-cols='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ne-vitals[data-cols='4'] > * {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+  .ne-vitals[data-cols='4'] > :nth-child(4n + 1) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+/* Hairline table: rows on the ground, no boxes. */
+.ne-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.ne-table thead th {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 0 12px 10px;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line-2);
+  white-space: nowrap;
+}
+.ne-table tbody td,
+.ne-table tbody th {
+  padding: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+.ne-table[data-dense] tbody td,
+.ne-table[data-dense] tbody th {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.ne-table tbody tr:last-child td,
+.ne-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.ne-table :is(th, td):first-child {
+  padding-left: 0;
+}
+.ne-table :is(th, td):last-child {
+  padding-right: 0;
+}
+.ne-table[data-clickable] tbody tr {
+  cursor: pointer;
+}
+.ne-table[data-clickable] tbody tr:hover {
+  background: var(--hover);
+}
+.ne-table thead[data-sticky='true'] th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ground);
+}
+/* A table in the page flow (not in its own scroll box): the header row sticks under the site
+   header. Only from lg, where the Models leaderboard fits its column without scrolling sideways. */
+@media (width >= 64rem) {
+  .ne-table thead[data-sticky='page'] th {
+    position: sticky;
+    top: var(--hdr, 64px);
+    z-index: 2;
+    background: var(--ground);
+  }
+}
+
+/* Sheet transitions: transform + opacity only, under 200ms. */
+.ne-sheet-overlay {
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+.ne-sheet-overlay[data-state='open'] {
+  opacity: 1;
+}
+.ne-sheet {
+  transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ne-sheet[data-side='right'] {
+  translate: 100% 0;
+}
+.ne-sheet[data-side='bottom'] {
+  translate: 0 100%;
+}
+@media (width < 48rem) {
+  .ne-sheet[data-side='auto'] {
+    translate: 0 100%;
+  }
+}
+@media (width >= 48rem) {
+  .ne-sheet[data-side='auto'] {
+    translate: 100% 0;
+  }
+}
+.ne-sheet[data-state='open'] {
+  translate: 0 0;
+}
+
+/* Popover entrance: 120ms fade + 4px rise (exit is instant). */
+@keyframes ne-pop {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.ne-pop {
+  animation: ne-pop 0.12s ease-out both;
 }

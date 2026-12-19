@@ -1,15 +1,14 @@
 import { useCallback, useMemo, useState } from 'react';
-import { EChart } from '../../charts/EChart.tsx';
-import { Panel } from '../../components/ui/Panel.tsx';
-import { Segmented } from '../../components/ui/Segmented.tsx';
-import { useCharts } from '../../lib/data.ts';
-import { monthYear } from '../../lib/format.ts';
+import { ChartFrame, DataTableNE, EmptyState, PageHeader, SegmentedControl, sourcesHref } from '../../components/ne/index.ts';
+import { useCharts, useSummary } from '../../lib/data.ts';
+import { dayMonthYear, monthYear, toTime } from '../../lib/format.ts';
 import type { Tokens } from '../../lib/tokens.ts';
+import { Callout, Callouts, Chart, esc, timeAxis, tipLine, tipNote, tipStrong, tipTitle, useNarrow } from './common.tsx';
 
 /**
- * Cost to capability, kept deliberately simple: Epoch AI's "cheapest model that reaches X% on
- * benchmark B" record staircases, and the headline rate at which that cost falls.
- * Source: https://epoch.ai/publications/the-plunging-price-of-thought (fetched by scripts/fetch/inference-cost.ts).
+ * Trends › Cost to capability: Epoch AI's "cheapest model that reaches X% on benchmark B" record
+ * staircases, and how fast that price falls. Source: https://epoch.ai/publications/the-plunging-price-of-thought
+ * (fetched by scripts/fetch/inference-cost.ts).
  */
 
 interface CostRecord {
@@ -27,16 +26,15 @@ interface InferenceCost {
   declines?: { benchmark: string; declinePctPerQuarter: number }[];
 }
 
-const EPOCH_URL = 'https://epoch.ai/publications/the-plunging-price-of-thought';
-// Validated with the dataviz palette checker (adjacent CVD + normal-vision floors) in both modes;
-// lines are also direct-labelled and carry distinct markers.
-const SERIES_DARK = ['#c98500', '#9085e9', '#008300', '#e66767'];
-const SERIES_LIGHT = ['#eda100', '#4a3aa7', '#008300', '#e34948'];
+// Benchmarks aren't labs, so they don't get lab colours: neutral inks, one marker shape each, direct labels.
 const SYMBOLS = ['circle', 'diamond', 'triangle', 'rect'];
+const inkOf = (t: Tokens, i: number) => [t.ink, t.ink2, t.ink3, t.ink2][i % 4];
+const dashOf = (i: number): 'solid' | number[] => (i === 3 ? [4, 3] : 'solid');
 
 const perYear = (pctPerQuarter: number) => 1 / (1 - pctPerQuarter / 100) ** 4;
 const usd = (v: number) => (v >= 1 ? `$${v.toFixed(2)}` : v >= 0.01 ? `$${v.toFixed(3)}` : `$${v.toPrecision(2)}`);
-const times = (x: number) => (x >= 100 ? `${Math.round(x).toLocaleString()}×` : `${x.toFixed(x >= 10 ? 0 : 1)}×`);
+const usdAxis = (v: number) => (v >= 1 ? `$${v}` : `$${+v.toPrecision(1)}`);
+const times = (x: number) => (x >= 100 ? `${Math.round(x).toLocaleString('en-US')}×` : `${x.toFixed(x >= 10 ? 0 : 1)}×`);
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : NaN;
@@ -44,13 +42,14 @@ const median = (xs: number[]) => {
 
 export default function CostPanel() {
   const charts = useCharts();
+  const summary = useSummary();
+  const narrow = useNarrow();
   const data = (charts?.inferenceCost ?? null) as InferenceCost | null;
   const records = useMemo(() => (data?.records ?? []).filter((r) => r && r.date && Number.isFinite(r.cost) && r.cost > 0), [data]);
   const declines = useMemo(() => (data?.declines ?? []).filter((d) => d && Number.isFinite(d.declinePctPerQuarter) && d.declinePctPerQuarter > 0 && d.declinePctPerQuarter < 100), [data]);
 
   const levels = useMemo(() => [...new Set(records.map((r) => r.level))].sort((a, b) => a - b), [records]);
-  const [level, setLevel] = useState<number>(() => (levels.includes(0.75) ? 0.75 : levels[0] ?? 0.75));
-  const [view, setView] = useState<'chart' | 'table'>('chart');
+  const [level, setLevel] = useState<number>(() => (levels.includes(0.75) ? 0.75 : (levels[0] ?? 0.75)));
 
   // One staircase per benchmark at the chosen score bar.
   const series = useMemo(() => {
@@ -76,142 +75,133 @@ export default function CostPanel() {
     }
     return best;
   }, [series]);
+  const declineRows = useMemo(() => declines.map((d) => ({ name: d.benchmark, q: d.declinePctPerQuarter, x: perYear(d.declinePctPerQuarter) })).sort((a, b) => b.x - a.x), [declines]);
 
+  const nowT = toTime(summary.asOf) || Date.now();
+  const firstT = series.length ? Math.min(...series.map((x) => toTime(x.rs[0].date))) : nowT - 2 * 365 * 864e5;
+  const bar = `${Math.round(level * 100)}%`;
   const option = useCallback(
-    (t: Tokens) => {
-      const pal = t.theme === 'dark' ? SERIES_DARK : SERIES_LIGHT;
-      return {
-        grid: { left: 64, right: 150, top: 16, bottom: 36 },
-        tooltip: {
-          trigger: 'item',
-          formatter: (p: { seriesName: string; data: { value: [string, number]; r: CostRecord } }) => {
-            const r = p.data.r;
-            return `<div style="font-size:11px;color:${t.text3}">${p.seriesName} · ${Math.round(level * 100)}% bar</div><div style="font-weight:600;margin:2px 0">${usd(r.cost)} per task</div><div style="color:${t.text2}">${r.model} · ${monthYear(r.date)}<br/>scored ${(r.acc * 100).toFixed(0)}%</div>`;
-          },
+    (t: Tokens) => ({
+      grid: { left: 52, right: narrow ? 16 : 168, top: 20, bottom: 28 },
+      tooltip: {
+        trigger: 'item',
+        confine: true,
+        formatter: (p: { seriesName: string; data: { r?: CostRecord } }) => {
+          const r = p.data?.r;
+          if (!r) return '';
+          return tipTitle(t, r.model) + tipLine(t, `${esc(dayMonthYear(r.date))} · ${esc(p.seriesName)} ${tipStrong(t, usd(r.cost))} per task`) + tipNote(t, `Scored ${(r.acc * 100).toFixed(0)}%, the cheapest to clear the ${bar} bar then`);
         },
-        xAxis: { type: 'time', splitLine: { show: false } },
-        yAxis: { type: 'log', name: 'USD per task (log)', nameGap: 44, nameLocation: 'middle', axisLabel: { formatter: (v: number) => usd(v) } },
-        series: series.map((s, i) => ({
+      },
+      xAxis: timeAxis(narrow, [firstT - 30 * 864e5, nowT]),
+      yAxis: { type: 'log', axisLine: { show: false }, axisLabel: { formatter: usdAxis } },
+      series: series.map((s, i) => {
+        const last = s.rs[s.rs.length - 1];
+        return {
           name: s.name,
           type: 'line',
           step: 'end',
           symbol: SYMBOLS[i % SYMBOLS.length],
-          symbolSize: 9,
-          lineStyle: { width: 2, color: pal[i % pal.length] },
-          itemStyle: { color: pal[i % pal.length], borderColor: t.surface, borderWidth: 2 },
-          // Direct label at the line end: identity never rests on colour alone.
-          endLabel: { show: true, formatter: s.name, color: t.text2, fontSize: 11, fontFamily: t.font, distance: 8 },
-          data: s.rs.map((r) => ({ value: [r.date, r.cost], r })),
-        })),
-      };
-    },
-    [series, level],
+          symbolSize: 8,
+          showAllSymbol: true,
+          lineStyle: { width: 2, color: inkOf(t, i), type: dashOf(i) },
+          itemStyle: { color: inkOf(t, i) },
+          emphasis: { focus: 'series' },
+          // Direct label at the line end (desktop); phones read the names from the legend line below.
+          endLabel: { show: !narrow, formatter: s.name, color: t.ink2, fontFamily: t.font, fontSize: t.size.label, distance: 8 },
+          labelLayout: { moveOverlap: 'shiftY' },
+          data: [...s.rs.map((r) => ({ value: [toTime(r.date), r.cost], r })), ...(nowT > toTime(last.date) ? [{ value: [nowT, last.cost], symbol: 'none' }] : [])],
+        };
+      }),
+    }),
+    [series, bar, narrow, nowT, firstT],
   );
 
-  if (!records.length) {
-    return (
-      <Panel kicker="Cost to capability" title="What it costs to reach the same score">
-        <p className="text-[13px] text-ink-3">No inference-cost data yet. Run <code>npm run refresh</code> (fetches Epoch AI’s cost records).</p>
-      </Panel>
-    );
-  }
+  const tableRows = useMemo(() => series.flatMap((s) => s.rs.map((r) => ({ ...r, key: `${s.name}|${r.date}|${r.model}` }))).sort((a, b) => b.date.localeCompare(a.date)), [series]);
 
-  const declineRows = [...declines].map((d) => ({ name: d.benchmark, x: perYear(d.declinePctPerQuarter) })).sort((a, b) => b.x - a.x);
-  const maxX = Math.max(...declineRows.map((d) => d.x), 1);
+  const head = <PageHeader title="Cost to capability" lede="What it costs to reach the same score. Each line steps down when a newer model clears the bar for less, at API prices per task." />;
+  if (!records.length)
+    return (
+      <div className="flex flex-col gap-6">
+        {head}
+        <EmptyState title="No inference-cost data yet">Run npm run refresh to fetch Epoch AI’s cost records.</EmptyState>
+      </div>
+    );
 
   return (
-    <Panel
-      kicker="Cost to capability"
-      title="What it costs to reach the same score"
-      actions={
-        <>
-          {levels.length > 1 && (
-            <Segmented
-              value={String(level)}
-              onChange={(v) => setLevel(Number(v))}
-              options={levels.map((l) => ({ value: String(l), label: `${Math.round(l * 100)}% bar` }))}
-              label="Score bar"
+    <div className="flex flex-col gap-6">
+      {head}
+      <ChartFrame
+        actions={
+          levels.length > 1 && <SegmentedControl<string> label="Score bar" value={String(level)} onChange={(v) => setLevel(Number(v))} options={levels.map((l) => ({ value: String(l), label: `${Math.round(l * 100)}% bar` }))} />
+        }
+        table={() => (
+          <div className="flex flex-col gap-8">
+            <DataTableNE
+              caption={`Cheapest model to reach ${bar}, by benchmark`}
+              rows={tableRows}
+              rowKey={(r) => r.key}
+              dense
+              searchable
+              maxHeight={440}
+              minWidth={560}
+              columns={[
+                { key: 'b', label: 'Benchmark', sort: (r) => r.benchmark, render: (r) => r.benchmark },
+                { key: 'd', label: 'Date', sort: (r) => r.date, text: (r) => dayMonthYear(r.date), render: (r) => dayMonthYear(r.date) },
+                { key: 'm', label: 'Cheapest model', rowHeader: true, sort: (r) => r.model, render: (r) => r.model },
+                { key: 'a', label: 'Score', numeric: true, sort: (r) => r.acc, render: (r) => `${(r.acc * 100).toFixed(0)}%` },
+                { key: 'c', label: '$ per task', numeric: true, sort: (r) => r.cost, render: (r) => usd(r.cost) },
+              ]}
             />
-          )}
-          <Segmented value={view} onChange={setView} options={[{ value: 'chart', label: 'Chart' }, { value: 'table', label: 'Table' }]} />
-        </>
-      }
-      footer={
-        <>
-          Each line steps down whenever a new model reaches the same score more cheaply (cost per task at API prices). Data:{' '}
-          <a className="underline decoration-line-2 underline-offset-2 hover:text-ink" href={EPOCH_URL} target="_blank" rel="noreferrer">
-            Epoch AI, “The Plunging Price of Thought”
-          </a>
-          .
-        </>
-      }
-    >
-      <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <div className="kicker mb-1">Same score, cheaper every year</div>
-          <div className="text-[34px] font-semibold leading-none tracking-tight">{Number.isFinite(headline) ? `~${times(headline)}` : '—'}</div>
-          <div className="mt-1.5 text-[12px] text-ink-3">median yearly drop across {declines.length} Epoch benchmarks</div>
-        </div>
-        {example && (
-          <div className="text-[13px] leading-relaxed text-ink-2">
-            <div className="kicker mb-1">For example</div>
-            Reaching {Math.round(level * 100)}% on <span className="text-ink">{example.name}</span> cost <span className="font-mono text-ink">{usd(example.first.cost)}</span> per task with {example.first.model} ({monthYear(example.first.date)}). {example.last.model} does it for{' '}
-            <span className="font-mono text-ink">{usd(example.last.cost)}</span> ({monthYear(example.last.date)}), <span className="text-ink">{times(example.factor)} cheaper</span>.
+            {declineRows.length > 0 && (
+              <DataTableNE
+                caption="How fast the price of a fixed score falls"
+                rows={declineRows}
+                rowKey={(r) => r.name}
+                dense
+                initialSort={{ key: 'y', dir: 'desc' }}
+                columns={[
+                  { key: 'n', label: 'Benchmark', rowHeader: true, sort: (r) => r.name, render: (r) => r.name },
+                  { key: 'q', label: 'Price drop per quarter', numeric: true, sort: (r) => r.q, render: (r) => `${r.q.toFixed(0)}%` },
+                  { key: 'y', label: 'Cheaper per year', numeric: true, sort: (r) => r.x, render: (r) => times(r.x) },
+                ]}
+              />
+            )}
           </div>
         )}
-      </div>
-
-      {view === 'chart' ? (
-        series.length ? (
-          <EChart option={option} height={320} ariaLabel="Cheapest cost per task to reach a fixed score, over time" />
+        source={<>Epoch AI, “The Plunging Price of Thought” (CC-BY); {records.length} records.</>}
+        sourceHref={sourcesHref({ host: 'epoch.ai' })}
+      >
+        {series.length ? (
+          <>
+            <Chart option={option} height={narrow ? 320 : 420} ariaLabel={`Cheapest cost per task to reach ${bar} on ${series.length} benchmarks, over time`} />
+            {narrow && (
+              <p className="t-small m-0 mt-2 text-ink-3">
+                {series.map((s, i) => (
+                  <span key={s.name} className="mr-4 inline-block">
+                    {['●', '◆', '▲', '■'][i]} {s.name}
+                  </span>
+                ))}
+              </p>
+            )}
+          </>
         ) : (
-          <p className="py-10 text-center text-[13px] text-ink-3">No records at this score bar.</p>
-        )
-      ) : (
-        <div className="max-h-[320px] overflow-auto rounded-xl border border-line">
-          <table className="w-full text-[12.5px]">
-            <thead className="sticky top-0 bg-surface-2 text-left text-ink-3">
-              <tr>
-                <th className="px-3 py-2 font-medium">Benchmark</th>
-                <th className="px-3 py-2 font-medium">Date</th>
-                <th className="px-3 py-2 font-medium">Cheapest model</th>
-                <th className="px-3 py-2 text-right font-medium">$ / task</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {series.flatMap((s) =>
-                s.rs.map((r) => (
-                  <tr key={`${s.name}${r.date}${r.model}`}>
-                    <td className="px-3 py-1.5 text-ink-2">{s.name}</td>
-                    <td className="px-3 py-1.5 font-mono text-ink-3">{monthYear(r.date)}</td>
-                    <td className="px-3 py-1.5 text-ink">{r.model}</td>
-                    <td className="px-3 py-1.5 text-right font-mono tnum">{usd(r.cost)}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
+          <EmptyState title={`No records at the ${bar} bar`} />
+        )}
+      </ChartFrame>
 
-      {declineRows.length > 0 && (
-        <div className="mt-5">
-          <div className="kicker mb-2">How fast the price of a fixed score falls, per year</div>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-1.5 sm:grid-cols-2">
-            {declineRows.map((d) => (
-              <div key={d.name} className="flex items-center gap-3 text-[12px]">
-                <span className="w-44 shrink-0 overflow-hidden text-ellipsis whitespace-nowrap text-ink-2" title={d.name}>
-                  {d.name}
-                </span>
-                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-3">
-                  <span className="block h-full rounded-full bg-accent" style={{ width: `${(Math.log(d.x) / Math.log(maxX)) * 100}%` }} />
-                </span>
-                <span className="w-12 shrink-0 text-right font-mono tnum text-ink">{times(d.x)}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </Panel>
+      <Callouts>
+        {Number.isFinite(headline) && <Callout value={`~${times(headline)}`}>cheaper per year to reach the same score: the median across {declines.length} Epoch benchmarks.</Callout>}
+        {example && (
+          <Callout value={times(example.factor)}>
+            cheaper to reach {bar} on {example.name}: {usd(example.first.cost)} per task with {example.first.model} ({monthYear(example.first.date)}), {usd(example.last.cost)} with {example.last.model} ({monthYear(example.last.date)}).
+          </Callout>
+        )}
+        {declineRows.length > 1 && (
+          <Callout value={`${declineRows.at(-1)!.q.toFixed(0)}–${declineRows[0].q.toFixed(0)}%`}>
+            price drop per quarter, from {declineRows.at(-1)!.name} (slowest) to {declineRows[0].name} (fastest).
+          </Callout>
+        )}
+      </Callouts>
+    </div>
   );
 }

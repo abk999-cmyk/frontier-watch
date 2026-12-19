@@ -1,35 +1,32 @@
-import { Panel } from '../../components/ui/Panel.tsx';
+import { Section, Tag } from '../../components/ne/index.ts';
 import type { Citation } from './types.ts';
 import { CopyButton, Ext } from './ui.tsx';
 
 /** Attribution text for every upstream whose data this dashboard republishes. */
 export function CitePanel({ citations, generatedAt }: { citations: Citation[]; generatedAt: string }) {
-  const all = [
-    `Frontier Watch (personal AI-progress dashboard), data compiled ${generatedAt.slice(0, 10)} from:`,
-    ...citations.map((c) => `- ${c.text}`),
-  ].join('\n');
+  const all = [`Frontier Watch (personal AI-progress dashboard), data compiled ${generatedAt.slice(0, 10)} from:`, ...citations.map((c) => `- ${c.text}`)].join('\n');
   return (
-    <Panel
-      kicker="Cite this dashboard’s data"
-      title="Attribution for the datasets republished here"
-      actions={<CopyButton text={all} label="Copy all" />}
-      footer="Model cards, papers, filings and news are linked rather than copied; follow each link above for its own terms. Scores from labs are labelled lab-reported everywhere they appear."
+    <Section
+      id="src-cite"
+      title="Cite this data"
+      lede="Attribution for the datasets republished here. Model cards, papers, filings and news are linked, not copied; lab-reported scores are labelled wherever they appear."
+      actions={citations.length > 0 ? <CopyButton text={all} label="Copy all" /> : undefined}
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <ul className="m-0 list-none border-t border-line-2 p-0">
         {citations.map((c) => (
-          <figure key={c.id} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-surface-2/50 p-4">
-            <figcaption className="flex flex-wrap items-center gap-2">
-              <span className="text-[13.5px] font-semibold tracking-tight text-ink">{c.source}</span>
-              <span className="rounded-full border border-line-2 px-2 py-px text-[10.5px] text-ink-2">§ {c.license}</span>
+          <li key={c.id} className="flex flex-col gap-2 border-b border-line py-5 last:border-b-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="font-semibold text-ink">{c.source}</span>
+              <Tag>{c.license}</Tag>
               <CopyButton text={c.text} className="ml-auto" />
-            </figcaption>
-            <blockquote className="select-all break-words rounded-xl border border-line bg-surface/70 px-3 py-2.5 font-mono text-[11.5px] leading-relaxed text-ink-2">{c.text}</blockquote>
-            <Ext href={c.url} className="self-start break-all text-[11.5px] text-ink-3">
+            </div>
+            <p className="t-small m-0 max-w-[880px] select-all break-words border-l-2 border-line pl-3 text-ink-2">{c.text}</p>
+            <Ext href={c.url} className="t-small self-start break-all text-ink-3">
               {c.url.replace(/^https?:\/\//, '')} ↗
             </Ext>
-          </figure>
+          </li>
         ))}
-      </div>
-    </Panel>
+      </ul>
+    </Section>
   );
 }

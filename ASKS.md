@@ -3,12 +3,7 @@
 Things that need Abhinav's input or his own hands. Go through this list before any commit or push.
 
 ## Open
-- **UI redesign direction (2026-12-18).** Mockups: https://claude.ai/artifact/AbPA72UZw71CiucjjFsduu ("Night Edition", plus a light no-3D "Almanac" alternative). Proposed sections: Now · Models · Trends · Forecasts · Log. Decisions needed before building (~7–8 agent-days in 5 phases):
-  1. Night Edition or Almanac?
-  2. AGI orbit as WebGL 3D or a lighter SVG?
-  3. Cut the header ticker and starfield outright?
-  4. Log (evidence feed + discoveries) as its own section?
-  5. Which ~8 headline benchmarks for the Models leaderboard?
+_(none)_
 
 ## Parked
 Abhinav decided on 2026-11-14 that none of these need action now. Don't raise them again unless he asks.
@@ -27,6 +22,7 @@ Abhinav decided on 2026-11-14 that none of these need action now. Don't raise th
 - **Data policy: models not yet tracked.** Kimi K2 Thinking, DeepSeek V3.1/V3.2 and GLM-5.1/5.2 have scores available but no row. Add them?
 
 ## Resolved
+- UI redesign: Abhinav picked "Night Edition" (2026-12-18), shipped 2026-12-19. Sections Now · Models · Trends · Forecasts · Log (+ Sources); SVG AGI orbit, ticker and starfield cut, Log as its own section, the mockup's 8 headline benchmarks. Mockups: https://claude.ai/artifact/AbPA72UZw71CiucjjFsduu
 - Vercel: deployed to production at https://frontier-watch-swart.vercel.app (project `frontier-watch` in the Vercel team "abhinav's projects", `abhinavs-projects-8e429675`, which the Vercel CLI uses) on 2026-09-25. The Vercel connector in Claude points to a different, empty team (`abhinavs-projects-4fb6da9f`) and can't create projects.
 - Git: private repo `abk999-cmyk/frontier-watch` created and pushed (2026-09-25). To make it public: `gh repo edit abk999-cmyk/frontier-watch --visibility public --accept-visibility-change-consequences`.
 - AI 2040 = AI Futures Project's "Plan A", shown as a policy path (2026-09-24).

@@ -11,8 +11,6 @@ export const LOW_POWER: boolean = (() => {
   return coarse || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData;
 })();
 
-export const REDUCED_MOTION: boolean = typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-
 /** Pixel-ratio cap for WebGL canvases. */
 export const DPR: [number, number] = LOW_POWER ? [1, 1.25] : [1, 1.75];
 

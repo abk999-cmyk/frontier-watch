@@ -48,7 +48,7 @@ export function Calendar({ from, to, range = false, onPick, marks, minYear = 201
       <div key={monthIso} className="min-w-0 flex-1">
         <div className="mb-2 flex items-center justify-between gap-1">
           {idx === 0 ? (
-            <button type="button" aria-label="Previous month" onClick={() => setView(addMonths(view, -1))} className="h-7 w-7 rounded-lg text-ink-2 hover:bg-surface-3 hover:text-ink">
+            <button type="button" aria-label="Previous month" onClick={() => setView(addMonths(view, -1))} className="hit h-7 w-7 rounded-lg text-ink-2 hover:bg-[var(--hover)] hover:text-ink">
               ‹
             </button>
           ) : (
@@ -60,7 +60,7 @@ export function Calendar({ from, to, range = false, onPick, marks, minYear = 201
                 aria-label="Month"
                 value={m - 1}
                 onChange={(e) => setView(`${y}-${String(Number(e.target.value) + 1).padStart(2, '0')}-01`)}
-                className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[12px] text-ink"
+                className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[12px] text-ink pointer-coarse:h-11 pointer-coarse:text-[13px]"
               >
                 {MONTHS.map((n, i) => (
                   <option key={n} value={i}>
@@ -68,7 +68,7 @@ export function Calendar({ from, to, range = false, onPick, marks, minYear = 201
                   </option>
                 ))}
               </select>
-              <select aria-label="Year" value={y} onChange={(e) => setView(`${e.target.value}-${String(m).padStart(2, '0')}-01`)} className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[12px] text-ink">
+              <select aria-label="Year" value={y} onChange={(e) => setView(`${e.target.value}-${String(m).padStart(2, '0')}-01`)} className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[12px] text-ink pointer-coarse:h-11 pointer-coarse:text-[13px]">
                 {years.map((yy) => (
                   <option key={yy} value={yy}>
                     {yy}
@@ -82,7 +82,7 @@ export function Calendar({ from, to, range = false, onPick, marks, minYear = 201
             </div>
           )}
           {idx === months - 1 ? (
-            <button type="button" aria-label="Next month" onClick={() => setView(addMonths(view, 1))} className="h-7 w-7 rounded-lg text-ink-2 hover:bg-surface-3 hover:text-ink">
+            <button type="button" aria-label="Next month" onClick={() => setView(addMonths(view, 1))} className="hit h-7 w-7 rounded-lg text-ink-2 hover:bg-[var(--hover)] hover:text-ink">
               ›
             </button>
           ) : (
@@ -108,12 +108,12 @@ export function Calendar({ from, to, range = false, onPick, marks, minYear = 201
                 onMouseEnter={() => setHover(iso)}
                 onMouseLeave={() => setHover(null)}
                 aria-pressed={isEnd}
-                className={`relative mx-auto flex h-8 w-full items-center justify-center text-[12px] tnum transition-colors ${
-                  isEnd ? 'rounded-lg bg-accent font-semibold text-accent-ink' : inSpan ? 'bg-[var(--accent-soft)] text-ink' : 'rounded-lg text-ink-2 hover:bg-surface-3 hover:text-ink'
+                className={`relative mx-auto flex h-8 w-full items-center pointer-coarse:h-11 justify-center text-[12px] tnum transition-colors ${
+                  isEnd ? 'rounded-[6px] bg-ink font-semibold text-ground' : inSpan ? 'bg-surface-2 text-ink' : 'rounded-[6px] text-ink-2 hover:bg-[var(--hover)] hover:text-ink'
                 } ${iso === today && !isEnd ? 'ring-1 ring-inset ring-line-2' : ''}`}
               >
                 {Number(iso.slice(8))}
-                {marked && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${isEnd ? 'bg-accent-ink' : 'bg-[var(--glow-b)]'}`} />}
+                {marked && <span className={`absolute bottom-1 h-1 w-1 rounded-full ${isEnd ? 'bg-ground' : 'bg-ink-2'}`} />}
               </button>
             );
           })}

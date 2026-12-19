@@ -39,10 +39,3 @@ export function bestRecord(recs: ScoreRecord[] | undefined, bench: Benchmark, f:
   }
   return best;
 }
-
-/** Relative position of a value inside the column's observed range (0..1) for cell shading. */
-export function normalise(v: number, lo: number, hi: number, higherIsBetter: boolean) {
-  if (hi <= lo) return 1;
-  const t = (v - lo) / (hi - lo);
-  return higherIsBetter ? t : 1 - t;
-}

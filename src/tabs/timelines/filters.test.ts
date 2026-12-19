@@ -11,11 +11,8 @@ import {
   lagDomain,
   matchStage,
   PROXY_EMPTY,
-  proxiesInView,
-  proxySortValue,
   stagedPlanId,
   TRACK_EMPTY,
-  trackActive,
   type ProxyRow,
 } from './filters.ts';
 import { proxyLag } from './lag.ts';
@@ -53,7 +50,6 @@ describe('track filters', () => {
   const ids = (f: typeof TRACK_EMPTY, skip?: Parameters<typeof filterMilestones>[3]) => filterMilestones(MILESTONES, f, ctx, skip).map((m) => m.id);
   it('passes everything with no filter', () => {
     expect(ids(TRACK_EMPTY)).toHaveLength(MILESTONES.length);
-    expect(trackActive(TRACK_EMPTY)).toBe(false);
   });
   it('filters by branch, effective status and date', () => {
     expect(ids({ ...TRACK_EMPTY, branches: ['race', 'slowdown'] })).toEqual(['race-end', 'slow-end']);
@@ -73,12 +69,6 @@ describe('track filters', () => {
     expect(ids(f)).toEqual([]);
     expect(ids(f, 'statuses')).toEqual(['race-end']);
     expect(ids(f, 'branches')).toEqual(['stumbling-agents']);
-  });
-  it('keeps proxies bright only when linked to a matching milestone', () => {
-    const all = proxiesInView(PROXIES, MILESTONES, new Set(), false);
-    expect(all.size).toBe(PROXIES.length);
-    const some = proxiesInView(PROXIES, MILESTONES, new Set(['coder']), true);
-    expect([...some]).toEqual(['sc']);
   });
 });
 
@@ -103,12 +93,6 @@ describe('proxy ledger filters', () => {
     expect(lagDomain([9.07, -4.2, null])).toEqual([-5, 10]);
     expect(lagDomain([2.5])).toEqual([0, 3]);
     expect(lagDomain([])).toEqual([0, 1]);
-  });
-  it('exposes sortable values, blank when reality is unknown', () => {
-    const orphan = rows.find((r) => r.p.id === 'orphan')!;
-    expect(proxySortValue(orphan, 'reality')).toBeNull();
-    expect(proxySortValue(rows[0], 'reality')).toBe('2026-09-03');
-    expect(proxySortValue(rows[2], 'weight')).toBe(0.5);
   });
 });
 

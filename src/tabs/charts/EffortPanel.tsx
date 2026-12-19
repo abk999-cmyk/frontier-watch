@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { EFFORT_ORDER, type Effort, type EffortPoint, type LabGroup } from '../../../shared/types.ts';
-import { MultiSelect } from '../../components/filters/Filters.tsx';
-import { Panel } from '../../components/ui/Panel.tsx';
-import { Segmented } from '../../components/ui/Segmented.tsx';
+import { ActiveFilters, MultiSelect } from '../../components/filters/Filters.tsx';
+import { Button, ChartFrame, DataTableNE, EmptyState, LabMark, SegmentedControl, sourcesHref, type ChartView } from '../../components/ne/index.ts';
 import { useCore, useTrends } from '../../lib/data.ts';
 import { countBy, matchAny } from '../../lib/filters.ts';
 import { linearFit } from '../../lib/fit.ts';
 import { LAB_META, labVar } from '../../lib/labs.ts';
 import type { Tokens } from '../../lib/tokens.ts';
 import { openModel } from '../../lib/ui-state.ts';
-import { alpha, Chart, ClearFiltersButton, DataTable, EmptyState, FilterRow, fmtTokens, fmtUsdShort, LabCell, labSymbol, Readout, SearchSelect, tipHead, tipHint, tipRows, ViewToggle, type View } from './common.tsx';
+import { BenchPicker } from './BenchPicker.tsx';
+import { alpha, Chart, esc, fmtTokens, fmtUsdShort, labSymbol, signed, tipLine, tipNote, tipStrong, tipTitle, useNarrow } from './common.tsx';
 import { compact, listSummary } from './filterModel.ts';
 import { useChartFilters, useModelScope } from './filters.tsx';
 
@@ -40,7 +40,12 @@ interface ModelRow {
 
 const shortName = (s: string, n = 18) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
+/**
+ * Trends › Explore › Effort vs tokens: does thinking harder pay off? Score by named effort level,
+ * or score against cost / output tokens per task (log), from Epoch's effort sweeps.
+ */
 export default function EffortPanel() {
+  const narrow = useNarrow();
   const core = useCore();
   const trends = useTrends();
   const { clearAll } = useChartFilters();
@@ -48,7 +53,7 @@ export default function EffortPanel() {
 
   const [mode, setMode] = useState<Mode>('levels');
   const [xMetric, setXMetric] = useState<XMetric>('cost');
-  const [view, setView] = useState<View>('chart');
+  const [view, setView] = useState<ChartView>('chart');
   const [pick, setPick] = useState<Record<string, string[]>>({});
   const [efforts, setEfforts] = useState<string[]>([]);
 
@@ -189,35 +194,39 @@ export default function EffortPanel() {
 
   const option = useCallback(
     (t: Tokens) => {
+      const legend = { type: 'scroll', bottom: 0, left: 0, right: 0, data: chosen.map(({ r }) => ({ name: r.name, icon: labSymbol(r.g) })), pageIconColor: t.ink2, pageIconInactiveColor: t.ink3, pageTextStyle: { color: t.ink3 } };
+      const tip = (prm: any) => {
+        const p: EffortPoint | undefined = prm.data?.p;
+        const r: ModelRow | undefined = prm.data?.r;
+        const g: LabGroup | undefined = prm.data?.g ?? r?.g;
+        const name: string | undefined = prm.data?.name ?? r?.name;
+        if (!g || !name) return '';
+        if (mode === 'levels') return tipTitle(t, name, g) + tipLine(t, `${esc(prm.data.effort)} effort · ${esc(benchName(bench))} ${tipStrong(t, `${prm.data.value[1].toFixed(1)}%`)}`) + (r?.modelId ? tipNote(t, 'Click for model details') : '');
+        if (!p) return '';
+        const extra = [p.costUsd != null ? `${fmtUsdShort(p.costUsd)} per task` : '', p.tokens != null ? `${fmtTokens(p.tokens)} output tokens` : ''].filter(Boolean).join(' · ');
+        return tipTitle(t, name, g) + tipLine(t, `${esc(p.effort)} effort · ${esc(benchName(bench))} ${tipStrong(t, `${p.score.toFixed(1)}%`)}`) + (extra ? tipNote(t, extra) : '') + (p.modelId ? tipNote(t, 'Click for model details') : '');
+      };
       if (mode === 'levels') {
         const series = chosen.map(({ r, levels }) => ({
           type: 'line',
           name: r.name,
           symbol: labSymbol(r.g),
-          symbolSize: 9,
+          symbolSize: 8,
           connectNulls: true,
           cursor: 'pointer',
-          lineStyle: { color: t.lab[r.g], width: 2, opacity: 0.9 },
-          itemStyle: { color: t.lab[r.g], borderColor: t.surface, borderWidth: 1 },
-          emphasis: { focus: 'series', lineStyle: { width: 3 } },
+          lineStyle: { color: t.lab[r.g], width: 2 },
+          itemStyle: { color: t.lab[r.g] },
+          emphasis: { focus: 'series' },
           blur: { lineStyle: { opacity: 0.12 }, itemStyle: { opacity: 0.15 } },
-          endLabel: { show: true, formatter: shortName(r.name), color: t.text2, fontSize: 10.5, fontFamily: t.font, distance: 6 },
-          labelLayout: { moveOverlap: 'shiftY' },
           data: levelAxis.filter((e) => levels.has(e)).map((e) => ({ value: [e, levels.get(e)!], r, effort: e })),
         }));
         return {
-          grid: { left: 44, right: 118, top: 20, bottom: 58 },
-          tooltip: {
-            trigger: 'item',
-            formatter: (prm: any) => {
-              const r: ModelRow | undefined = prm.data?.r;
-              if (!r) return '';
-              return tipHead(t, r.g, r.name, LAB_META[r.g].label) + tipRows(t, [['Effort', prm.data.effort], ['Score', `${prm.data.value[1].toFixed(1)}%`]]) + (r.modelId ? tipHint(t, 'Click for model details') : '');
-            },
-          },
-          legend: { type: 'scroll', bottom: 0, left: 8, right: 8, data: chosen.map(({ r }) => ({ name: r.name, icon: labSymbol(r.g) })), pageIconColor: t.text2, pageIconInactiveColor: t.text3, pageTextStyle: { color: t.text3 } },
-          xAxis: { type: 'category', data: levelAxis, boundaryGap: false, name: 'effort', nameLocation: 'middle', nameGap: 26, axisLabel: { color: t.text2 } },
-          yAxis: { type: 'value', name: 'score %', nameGap: 10, scale: true, max: (v: any) => Math.min(100, Math.ceil(v.max / 5) * 5 + 2) },
+          // Close values at the top end collide as direct labels, so this chart keeps a legend.
+          grid: { left: 44, right: 20, top: 20, bottom: 56 },
+          tooltip: { trigger: 'item', confine: true, formatter: tip },
+          legend,
+          xAxis: { type: 'category', data: levelAxis, boundaryGap: false, axisTick: { show: false } },
+          yAxis: { type: 'value', scale: true, axisLine: { show: false }, axisLabel: { formatter: '{value}%' }, max: (v: { max: number }) => Math.min(100, Math.ceil(v.max / 5) * 5) },
           series,
         };
       }
@@ -240,59 +249,22 @@ export default function EffortPanel() {
           p,
           g: r.g,
           name: r.name,
-          label: p === top ? { show: true, formatter: shortName(r.name, 16), position: 'top', distance: 6, color: t.text2, fontSize: 10.5, fontFamily: t.font } : undefined,
+          label: p === top ? { show: true, formatter: shortName(r.name, 16), position: 'top', distance: 6, color: t.ink2, fontSize: t.size.label, fontFamily: t.font } : undefined,
         });
-        series.push({
-          type: 'line',
-          name: r.name,
-          symbol: labSymbol(r.g),
-          symbolSize: 9,
-          z: 3,
-          cursor: 'pointer',
-          lineStyle: { color: t.lab[r.g], width: 1.2, opacity: 0.8 },
-          itemStyle: { color: t.lab[r.g], borderColor: t.surface, borderWidth: 1 },
-          emphasis: { focus: 'series' },
-          blur: { lineStyle: { opacity: 0.1 }, itemStyle: { opacity: 0.15 } },
-          labelLayout: { hideOverlap: true },
-          data: ordered.map(item),
-        });
-        if (loose.length)
-          series.push({
-            type: 'scatter',
-            name: r.name,
-            symbol: labSymbol(r.g),
-            symbolSize: 9,
-            z: 3,
-            cursor: 'pointer',
-            itemStyle: { color: t.lab[r.g], borderColor: t.surface, borderWidth: 1 },
-            emphasis: { focus: 'series' },
-            labelLayout: { hideOverlap: true },
-            data: loose.map(item),
-          });
+        const common = { name: r.name, symbol: labSymbol(r.g), symbolSize: 8, z: 3, cursor: 'pointer', itemStyle: { color: t.lab[r.g] }, emphasis: { focus: 'series' }, labelLayout: { hideOverlap: true } };
+        series.push({ ...common, type: 'line', lineStyle: { color: t.lab[r.g], width: 2 }, blur: { lineStyle: { opacity: 0.1 }, itemStyle: { opacity: 0.15 } }, data: ordered.map(item) });
+        if (loose.length) series.push({ ...common, type: 'scatter', data: loose.map(item) });
       }
       return {
-        grid: { left: 44, right: 20, top: 20, bottom: 58 },
-        tooltip: {
-          trigger: 'item',
-          formatter: (prm: any) => {
-            const p: EffortPoint | undefined = prm.data?.p;
-            if (!p) return '';
-            const rows: [string, string][] = [
-              ['Effort', p.effort],
-              ['Score', `${p.score.toFixed(1)}%`],
-            ];
-            if (p.costUsd != null) rows.push(['Cost / task', fmtUsdShort(p.costUsd)]);
-            if (p.tokens != null) rows.push(['Output tokens', fmtTokens(p.tokens)]);
-            return tipHead(t, prm.data.g, prm.data.name, LAB_META[prm.data.g as LabGroup].label) + tipRows(t, rows) + (p.modelId ? tipHint(t, 'Click for model details') : '');
-          },
-        },
-        legend: { type: 'scroll', bottom: 0, left: 8, right: 8, data: chosen.map(({ r }) => ({ name: r.name, icon: labSymbol(r.g) })), pageIconColor: t.text2, pageIconInactiveColor: t.text3, pageTextStyle: { color: t.text3 } },
-        xAxis: { type: 'log', name: xMetric === 'cost' ? 'cost per task (log)' : 'output tokens per task (log)', nameLocation: 'middle', nameGap: 26, axisLabel: { formatter: fmtX } },
-        yAxis: { type: 'value', name: 'score %', nameGap: 10, scale: true, max: (v: any) => Math.min(100, Math.ceil(v.max / 5) * 5 + 2) },
+        grid: { left: 44, right: 20, top: 20, bottom: 56 },
+        tooltip: { trigger: 'item', confine: true, formatter: tip },
+        legend,
+        xAxis: { type: 'log', axisLabel: { formatter: fmtX } },
+        yAxis: { type: 'value', scale: true, axisLine: { show: false }, axisLabel: { formatter: '{value}%' }, max: (v: { max: number }) => Math.min(100, Math.ceil(v.max / 5) * 5) },
         series,
       };
     },
-    [mode, chosen, levelAxis, spendLines, context, xOf, xMetric, fmtX],
+    [mode, chosen, levelAxis, spendLines, context, xOf, fmtX, narrow, bench, benchName],
   );
 
   const onEvents = useMemo(
@@ -319,107 +291,127 @@ export default function EffortPanel() {
   ]);
   const unnamedCount = useMemo(() => (byBench.get(bench) ? [...byBench.get(bench)!.values()].reduce((n, r) => n + r.pts.filter((p) => !isNamed(p.effort)).length, 0) : 0), [byBench, bench]);
 
+  const statText =
+    stat.a == null
+      ? mode === 'levels'
+        ? 'Pick models with two or more effort levels to measure the gain.'
+        : 'Needs models with three or more effort levels.'
+      : mode === 'levels'
+        ? `Median gain from the lowest to the highest effort: ${signed(stat.a)} points, across ${stat.n} models on ${benchName(bench)}.`
+        : `Median: ${signed(stat.a)} points per 10× more ${xMetric === 'cost' ? 'spend' : 'tokens'}, over ${stat.n} models with three or more levels.`;
+
   return (
-    <Panel
-      kicker="Effort vs tokens"
-      title={mode === 'levels' ? 'Does thinking harder pay off?' : 'What each extra point costs'}
-      actions={
-        <>
-          <Segmented<Mode>
-            label="View"
-            value={mode}
-            onChange={setMode}
-            options={[
-              { value: 'levels', label: 'By effort' },
-              { value: 'spend', label: 'vs spend' },
-            ]}
-          />
-          <ViewToggle value={view} onChange={setView} />
-        </>
-      }
-      footer={
-        mode === 'levels' ? (
+    <div className="flex flex-col gap-3">
+      <ChartFrame
+        view={view}
+        onViewChange={setView}
+        actions={
           <>
-            One line per model across named effort levels (none → promax); only models with ≥ 2 levels. Repeated runs at a level keep the best score.
-            {unnamedCount > 0 && ` ${unnamedCount} points use token budgets (e.g. 32K) or unknown effort and appear only in “vs spend”.`}
-          </>
-        ) : (
-          <>Each model's effort levels are joined in effort order (thinking budgets after named levels); unconnected marks have unknown effort. Faint marks are models outside your selection. Log x axis: flattening lines mean diminishing returns.</>
-        )
-      }
-    >
-      <FilterRow pills={pills} onClearAll={clearLocal} count={chosen.length} total={eligible.length} noun="models plotted">
-        <SearchSelect label="Benchmark" value={bench} onChange={setBenchPick} options={benchOptions} />
+            <SegmentedControl<Mode>
+          label="View"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'levels', label: 'By effort level' },
+            { value: 'spend', label: 'Against spend' },
+          ]}
+        />
+        <BenchPicker label="Benchmark" value={bench} onChange={setBenchPick} options={benchOptions} />
         {mode === 'spend' && (
-          <Segmented<XMetric>
+          <SegmentedControl<XMetric>
+            size="sm"
             label="X axis"
             value={xMetric}
             onChange={setXMetric}
             options={[
-              { value: 'cost', label: 'USD / task' },
-              { value: 'tokens', label: 'Tokens', title: tokensAvailable ? 'Output tokens per task (DeepSWE, CursorBench)' : 'No token counts in the data' },
+              { value: 'cost', label: '$ per task' },
+              { value: 'tokens', label: 'Tokens', title: tokensAvailable ? 'Output tokens per task' : 'No token counts in the data' },
             ]}
           />
         )}
         <MultiSelect label="Models" options={options} value={selected} onChange={(v) => setPick((m) => ({ ...m, [selKey]: v }))} searchable width={320} />
         {effortOptions.length > 0 && <MultiSelect label="Effort" options={effortOptions} value={activeEfforts} onChange={setEfforts} width={260} />}
-      </FilterRow>
-
-      <div className="mb-3 grid grid-cols-2 gap-2">
-        {mode === 'levels' ? (
-          <Readout label="Median gain, lowest → highest effort" value={stat.a != null ? `${stat.a >= 0 ? '+' : ''}${stat.a.toFixed(1)} pts` : '—'} sub={stat.n ? `across ${stat.n} selected models on ${benchName(bench)}` : 'pick 2+ effort levels to measure the gain'} />
-        ) : (
-          <Readout label={`Points per 10× ${xMetric === 'cost' ? 'spend' : 'tokens'}`} value={stat.a != null ? `${stat.a >= 0 ? '+' : ''}${stat.a.toFixed(1)} pts` : '—'} sub={stat.n ? `median slope over ${stat.n} models (≥ 3 levels)` : 'needs models with ≥ 3 effort levels'} />
-        )}
-        <Readout
-          label="Models shown"
-          value={`${chosen.length} / ${eligible.length}`}
-          sub={ownPick.length ? 'your pick (clear it to reset)' : defaultKeys === topKeys ? `top ${TOP_N} by best score · pick in “Models”` : 'globally picked models'}
-        />
-      </div>
-
-      {!benches.length ? (
-        <EmptyState title={mode === 'levels' ? 'No multi-level effort data yet' : `No ${xMetric === 'cost' ? 'cost' : 'token'} data yet`}>Run `npm run refresh` to pull Epoch effort sweeps.</EmptyState>
-      ) : !chosen.length ? (
-        <EmptyState title="Nothing to plot">
-          {eligible.length ? 'Pick at least one model.' : 'No model in the current filters has enough effort levels on this benchmark.'}
-          <div className="flex flex-wrap justify-center gap-2">
-            {(activeEfforts.length > 0 || ownPick.length > 0) && <ClearFiltersButton onClick={clearLocal}>Clear panel filters</ClearFiltersButton>}
-            <ClearFiltersButton onClick={clearAll}>Clear global filters</ClearFiltersButton>
+          </>
+        }
+        table={() =>
+          mode === 'levels' ? (
+            <DataTableNE
+              caption="Score by effort level"
+              rows={chosen}
+              rowKey={(x) => x.r.key}
+              dense
+              columns={[
+                { key: 'm', label: 'Model', rowHeader: true, sort: (x) => x.r.name, render: (x) => <LabMark group={x.r.g} label={x.r.name} /> },
+                ...levelAxis.map((e) => ({
+                  key: e,
+                  label: e,
+                  numeric: true,
+                  sort: (x: (typeof chosen)[number]) => x.levels.get(e) ?? null,
+                  render: (x: (typeof chosen)[number]) => (x.levels.has(e) ? `${x.levels.get(e)!.toFixed(1)}` : '—'),
+                })),
+              ]}
+              minWidth={560}
+            />
+          ) : (
+            <DataTableNE
+              caption="Score against spend"
+              rows={spendLines.flatMap(({ r, ordered, loose }) => [...ordered, ...loose].map((p, i) => ({ r, p, i })))}
+              rowKey={(x) => `${x.r.key}|${x.p.effort}|${x.i}`}
+              dense
+              searchable
+              columns={[
+                { key: 'm', label: 'Model', rowHeader: true, sort: (x) => x.r.name, render: (x) => <LabMark group={x.r.g} label={x.r.name} /> },
+                { key: 'e', label: 'Effort', sort: (x) => effortRank(x.p.effort), text: (x) => x.p.effort, render: (x) => x.p.effort },
+                { key: 'c', label: '$ per task', numeric: true, sort: (x) => x.p.costUsd, render: (x) => (x.p.costUsd != null ? fmtUsdShort(x.p.costUsd) : '—') },
+                { key: 't', label: 'Tokens', numeric: true, sort: (x) => x.p.tokens, render: (x) => (x.p.tokens != null ? fmtTokens(x.p.tokens) : '—') },
+                { key: 's', label: 'Score', numeric: true, sort: (x) => x.p.score, render: (x) => `${x.p.score.toFixed(1)}%` },
+              ]}
+              minWidth={600}
+            />
+          )
+        }
+        source={
+          <>
+            Epoch AI effort sweeps (CC-BY).{' '}
+            {mode === 'levels'
+              ? `Models with two or more named effort levels; repeated runs keep the best score.${unnamedCount ? ` ${unnamedCount} runs with token budgets appear only against spend.` : ''}`
+              : 'Log x axis: flattening lines mean diminishing returns. Faint marks are models outside the selection.'}
+          </>
+        }
+        sourceHref={sourcesHref({ host: 'epoch.ai' })}
+      >
+        {pills.length > 0 && (
+          <div className="mb-3">
+            <ActiveFilters pills={pills} onClearAll={clearLocal} count={chosen.length} total={eligible.length} noun="models plotted" />
           </div>
-        </EmptyState>
-      ) : view === 'chart' ? (
-        <Chart option={option} height={360} onEvents={onEvents} ariaLabel={mode === 'levels' ? `Score by effort level on ${benchName(bench)}` : `Score versus ${xMetric} on ${benchName(bench)}`} />
-      ) : mode === 'levels' ? (
-        <DataTable
-          caption="Score by effort level"
-          rows={chosen}
-          rowKey={(x) => x.r.key}
-          columns={[
-            { key: 'm', label: 'Model', sort: (x) => x.r.name, render: (x) => <LabCell g={x.r.g}>{x.r.name}</LabCell> },
-            ...levelAxis.map((e) => ({
-              key: e,
-              label: e,
-              align: 'right' as const,
-              sort: (x: (typeof chosen)[number]) => x.levels.get(e) ?? null,
-              render: (x: (typeof chosen)[number]) => (x.levels.has(e) ? `${x.levels.get(e)!.toFixed(1)}` : '—'),
-            })),
-          ]}
-        />
-      ) : (
-        <DataTable
-          caption="Score versus spend"
-          rows={spendLines.flatMap(({ r, ordered, loose }) => [...ordered, ...loose].map((p) => ({ r, p })))}
-          rowKey={(x, i) => `${x.r.key}|${x.p.effort}|${i}`}
-          columns={[
-            { key: 'm', label: 'Model', sort: (x) => x.r.name, render: (x) => <LabCell g={x.r.g}>{x.r.name}</LabCell> },
-            { key: 'e', label: 'Effort', sort: (x) => effortRank(x.p.effort), text: (x) => x.p.effort, render: (x) => x.p.effort },
-            { key: 'c', label: 'Cost / task', align: 'right', sort: (x) => x.p.costUsd, render: (x) => (x.p.costUsd != null ? fmtUsdShort(x.p.costUsd) : '—') },
-            { key: 't', label: 'Tokens', align: 'right', sort: (x) => x.p.tokens, render: (x) => (x.p.tokens != null ? fmtTokens(x.p.tokens) : '—') },
-            { key: 's', label: 'Score', align: 'right', sort: (x) => x.p.score, render: (x) => `${x.p.score.toFixed(1)}%` },
-          ]}
-        />
-      )}
-    </Panel>
+        )}
+        {!benches.length ? (
+          <EmptyState title={mode === 'levels' ? 'No multi-level effort data yet' : `No ${xMetric === 'cost' ? 'cost' : 'token'} data yet`}>Run npm run refresh to pull Epoch’s effort sweeps.</EmptyState>
+        ) : !chosen.length ? (
+          <EmptyState
+            title="Nothing to plot"
+            action={
+              <div className="flex flex-wrap justify-center gap-2">
+                {(activeEfforts.length > 0 || ownPick.length > 0) && (
+                  <Button size="sm" onClick={clearLocal}>
+                    Clear these picks
+                  </Button>
+                )}
+                <Button size="sm" onClick={clearAll}>
+                  Clear filters
+                </Button>
+              </div>
+            }
+          >
+            {eligible.length ? 'Pick at least one model.' : 'No model in the current filters has enough effort levels on this benchmark.'}
+          </EmptyState>
+        ) : (
+          <Chart option={option} height={narrow ? 320 : 380} onEvents={onEvents} ariaLabel={mode === 'levels' ? `Score by effort level on ${benchName(bench)}` : `Score against ${xMetric} on ${benchName(bench)}`} />
+        )}
+      </ChartFrame>
+      <p className="t-body m-0 text-ink-2" aria-live="polite">
+        {statText} {ownPick.length ? '' : defaultKeys === topKeys ? `Showing the top ${TOP_N} by best score; pick others in Models.` : 'Showing the models picked in Filters.'}
+      </p>
+    </div>
   );
 }

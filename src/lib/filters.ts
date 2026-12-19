@@ -122,3 +122,36 @@ export function monthGrid(year: number, month: number): (string | null)[] {
   while (cells.length % 7) cells.push(null);
   return cells;
 }
+
+// ── Table sort + search (DataTableNE, charts tables) ───────────────────────
+export type SortDir = 'asc' | 'desc';
+export type SortValue = string | number | null | undefined;
+export interface SortState {
+  key: string;
+  dir: SortDir;
+}
+
+const isBlank = (v: SortValue) => v == null || v === '' || (typeof v === 'number' && Number.isNaN(v));
+
+/** Stable sort; blanks always sink to the bottom whatever the direction; strings compare naturally ("GPT-5" < "GPT-10"). */
+export function sortRows<T>(rows: readonly T[], get: (r: T) => SortValue, dir: SortDir): T[] {
+  const d = dir === 'asc' ? 1 : -1;
+  return rows
+    .map((r, i) => ({ r, i, v: get(r) }))
+    .sort((a, b) => {
+      const na = isBlank(a.v);
+      const nb = isBlank(b.v);
+      if (na || nb) return na && nb ? a.i - b.i : na ? 1 : -1;
+      const c = typeof a.v === 'number' && typeof b.v === 'number' ? a.v - b.v : String(a.v).localeCompare(String(b.v), undefined, { numeric: true, sensitivity: 'base' });
+      return c * d || a.i - b.i;
+    })
+    .map((x) => x.r);
+}
+
+/** Click cycle for a header: same column flips; a new column starts ascending for text, descending for numbers. */
+export function nextSort(cur: SortState | null, key: string, sample: SortValue): SortState {
+  if (cur?.key === key) return { key, dir: cur.dir === 'asc' ? 'desc' : 'asc' };
+  return { key, dir: typeof sample === 'string' ? 'asc' : 'desc' };
+}
+
+export const searchRows = <T>(rows: readonly T[], hay: (r: T) => string, q: string): T[] => (q.trim() ? rows.filter((r) => textMatch(hay(r), q)) : [...rows]);

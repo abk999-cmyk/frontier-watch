@@ -1,56 +1,25 @@
-import { useSyncExternalStore } from 'react';
 import type { LabGroup } from '../../shared/types.ts';
 
-export type Theme = 'dark' | 'light';
-const KEY = 'fw-theme';
-const listeners = new Set<() => void>();
+export { setTheme, useTheme, type Theme } from './theme.ts';
+import { useTheme, type Theme } from './theme.ts';
 
-function readStored(): Theme {
-  try {
-    const v = localStorage.getItem(KEY);
-    if (v === 'light' || v === 'dark') return v;
-  } catch {
-    /* storage unavailable */
-  }
-  return 'dark';
-}
-
-let current: Theme = typeof document !== 'undefined' ? readStored() : 'dark';
-if (typeof document !== 'undefined') document.documentElement.dataset.theme = current;
-
-export function setTheme(t: Theme) {
-  current = t;
-  document.documentElement.dataset.theme = t;
-  try {
-    localStorage.setItem(KEY, t);
-  } catch {
-    /* ignore */
-  }
-  listeners.forEach((l) => l());
-}
-
-export function useTheme(): Theme {
-  return useSyncExternalStore(
-    (cb) => (listeners.add(cb), () => listeners.delete(cb)),
-    () => current,
-    () => 'dark',
-  );
-}
-
+/**
+ * Resolved Night Edition colours for canvas/WebGL renderers (ECharts, three.js), which can't
+ * read CSS variables.
+ */
 export interface Tokens {
   theme: Theme;
-  bg: string;
+  ground: string;
   surface: string;
   surface2: string;
-  surface3: string;
   line: string;
   line2: string;
-  text: string;
-  text2: string;
-  text3: string;
-  accent: string;
-  glowA: string;
-  glowB: string;
+  lineSoft: string;
+  ink: string;
+  ink2: string;
+  ink3: string;
+  /** Lime: means "now" (the current frontier, today's marker) and nothing else. */
+  signal: string;
   grid: string;
   axis: string;
   good: string;
@@ -60,26 +29,30 @@ export interface Tokens {
   lab: Record<LabGroup, string>;
   font: string;
   mono: string;
+  /** Chart type sizes: ticks and axis names are Mono 12, tooltips and legends Small 13. */
+  size: { tick: number; label: number };
 }
 
-/** Resolve CSS custom properties into concrete colours for canvas/WebGL renderers. */
+/** Resolve CSS custom properties into concrete colours. */
 export function readTokens(theme: Theme): Tokens {
   const cs = getComputedStyle(document.documentElement);
   const v = (n: string) => cs.getPropertyValue(n).trim();
+  const ink = v('--ink');
+  const ink2 = v('--ink-2');
+  const ink3 = v('--ink-3');
+  const signal = v('--signal');
   return {
     theme,
-    bg: v('--bg'),
+    ground: v('--ground'),
     surface: v('--surface'),
     surface2: v('--surface-2'),
-    surface3: v('--surface-3'),
     line: v('--line'),
     line2: v('--line-2'),
-    text: v('--text'),
-    text2: v('--text-2'),
-    text3: v('--text-3'),
-    accent: v('--accent'),
-    glowA: v('--glow-a'),
-    glowB: v('--glow-b'),
+    lineSoft: v('--line-soft'),
+    ink,
+    ink2,
+    ink3,
+    signal,
     grid: v('--grid'),
     axis: v('--axis'),
     good: v('--good'),
@@ -96,6 +69,7 @@ export function readTokens(theme: Theme): Tokens {
     },
     font: "'Geist Variable', system-ui, sans-serif",
     mono: "'Geist Mono Variable', ui-monospace, monospace",
+    size: { tick: 12, label: 13 },
   };
 }
 

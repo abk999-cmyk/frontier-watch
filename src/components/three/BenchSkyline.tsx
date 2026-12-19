@@ -2,12 +2,27 @@ import { Html, OrbitControls, Text } from '@react-three/drei';
 import { Canvas, useThree, type ThreeEvent } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import type { Model } from '../../../shared/types.ts';
+import type { Benchmark, Model } from '../../../shared/types.ts';
 import { fmtBench } from '../../lib/format.ts';
 import { DPR, LOW_POWER } from '../../lib/perf.ts';
 import { useTokens } from '../../lib/tokens.ts';
 import { openModel } from '../../lib/ui-state.ts';
-import type { CellInfo, Column } from '../../tabs/bench/columns.ts';
+
+/** A benchmark column (structural, so callers can pass their own column type). */
+export interface SkylineColumn {
+  key: string;
+  group: string;
+  bench: Benchmark;
+  sub?: string;
+}
+/** One filled cell: value, 0..1 height within its column, and whether it set a new best. */
+export interface SkylineCell {
+  value: number;
+  shade: number;
+  sota: boolean;
+}
+
+const GROUP_NAME: Record<string, string> = { hle: 'HLE', swe: 'Software', agentic: 'Agentic', science: 'Science', math: 'Math', bio: 'Biology', index: 'Indices' };
 
 const GAP_X = 0.34;
 const GAP_Z = 0.5;
@@ -37,12 +52,12 @@ function CameraRig({ span }: { span: number }) {
  * "Benchmark skyline": one instanced bar per filled cell. x = models in release
  * order, z = benchmark columns, height = score relative to the column's range.
  */
-export default function BenchSkyline({ models, cols, cells, active = true }: { models: Model[]; cols: Column[]; cells: Map<string, CellInfo>; active?: boolean }) {
+export default function BenchSkyline({ models, cols, cells, active = true }: { models: Model[]; cols: SkylineColumn[]; cells: Map<string, SkylineCell>; active?: boolean }) {
   const t = useTokens();
   const mesh = useRef<THREE.InstancedMesh>(null);
   const [hover, setHover] = useState<number | null>(null);
   const bars = useMemo(() => {
-    const out: { m: Model; c: Column; cell: CellInfo; x: number; z: number; h: number }[] = [];
+    const out: { m: Model; c: SkylineColumn; cell: SkylineCell; x: number; z: number; h: number }[] = [];
     models.forEach((m, i) =>
       cols.forEach((c, j) => {
         const cell = cells.get(`${m.id}|${c.key}`);
@@ -83,7 +98,7 @@ export default function BenchSkyline({ models, cols, cells, active = true }: { m
       <CameraRig span={span} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[10, 18, 8]} intensity={1.3} />
-      <directionalLight position={[-12, 6, -10]} intensity={0.35} color={t.glowB} />
+      <directionalLight position={[-12, 6, -10]} intensity={0.35} color={t.ink2} />
       <instancedMesh
         ref={mesh}
         args={[undefined, undefined, CAPACITY]}
@@ -100,28 +115,28 @@ export default function BenchSkyline({ models, cols, cells, active = true }: { m
       {/* Group labels along z */}
       {cols.map((c, j) =>
         j === 0 || cols[j - 1].group !== c.group ? (
-          <Text key={c.key} position={[(-models.length / 2) * GAP_X - 0.6, 0.02, (j - cols.length / 2) * GAP_Z]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.28} color={t.text3} anchorX="right">
-            {c.group.toUpperCase()}
+          <Text key={c.key} position={[(-models.length / 2) * GAP_X - 0.6, 0.02, (j - cols.length / 2) * GAP_Z]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.28} color={t.ink3} anchorX="right">
+            {GROUP_NAME[c.group] ?? c.group}
           </Text>
         ) : null,
       )}
       {/* Year ticks along x */}
       {models.map((m, i) =>
         i === 0 || models[i - 1].released.slice(0, 4) !== m.released.slice(0, 4) ? (
-          <Text key={m.id} position={[(i - models.length / 2) * GAP_X, 0.02, (cols.length / 2) * GAP_Z + 0.6]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.34} color={t.text2} anchorX="left">
+          <Text key={m.id} position={[(i - models.length / 2) * GAP_X, 0.02, (cols.length / 2) * GAP_Z + 0.6]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.34} color={t.ink2} anchorX="left">
             {m.released.slice(0, 4)}
           </Text>
         ) : null,
       )}
       {hb && (
         <Html position={[hb.x, hb.h + 0.35, hb.z]} center style={{ pointerEvents: 'none' }}>
-          <div className="whitespace-nowrap rounded-lg border border-line-2 bg-surface-2/95 px-2.5 py-1.5 text-[12px] shadow-xl backdrop-blur">
-            <div className="font-medium text-ink">{hb.m.name}</div>
+          <div className="whitespace-nowrap rounded-[8px] border border-line-2 bg-surface-2 px-3.5 py-3 t-small">
+            <div className="font-semibold text-ink">{hb.m.name}</div>
             <div className="text-ink-2">
               {hb.c.bench.name}
-              {hb.c.sub ? ` (${hb.c.sub})` : ''}: <span className="font-mono text-ink">{fmtBench(hb.cell.value, hb.c.bench)}</span>
-              {hb.cell.sota ? ' ★' : ''}
+              {hb.c.sub ? ` (${hb.c.sub})` : ''} <span className="font-semibold text-ink">{fmtBench(hb.cell.value, hb.c.bench)}</span>
             </div>
+            <div className="text-ink-3">{hb.cell.sota ? 'New best on release · ' : ''}click for details</div>
           </div>
         </Html>
       )}

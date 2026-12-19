@@ -1,6 +1,7 @@
-// Pure data shaping for the Spending, LEV and Breakthroughs panels (no React).
-// Everything here reads charts.json exactly as scripts/build-data.ts writes it and
-// guards every optional field; nothing here invents a value.
+// Pure data shaping for the Spending, LEV and Science panels (no React).
+// Everything here reads charts.json (capex, commitments, LEV, survival) or breakthroughs.json
+// exactly as scripts/build-data.ts writes them and guards every optional field; nothing here
+// invents a value.
 
 import { toTime, yearFrac } from '../../lib/format.ts';
 
@@ -22,16 +23,6 @@ export const isoDay = (v: unknown): string | null => {
 };
 export const arr = <T = any>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
 
-/** FNV-1a → [0, 1). Deterministic per id, so jitter never moves between renders. */
-export function hash01(s: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0) / 2 ** 32;
-}
-
 // ── quarters ────────────────────────────────────────────────────────────────
 /** Quarter index: year*4 + (q-1). */
 export const qIndex = (q: string): number => {
@@ -41,11 +32,6 @@ export const qIndex = (q: string): number => {
 export const qYear = (i: number) => Math.floor(i / 4);
 export const qKey = (i: number) => `${qYear(i)}-Q${(i % 4) + 1}`;
 export const qLabel = (i: number) => `Q${(i % 4) + 1} '${String(qYear(i)).slice(2)}`;
-export const qStart = (i: number) => Date.UTC(qYear(i), (i % 4) * 3, 1);
-export const qOfDate = (d: string) => {
-  const [y, m] = d.split('-').map(Number);
-  return y * 4 + Math.floor((m - 1) / 3);
-};
 
 // ── capex ───────────────────────────────────────────────────────────────────
 export const CAPEX_COMPANIES = ['Microsoft', 'Alphabet', 'Amazon', 'Meta', 'Oracle'] as const;
@@ -708,66 +694,6 @@ export function parseLev(raw: any): LevModel | null {
     recordSlopes,
     lifeExpectancyUrls: collectUrls(raw.lifeExpectancyData),
   };
-}
-
-/** Life-expectancy bundle written by the OWID fetcher (charts.json → lifeExpectancy). */
-export interface LifeExpectancy {
-  /** record (best-practice) female period e0, with the holder */
-  record: Map<number, { v: number; holder: string }>;
-  /** country → year → remaining life expectancy at 0 / 65 / 80 */
-  remaining: Map<string, Map<number, { e0: number | null; e65: number | null; e80: number | null }>>;
-  sources: Record<string, string>;
-  fetchedAt: string | null;
-}
-
-export function parseLifeExpectancy(raw: any): LifeExpectancy | null {
-  if (!raw || typeof raw !== 'object') return null;
-  const record = new Map<number, { v: number; holder: string }>();
-  for (const r of arr<any>(raw.record)) {
-    const y = num(r?.year);
-    const v = num(r?.value ?? r?.e0);
-    if (y != null && v != null) record.set(y, { v, holder: String(r.country ?? r.entity ?? '') });
-  }
-  const remaining: LifeExpectancy['remaining'] = new Map();
-  if (raw.remaining && typeof raw.remaining === 'object')
-    for (const [c, rows] of Object.entries<any>(raw.remaining)) {
-      const m = new Map<number, { e0: number | null; e65: number | null; e80: number | null }>();
-      for (const r of arr<any>(rows)) {
-        const y = num(r?.year);
-        if (y != null) m.set(y, { e0: num(r.e0), e65: num(r.e65), e80: num(r.e80) });
-      }
-      if (m.size) remaining.set(c, m);
-    }
-  if (!record.size && !remaining.size) return null;
-  const sources: Record<string, string> = {};
-  if (raw.sources && typeof raw.sources === 'object') for (const [k, v] of Object.entries(raw.sources)) if (typeof v === 'string') sources[k] = v;
-  return { record, remaining, sources, fetchedAt: str(raw.fetchedAt) };
-}
-
-/** Years of life expectancy gained per calendar year, 5-year rolling mean = (LE[y] − LE[y−5]) / 5. */
-export function gainRate(series: Map<number, number>, window = 5): [number, number][] {
-  const out: [number, number][] = [];
-  for (const y of [...series.keys()].sort((a, b) => a - b)) {
-    const a = series.get(y - window);
-    if (a == null) continue;
-    out.push([y, (series.get(y)! - a) / window]);
-  }
-  return out;
-}
-
-/** Ordinary least-squares slope of y on x. */
-export function olsSlope(pts: [number, number][]): number | null {
-  const n = pts.length;
-  if (n < 2) return null;
-  const mx = pts.reduce((s, p) => s + p[0], 0) / n;
-  const my = pts.reduce((s, p) => s + p[1], 0) / n;
-  let sxy = 0;
-  let sxx = 0;
-  for (const [x, y] of pts) {
-    sxy += (x - mx) * (y - my);
-    sxx += (x - mx) ** 2;
-  }
-  return sxx ? sxy / sxx : null;
 }
 
 // ── survival curves ─────────────────────────────────────────────────────────

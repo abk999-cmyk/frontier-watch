@@ -7,9 +7,14 @@ export const monthYear = (d: string) => {
   const [y, m] = d.split('-');
   return `${MON[Number(m) - 1]} ${y}`;
 };
-export const shortDate = (d: string) => {
+/** Night Edition date style (the mockups): "18 Dec 2026", "18 Dec", "Dec 2026". */
+export const dayMonthYear = (d: string) => {
   const [y, m, day] = d.split('-');
-  return `${MON[Number(m) - 1]} ${Number(day)}, ${y}`;
+  return `${Number(day)} ${MON[Number(m) - 1]} ${y}`;
+};
+export const dayMonth = (d: string) => {
+  const [, m, day] = d.split('-');
+  return `${Number(day)} ${MON[Number(m) - 1]}`;
 };
 export const yearFrac = (d: string | number) => {
   const t = typeof d === 'number' ? d : toTime(d);
@@ -67,3 +72,20 @@ export function fmtFlop(f: number): string {
 }
 
 export const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+
+/**
+ * Round half away from zero to one decimal, on the number's decimal digits: 178.85 → 178.9.
+ * (`toFixed(1)` gives 178.8, because 178.85 is stored as 178.8499…, and `Math.round(x * 10) / 10`
+ * is right or wrong depending on the float.) Every one-decimal figure that appears in more than
+ * one place (ECI and its interval, doubling times) goes through this, so they always agree.
+ */
+export function round1(n: number): number {
+  if (!Number.isFinite(n)) return n;
+  const a = Math.abs(n);
+  const s = String(a);
+  const r = s.includes('e') ? Math.round(a * 10) / 10 : Number(`${Math.round(Number(`${s}e1`))}e-1`);
+  return n < 0 ? -r : r;
+}
+
+/** `round1` as text with one decimal: 178.85 → "178.9", 172 → "172.0". */
+export const fixed1 = (n: number) => round1(n).toFixed(1);

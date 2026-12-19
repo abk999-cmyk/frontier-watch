@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, addMonths, countBy, highlightParts, inRange, matchAny, matchDate, monthGrid, summarizeDate, textMatch } from './filters.ts';
+import { addDays, addMonths, countBy, highlightParts, inRange, matchAny, matchDate, monthGrid, nextSort, searchRows, sortRows, summarizeDate, textMatch } from './filters.ts';
 
 describe('matchDate', () => {
   it('handles every mode inclusively', () => {
@@ -52,5 +52,31 @@ describe('calendar helpers', () => {
     expect(addMonths('2026-01-15', -1)).toBe('2025-12-01');
     expect(addMonths('2026-11-01', 3)).toBe('2027-02-01');
     expect(addDays('2026-02-28', 1)).toBe('2026-03-01');
+  });
+});
+
+describe('sortRows', () => {
+  const rows = [{ v: 3 }, { v: null }, { v: 10 }, { v: 1 }, { v: undefined }];
+  it('sorts numbers both ways with blanks always last', () => {
+    expect(sortRows(rows, (r) => r.v, 'asc').map((r) => r.v)).toEqual([1, 3, 10, null, undefined]);
+    expect(sortRows(rows, (r) => r.v, 'desc').map((r) => r.v)).toEqual([10, 3, 1, null, undefined]);
+  });
+  it('sorts strings naturally and stays stable on ties', () => {
+    const names = [{ n: 'GPT-10', i: 0 }, { n: 'gpt-5', i: 1 }, { n: 'Claude', i: 2 }, { n: 'claude', i: 3 }];
+    expect(sortRows(names, (r) => r.n, 'asc').map((r) => r.i)).toEqual([2, 3, 1, 0]);
+  });
+  it('does not mutate its input', () => {
+    const copy = [...rows];
+    sortRows(rows, (r) => r.v, 'asc');
+    expect(rows).toEqual(copy);
+  });
+  it('cycles header clicks: text starts ascending, numbers descending, same column flips', () => {
+    expect(nextSort(null, 'name', 'a')).toEqual({ key: 'name', dir: 'asc' });
+    expect(nextSort(null, 'score', 4)).toEqual({ key: 'score', dir: 'desc' });
+    expect(nextSort({ key: 'score', dir: 'desc' }, 'score', 4)).toEqual({ key: 'score', dir: 'asc' });
+  });
+  it('searches every token across the haystack', () => {
+    expect(searchRows(['GPT-5 openai', 'Claude anthropic'], (r) => r, 'open gpt')).toEqual(['GPT-5 openai']);
+    expect(searchRows(['a', 'b'], (r) => r, '  ')).toEqual(['a', 'b']);
   });
 });

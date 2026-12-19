@@ -138,7 +138,21 @@ export function usesCap(items: Item[]): number {
   return Math.max(10, Math.min(50, p95));
 }
 
-// ── Deep links: #references?q=…&section=…&kind=…&host=…&file=…&origin=… ──
+// ── Deep links: #sources?q=…&section=…&kind=…&host=…&file=…&origin=… ──
+/** Section ids from the site's nav (sourcesHref({ section: 'forecasts' })) map onto the index's sections. */
+const SECTION_ALIASES: Record<string, Section[]> = {
+  now: ['Countdown'],
+  log: ['Countdown'],
+  models: ['Benchmarks', 'Registry'],
+  trends: ['Charts Lab'],
+  forecasts: ['Timelines'],
+};
+/** A `section` param value as index sections: an exact name ("Charts Lab"), any casing, or a nav id ("trends"). */
+export function sectionsFor(v: string): Section[] {
+  const exact = SECTIONS.find((s) => s.toLowerCase() === v.trim().toLowerCase());
+  return exact ? [exact] : (SECTION_ALIASES[v.trim().toLowerCase()] ?? []);
+}
+
 const LIST_KEYS = { section: 'sections', kind: 'kinds', host: 'hosts', file: 'files', origin: 'origins' } as const;
 
 export function fromQuery(qs: string): RefFilter {
@@ -146,7 +160,7 @@ export function fromQuery(qs: string): RefFilter {
   const f: RefFilter = { ...EMPTY_FILTER, q: p.get('q') ?? '' };
   for (const [param, key] of Object.entries(LIST_KEYS)) {
     const vals = p.getAll(param).flatMap((v) => v.split(',')).filter(Boolean);
-    if (key === 'sections') f.sections = vals.filter((v): v is Section => (SECTIONS as readonly string[]).includes(v));
+    if (key === 'sections') f.sections = [...new Set(vals.flatMap(sectionsFor))];
     else if (key === 'kinds') f.kinds = vals.filter((v): v is Kind => (KINDS as readonly string[]).includes(v));
     else if (key === 'origins') f.origins = vals.filter((v): v is Origin => v === 'fetched' || v === 'curated');
     else f[key] = vals;

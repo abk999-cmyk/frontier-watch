@@ -17,8 +17,9 @@ import {
   ScalingVectorZ, ScoreZ, ScoresFileZ, type BenchmarkEntry, type ModelEntry,
 } from './lib/schemas.ts';
 import type {
-  AlanData, Benchmark, CoreData, EciPoint, EffortPoint, LabGroup, MetrPoint, Model, ScoreRecord, TrendsData,
+  AlanData, Benchmark, BreakthroughRow, BreakthroughsData, CoreData, EciPoint, EffortPoint, LabGroup, MetrPoint, Model, ScoreRecord, SummaryData, TrendsData,
 } from '../shared/types.ts';
+import { buildLeaderboard, buildOverview } from './lib/first-paint.ts';
 
 const strict = process.argv.includes('--strict');
 const issues: { file: string; where: string; message: string }[] = [];
@@ -393,40 +394,46 @@ writeJson(path.join(OUT, 'core.json'), core);
 writeJson(path.join(OUT, 'scores.json'), { records });
 writeJson(path.join(OUT, 'trends.json'), { eci, metr, effort, frontierByBenchmark } satisfies TrendsData);
 if (alan) writeJson(path.join(OUT, 'alan.json'), alan);
-writeJson(path.join(OUT, 'charts.json'), { breakthroughs, capex, commitments, lev, survival, lifeExpectancy, inferenceCost });
+writeJson(path.join(OUT, 'charts.json'), { capex, commitments, lev, survival, lifeExpectancy, inferenceCost });
+// Breakthroughs get their own lean file: Log reads it on first paint (with alan.json) and Trends ›
+// Science reads it alone, so neither pulls the rest of charts.json.
+{
+  const pick = <K extends keyof BreakthroughRow>(row: BreakthroughRow, k: K, v: BreakthroughRow[K] | null | undefined) => {
+    if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) row[k] = v;
+  };
+  const rows = breakthroughs.map((b) => {
+    const row: BreakthroughRow = { id: b.id, date: b.date, title: b.title, domain: b.domain, significance: b.significance, verification: b.verification, url: b.url };
+    const dp = (b as { datePrecision?: unknown }).datePrecision;
+    pick(row, 'datePrecision', dp === 'day' || dp === 'month' || dp === 'year' ? dp : undefined);
+    pick(row, 'field', b.field);
+    pick(row, 'system', b.system);
+    pick(row, 'model', b.model);
+    pick(row, 'modelId', b.modelId);
+    pick(row, 'org', b.org);
+    pick(row, 'autonomy', b.autonomy);
+    pick(row, 'problem', b.problem);
+    pick(row, 'tags', b.tags);
+    pick(row, 'alanRef', b.alanRef);
+    pick(row, 'summary', b.summary);
+    return row;
+  });
+  writeJson(path.join(OUT, 'breakthroughs.json'), { generatedAt, breakthroughs: rows } satisfies BreakthroughsData);
+}
 writeJson(path.join(OUT, 'timelines.json'), { ai2027, proxies, updates, ai2040 });
 
-// Tiny headline bundle for the header ticker: every page shows it, so it must not pull the
-// big bundles (scores/trends/alan) just to render a strip of numbers.
+// First-paint bundles (scripts/lib/first-paint.ts). The shell reads only summary.json; Now reads
+// overview.json and the Models leaderboard reads leaderboard.json, so neither page has to pull
+// the big bundles (scores/trends/alan/timelines) for its first paint.
 {
-  const byId = new Map(models.map((m) => [m.id, m]));
-  const best = (b: string, indep: boolean) => records.filter((r) => r.b === b && (!indep || r.prov === 'independent')).sort((x, y) => y.v - x.v)[0];
-  const ticker: { k: string; v: string; s?: string; date?: string }[] = [];
-  if (alan) {
-    ticker.push({ k: 'AGI countdown', v: `${alan.agi.value}%`, s: 'Alan D. Thompson', date: alan.agi.lastUpdate });
-    const ach = alan.asi.items.filter((i) => i.status === 'achieved').length;
-    const par = alan.asi.items.filter((i) => i.status === 'partial').length;
-    ticker.push({ k: 'ASI checklist', v: `${ach}/50 achieved`, s: `${par} partial` });
-  }
-  const topEci = [...eci].sort((a, b) => b.eci - a.eci)[0];
-  if (topEci) ticker.push({ k: 'Frontier ECI', v: topEci.eci.toFixed(1), s: topEci.name });
-  const topMetr = [...metr].sort((a, b) => b.p50 - a.p50)[0];
-  if (topMetr) {
-    const h = topMetr.p50 / 60;
-    ticker.push({ k: 'METR 50% horizon', v: h >= 1 ? `${h < 10 ? h.toFixed(1) : Math.round(h)}h` : `${Math.round(topMetr.p50)}m`, s: topMetr.name });
-  }
-  for (const [b, label, indep] of [
-    ['hle', 'HLE · independent', true],
-    ['frontiermath-t4-v2', 'FrontierMath T4 · Epoch', true],
-    ['arc-agi-2', 'ARC-AGI-2', true],
-    ['swe-bench-pro-public', 'SWE-bench Pro', false],
-  ] as const) {
-    const r = best(b, indep);
-    if (r) ticker.push({ k: label, v: `${r.v.toFixed(1)}%`, s: byId.get(r.m)?.name });
-  }
-  const latest = [...models].filter((m) => m.status !== 'announced').sort((a, b) => b.released.localeCompare(a.released))[0];
-  if (latest) ticker.push({ k: 'Latest frontier release', v: latest.name, date: latest.released });
-  writeJson(path.join(OUT, 'summary.json'), { generatedAt, ticker });
+  // The data's calendar day where it was built (the refresh runs locally), not the UTC day.
+  const asOf = new Date().toLocaleDateString('en-CA');
+  writeJson(path.join(OUT, 'summary.json'), { generatedAt, asOf } satisfies SummaryData);
+  const overview = buildOverview({ generatedAt, asOf, models, eci, metr, alan, breakthroughs, proxies, updates, lev });
+  writeJson(path.join(OUT, 'overview.json'), overview);
+  const leaderboard = buildLeaderboard(generatedAt, models, benchmarks, records, (where, msg) => warn('leaderboard', where, msg));
+  writeJson(path.join(OUT, 'leaderboard.json'), leaderboard);
+  const kb = (o: unknown) => (JSON.stringify(o).length / 1024).toFixed(1);
+  console.log(`overview.json ${kb(overview)} KB · leaderboard.json ${kb(leaderboard)} KB (${leaderboard.models.length} models × ${leaderboard.benchmarks.length} benchmarks)`);
 }
 
 // Coverage report: filled cells per benchmark / per model.

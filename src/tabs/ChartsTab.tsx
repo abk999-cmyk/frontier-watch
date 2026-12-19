@@ -1,111 +1,140 @@
-import { MotionConfig, motion } from 'motion/react';
-import { Suspense, useMemo, type ReactNode } from 'react';
-import { ErrorBoundary, Skeleton, Stat } from '../components/ui/misc.tsx';
-import { useTrends } from '../lib/data.ts';
-import { fitPoints, frontier } from '../lib/fit.ts';
-import { monthYear, yearFrac } from '../lib/format.ts';
-import BreakthroughsPanel from './charts/BreakthroughsPanel.tsx';
+import { Fragment, lazy, Suspense, useEffect, useRef } from 'react';
+import { Page, Tag } from '../components/ne/index.ts';
+import { ErrorBoundary } from '../components/ui/basic.tsx';
+import { load } from '../lib/data.ts';
+import { LOW_POWER } from '../lib/perf.ts';
 import CapabilityChart from './charts/CapabilityChart.tsx';
-import CapabilitySpacePanel from './charts/CapabilitySpacePanel.tsx';
-import { fmtHorizon } from './charts/common.tsx';
-import CostPanel from './charts/CostPanel.tsx';
-import EffortPanel from './charts/EffortPanel.tsx';
-import { optionRef } from './charts/filterModel.ts';
-import { ChartFiltersProvider, FilterBar, useModelScope } from './charts/filters.tsx';
-import LevPanel from './charts/LevPanel.tsx';
-import ProjectionPanel from './charts/ProjectionPanel.tsx';
-import SpendingPanel from './charts/SpendingPanel.tsx';
+import { ChartSkeleton } from './charts/common.tsx';
+import { ChartFiltersProvider } from './charts/filters.tsx';
+import { sectionHref, TREND_SECTIONS, useTrendsSection, type TrendsSectionId } from './charts/nav.ts';
 
-/** One grid cell: isolated failures, its own suspense, and a short entrance. */
-function Module({ span, label, h = 420, children }: { span: string; label: string; h?: number; children: ReactNode }) {
+// One chart per sub-section. Capability (the default) ships with this chunk, so opening Trends
+// is a single round trip (prefetched on hover); every other section is its own chunk.
+const SECTIONS: Record<TrendsSectionId, (() => React.JSX.Element) | React.LazyExoticComponent<() => React.JSX.Element>> = {
+  capability: CapabilityChart,
+  cost: lazy(() => import('./charts/CostPanel.tsx')),
+  spending: lazy(() => import('./charts/SpendingPanel.tsx')),
+  science: lazy(() => import('./charts/BreakthroughsPanel.tsx')),
+  longevity: lazy(() => import('./charts/LevPanel.tsx')),
+  explore: lazy(() => import('./charts/ExplorePanel.tsx')),
+};
+
+/** Sections that read charts.json (cost, capex, LEV). Science reads breakthroughs.json. */
+const NEEDS_CHARTS = new Set<TrendsSectionId>(['cost', 'spending', 'longevity']);
+
+/**
+ * Trends: "How fast is it moving?" A section index on the left (a jump menu on phones and
+ * tablets), then one chart per section. Sub-sections are hash routes (`#trends?s=cost`).
+ */
+export default function ChartsTab() {
+  const section = useTrendsSection();
+  const Section = SECTIONS[section];
+
+  // A new sub-section starts at the top (Back keeps the browser's own scroll restoration).
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+  }, [section]);
+
+  // After the first chart paints, warm the next likely needs during idle time.
+  useEffect(() => {
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const warm = () => {
+      if (!NEEDS_CHARTS.has(section)) void import('./charts/CostPanel.tsx');
+      // charts.json (cost, capex, LEV) is ~200 KB raw: prefetch it only on capable devices;
+      // phones fetch it when they open one of those sections.
+      if (!LOW_POWER) void load('charts').catch(() => {});
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = setTimeout(warm, 2500);
+    return () => clearTimeout(id);
+  }, [section]);
+
   return (
-    <motion.div className={`min-w-0 ${span}`} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -40px 0px' }} transition={{ duration: 0.28, ease: 'easeOut' }}>
-      <ErrorBoundary label={label}>
-        <Suspense fallback={<Skeleton h={h} />}>{children}</Suspense>
-      </ErrorBoundary>
-    </motion.div>
+    <Page>
+      <ChartFiltersProvider>
+        <div className="flex flex-wrap items-start gap-x-12 gap-y-6">
+          <SectionIndex current={section} />
+          <div className="min-w-0 flex-[999_1_640px]">
+            <ErrorBoundary key={section} label={TREND_SECTIONS.find((s) => s.id === section)!.label}>
+              <Suspense fallback={<SectionSkeleton />}>
+                <Section />
+              </Suspense>
+            </ErrorBoundary>
+          </div>
+        </div>
+      </ChartFiltersProvider>
+    </Page>
   );
 }
 
-/** Headline numbers for the current filters. */
-function HeroStats() {
-  const trends = useTrends();
-  const { keep, idx } = useModelScope();
-  const s = useMemo(() => {
-    const eci = trends.eci.filter((p) => keep({ ...p, g: p.labGroup }));
-    const metr = trends.metr.filter((p) => keep({ ...p, g: p.labGroup }));
-    const eciTop = frontier(eci, (p) => yearFrac(p.date), (p) => p.eci).at(-1);
-    const metrFront = frontier(metr, (p) => yearFrac(p.date), (p) => p.p50);
-    const recent = metrFront.filter((p) => p.date >= '2024-01-01').map((p) => ({ x: yearFrac(p.date), y: p.p50 }));
-    const fit = fitPoints(recent, 'exponential');
-    return {
-      eciTop,
-      metrTop: metrFront.at(-1),
-      doubling: fit && fit.kind === 'exponential' && fit.rate > 0 ? fit.doublingTime * 12 : null,
-      recentN: recent.length,
-      models: idx.options.filter((o) => keep(optionRef(o))).length,
-    };
-  }, [trends, keep, idx]);
+function SectionSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-      <Stat label="ECI frontier" value={s.eciTop ? s.eciTop.eci.toFixed(1) : '—'} sub={s.eciTop ? `${s.eciTop.name} · ${monthYear(s.eciTop.date)}` : 'no models in filter'} />
-      <Stat label="METR 50% horizon" value={s.metrTop ? fmtHorizon(s.metrTop.p50) : '—'} sub={s.metrTop ? `${s.metrTop.name} · ${monthYear(s.metrTop.date)}` : 'no models in filter'} />
-      <Stat label="Horizon doubling" value={s.doubling ? `${s.doubling.toFixed(1)} mo` : '—'} sub={s.doubling ? `exp. fit, ${s.recentN} frontier pts since 2024` : 'needs ≥ 3 frontier pts since 2024'} />
-      <Stat label="Models in view" value={s.models} sub="registry, Epoch and METR models in the filters" />
+    <div className="flex flex-col gap-6" aria-busy="true">
+      <div className="flex flex-col gap-2">
+        <div className="shimmer h-[34px] w-2/3 max-w-[420px] rounded-[8px] bg-surface sm:h-[42px]" />
+        <div className="shimmer h-6 w-full max-w-[640px] rounded-[8px] bg-surface" />
+      </div>
+      <div className="shimmer h-9 w-full max-w-[520px] rounded-[8px] bg-surface" />
+      <ChartSkeleton h={440} />
     </div>
   );
 }
 
-export default function ChartsTab() {
+/** Desktop (lg+): a sticky index on the left. Phones and tablets: a jump menu that scrolls sideways inside itself. */
+function SectionIndex({ current }: { current: TrendsSectionId }) {
+  // Keep the current chip in view in the phone jump menu (without scrolling the page).
+  const jump = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = jump.current;
+    const chip = nav?.querySelector<HTMLElement>('a[aria-current]');
+    if (nav && chip) nav.scrollLeft = Math.max(0, chip.offsetLeft - (nav.clientWidth - chip.offsetWidth) / 2);
+  }, [current]);
   return (
-    <MotionConfig reducedMotion="user">
-      <ChartFiltersProvider>
-        <div className="space-y-5">
-          <header className="space-y-5 pt-2">
-            <div>
-              <div className="kicker mb-2">Charts lab</div>
-              <h1 className="text-[30px] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[40px]">
-                Where the <span className="text-aurora">curves</span> are going
-              </h1>
-              <p className="mt-2 max-w-2xl text-[14px] text-ink-2">Capability, horizon, cost and effort trends from Epoch and METR data, with fits you can pull on. Every projection shows its uncertainty.</p>
-            </div>
-            <Suspense fallback={<Skeleton h={64} />}>
-              <HeroStats />
-            </Suspense>
-          </header>
-
-          <Suspense fallback={<Skeleton h={56} />}>
-            <FilterBar />
-          </Suspense>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <Module span="lg:col-span-12" label="Capability over time" h={560}>
-              <CapabilityChart />
-            </Module>
-            <Module span="lg:col-span-12" label="Capability space" h={640}>
-              <CapabilitySpacePanel />
-            </Module>
-            <Module span="lg:col-span-6" label="Cost to capability" h={620}>
-              <CostPanel />
-            </Module>
-            <Module span="lg:col-span-6" label="Effort vs tokens" h={620}>
-              <EffortPanel />
-            </Module>
-            <Module span="lg:col-span-12" label="Projection workbench" h={680}>
-              <ProjectionPanel />
-            </Module>
-            <Module span="lg:col-span-6" label="Spending">
-              <SpendingPanel />
-            </Module>
-            <Module span="lg:col-span-6" label="Longevity escape velocity">
-              <LevPanel />
-            </Module>
-            <Module span="lg:col-span-12" label="Breakthroughs">
-              <BreakthroughsPanel />
-            </Module>
-          </div>
+    <>
+      <nav aria-label="Trends sections" className="sticky top-[calc(var(--hdr,64px)+24px)] flex max-w-[220px] flex-[1_1_200px] flex-col gap-0.5 max-lg:hidden">
+        <span className="t-small px-3 pb-2 text-ink-3">Trends</span>
+        {TREND_SECTIONS.map((s) => {
+          const on = s.id === current;
+          return (
+            <Fragment key={s.id}>
+              {s.id === 'explore' && <span aria-hidden className="mx-3 my-2.5 h-px bg-line" />}
+              <a
+                href={sectionHref(s.id)}
+                aria-current={on ? 'page' : undefined}
+                className={`t-body flex items-center justify-between gap-2 rounded-[8px] px-3 py-2 transition-colors duration-150 ${on ? 'bg-surface-2 font-medium text-ink' : 'text-ink-2 hover:bg-[var(--hover)] hover:text-ink'}`}
+              >
+                {s.label}
+                {s.id === 'explore' && <Tag>on tap</Tag>}
+              </a>
+            </Fragment>
+          );
+        })}
+      </nav>
+      <nav ref={jump} aria-label="Trends sections" className="relative -mx-5 w-[calc(100%+40px)] overflow-x-auto px-5 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 lg:hidden [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none' }}>
+        <div className="flex w-max gap-2 pb-1">
+          {TREND_SECTIONS.map((s) => {
+            const on = s.id === current;
+            return (
+              <a
+                key={s.id}
+                href={sectionHref(s.id)}
+                aria-current={on ? 'page' : undefined}
+                className={`t-small inline-flex h-11 items-center whitespace-nowrap rounded-full border px-4 transition-colors duration-150 md:h-9 ${on ? 'border-ink font-medium text-ink' : 'border-line-2 text-ink-2 hover:text-ink'}`}
+              >
+                {s.short}
+              </a>
+            );
+          })}
         </div>
-      </ChartFiltersProvider>
-    </MotionConfig>
+      </nav>
+    </>
   );
 }

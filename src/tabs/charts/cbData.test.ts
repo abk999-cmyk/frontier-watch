@@ -2,13 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   buildCapexModel,
   cumulativeAtLeast,
-  gainRate,
-  hash01,
   impliedFromGuidance,
   latestPerForecaster,
   medianAge,
   modeSeries,
-  olsSlope,
   parseBreakthroughs,
   parseLev,
   parseSurvival,
@@ -95,15 +92,6 @@ describe('LEV', () => {
     expect(latestPerForecaster(lev.forecasts).map((f) => `${f.source} ${f.label}`)).toEqual(['K 2029–2035', 'A 2037', 'Metaculus 2053']);
   });
 
-  it('5-year gain rate and OLS slope', () => {
-    const s = new Map([2000, 2001, 2002, 2003, 2004, 2005, 2006].map((y) => [y, 80 + (y - 2000) * 0.25]));
-    expect(gainRate(s)).toEqual([
-      [2005, 0.25],
-      [2006, 0.25],
-    ]);
-    expect(olsSlope([...s])).toBeCloseTo(0.25);
-  });
-
   it('orders survival eras by year and finds the 50% crossing', () => {
     const eras = parseSurvival([
       { era: '2022', age: '0', survivingPct: '100' },
@@ -118,13 +106,23 @@ describe('LEV', () => {
 });
 
 describe('breakthroughs', () => {
-  it('jitter is deterministic and cumulative counts step per tier', () => {
-    expect(hash01('x')).toBe(hash01('x'));
+  it('cumulative counts step per tier', () => {
     const bs = parseBreakthroughs([
       { id: 'a', date: '2020-01-01', title: 'A', domain: 'math', significance: 1, verification: 'claimed', url: 'u' },
       { id: 'b', date: '2021-01-01', title: 'B', domain: 'science', significance: 4, verification: 'peer-reviewed', url: 'u' },
     ]);
     expect(cumulativeAtLeast(bs, 1, Date.UTC(2022, 0, 1)).map((p) => p[1])).toEqual([1, 2, 2]);
     expect(cumulativeAtLeast(bs, 4, Date.UTC(2022, 0, 1)).map((p) => p[1])).toEqual([1, 1]);
+  });
+  it('parses the optional fields', () => {
+    const items = parseBreakthroughs([
+      { id: 'a', date: '2020-11-30', title: 'AlphaFold 2', domain: 'science', significance: 5, verification: 'peer-reviewed', url: 'x' },
+      { id: 'b', date: '2023-12-14', title: 'FunSearch cap sets', domain: 'math', significance: 2, verification: 'peer-reviewed', url: 'x', tags: ['open-problem'], model: 'PaLM 2' },
+      { id: 'c', date: '2025-05-14', title: 'AlphaEvolve', domain: 'math', significance: 3, verification: 'claimed', url: 'x', problem: '4x4 complex matrix multiplication' },
+    ]);
+    expect(items[1].tags).toEqual(['open-problem']);
+    expect(items[1].model).toBe('PaLM 2');
+    expect(items[0].tags).toEqual([]);
+    expect(items[2].problem).toMatch(/matrix/);
   });
 });

@@ -1,53 +1,55 @@
-import { lazy, Suspense } from 'react';
-import { Header } from './components/Header.tsx';
+import { lazy, Suspense, useEffect, useState, type LazyExoticComponent, type ReactNode } from 'react';
+import { Footer, Header } from './components/Header.tsx';
 import { ErrorBoundary, TabSkeleton } from './components/ui/basic.tsx';
-import { useSelectedModel, useTab, type TabId } from './lib/ui-state.ts';
-import { useEffect, useState } from 'react';
+import { TAB_CODE } from './lib/data.ts';
+import { TAB_LABEL, useSelectedModel, useTab, type TabId } from './lib/ui-state.ts';
 
 const ModelDrawer = lazy(() => import('./components/ModelDrawer.tsx').then((m) => ({ default: m.ModelDrawer })));
-const SpaceBackground = lazy(() => import('./components/three/SpaceBackground.tsx').then((m) => ({ default: m.SpaceBackground })));
-const AlanTab = lazy(() => import('./tabs/AlanTab.tsx'));
-const BenchmarksTab = lazy(() => import('./tabs/BenchmarksTab.tsx'));
-const ChartsTab = lazy(() => import('./tabs/ChartsTab.tsx'));
-const TimelinesTab = lazy(() => import('./tabs/TimelinesTab.tsx'));
-const ReferencesTab = lazy(() => import('./tabs/ReferencesTab.tsx'));
 
-const VIEWS: Record<TabId, React.LazyExoticComponent<() => React.JSX.Element>> = {
-  alan: AlanTab,
-  benchmarks: BenchmarksTab,
-  charts: ChartsTab,
-  timelines: TimelinesTab,
-  references: ReferencesTab,
-};
+/** One lazy chunk per section; the same loaders prefetchTab() warms on hover/touch/focus. */
+const VIEWS = Object.fromEntries(Object.entries(TAB_CODE).map(([id, load]) => [id, lazy(load)])) as Record<TabId, LazyExoticComponent<() => React.JSX.Element>>;
 
 export default function App() {
   const tab = useTab();
   const View = VIEWS[tab];
+  useEffect(() => {
+    document.title = tab === 'now' ? 'Frontier Watch' : `${TAB_LABEL[tab]} · Frontier Watch`;
+  }, [tab]);
   return (
-    <>
-      <Suspense fallback={null}>
-        <SpaceBackground />
-      </Suspense>
+    // Phones: room at the bottom for the fixed tab bar (56px + the home-indicator inset).
+    <div className="pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
       <Header />
-      <main className="mx-auto max-w-[1520px] px-4 pb-24 pt-6 sm:px-6">
-        {/* Keyed wrapper: a new tab remounts and plays a short CSS fade-in. */}
-        <div key={tab} className="tab-enter">
-          <ErrorBoundary label="Tab">
-            <Suspense fallback={<TabSkeleton />}>
+      {/* Keyed wrapper: a new section remounts and plays a short CSS fade-in. The footer renders
+          with the section, not under the skeleton, and <main> is at least a screen tall, so
+          nothing visible moves when a section (or a block inside it) finishes loading. */}
+      <div key={tab} className="tab-enter">
+        <Suspense
+          fallback={
+            <Main>
+              <TabSkeleton />
+            </Main>
+          }
+        >
+          <Main>
+            <ErrorBoundary label={TAB_LABEL[tab]}>
               <View />
-            </Suspense>
-          </ErrorBoundary>
-        </div>
-      </main>
-      <Footer />
+            </ErrorBoundary>
+          </Main>
+          <Footer />
+        </Suspense>
+      </div>
       <Suspense fallback={null}>
         <DrawerGate />
       </Suspense>
-    </>
+    </div>
   );
 }
 
-/** The model drawer's code (and data) loads the first time any model is opened, not on page load. */
+function Main({ children }: { children: ReactNode }) {
+  return <main className="mx-auto min-h-[calc(100svh-var(--hdr,64px))] max-w-[1280px] px-5 pt-5 md:px-6 md:pt-12 lg:px-10">{children}</main>;
+}
+
+/** The model sheet's code (and data) loads the first time any model is opened, not on page load. */
 function DrawerGate() {
   const id = useSelectedModel();
   const [wanted, setWanted] = useState(false);
@@ -55,20 +57,4 @@ function DrawerGate() {
     if (id) setWanted(true);
   }, [id]);
   return wanted || id ? <ModelDrawer /> : null;
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-line py-8 text-[11.5px] text-ink-3">
-      <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-        <span>
-          Data: <a className="underline decoration-line-2 underline-offset-2 hover:text-ink" href="https://epoch.ai/benchmarks" target="_blank" rel="noreferrer">Epoch AI</a> (CC-BY) ·{' '}
-          <a className="underline decoration-line-2 underline-offset-2 hover:text-ink" href="https://lifearchitect.ai/agi/" target="_blank" rel="noreferrer">Dr Alan D. Thompson, LifeArchitect.ai</a> ·{' '}
-          <a className="underline decoration-line-2 underline-offset-2 hover:text-ink" href="https://ai-2027.com" target="_blank" rel="noreferrer">AI Futures Project</a> · lab model cards ·{' '}
-          <a className="underline decoration-line-2 underline-offset-2 hover:text-ink" href="#references">all references →</a>
-        </span>
-        <span className="font-mono">keys 1–4 switch tabs · Esc closes panels</span>
-      </div>
-    </footer>
-  );
 }

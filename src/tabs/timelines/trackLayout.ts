@@ -1,264 +1,170 @@
-// Pure geometry for the AI 2027 track: time scale, rails, node stacking and label lanes.
-import { fmtLag, monthsBetween, type ProxyLag } from './lag.ts';
-import type { Branch, Milestone, Proxy } from './types.ts';
-import { clip, shortTitle } from './ui.tsx';
+// Pure geometry for the scenario track: two lanes (what AI 2027 said, what reality did), one
+// label row that never truncates or overlaps, and a NOW marker that keeps clear of the axis
+// labels. No React, no DOM. Tested in trackLayout.test.ts.
+import { effectiveStatus } from './filters.ts';
+import { monthsBetween, type ProxyLag } from './lag.ts';
+import type { Milestone, MilestoneStatus, Proxy } from './types.ts';
 
-export const DOMAIN_START = '2025-04-01';
-export const DOMAIN_END = '2030-07-01';
-export const PAD_L = 40;
-export const OVERFLOW = 70; // axis-break zone for anything after DOMAIN_END (e.g. 2035)
-export const PAD_R = 30;
-export const MIN_PPM = 16; // px per month floor → horizontal scroll on phones
-
-export const Y = { axis: 14, shared: 176, race: 116, slowdown: 236, reality: 352, height: 456 } as const;
+/** Reality-dot radius used for spacing (dots never sit closer than one diameter + 3px). */
 export const NODE_R = 7;
-const STACK_STEP = 22;
-const CHAR_W = 6.0; // ≈ Geist 11px average advance
-const LABEL_GAP = 10;
 
-export interface Lane {
-  y: number;
-  /** label must end before the fork (lanes that sit between the shared and race rails) */
-  preFork?: boolean;
-}
+/** Label row: horizontal gap between two labels in the same tier, and the widest a label gets. */
+export const LABEL_GAP = 16;
+export const LABEL_MAX = 232;
 
-// Lane sets per (rail, stacked?). Same y = same lane, so occupancy is shared automatically.
-const LANES: Record<Branch, { primary: Lane[]; stacked: Lane[] }> = {
-  shared: {
-    primary: [{ y: 150, preFork: true }, { y: 134, preFork: true }, { y: 96 }, { y: 80 }, { y: 64 }, { y: 48 }],
-    stacked: [{ y: 218, preFork: true }, { y: 234, preFork: true }],
-  },
-  race: { primary: [{ y: 96 }, { y: 80 }, { y: 64 }, { y: 48 }], stacked: [{ y: 158 }, { y: 174 }] },
-  slowdown: { primary: [{ y: 262 }, { y: 278 }, { y: 294 }], stacked: [{ y: 200 }, { y: 186 }] },
-};
-const REALITY_LANES: Lane[] = [{ y: 378 }, { y: 394 }, { y: 410 }, { y: 426 }, { y: 442 }];
+/** Vertical rhythm below the labels (px). */
+export const LEAD = 40; // label row bottom → scenario rail (vertical drop, then a diagonal to the node)
+export const BEND = 14; // where the leader bends, measured up from the rail
+export const BAND = 76; // scenario rail → reality rail
+export const AXIS = 32; // reality rail → bottom (axis + now label)
 
-export interface Label {
-  x: number;
-  y: number;
-  anchor: 'start' | 'end';
-  text: string;
-  /** leader line from the node edge to the label */
-  lx: number;
-  ly1: number;
-  ly2: number;
-}
-
-export interface TrackNode {
+export interface Stop {
   m: Milestone;
+  status: MilestoneStatus | 'future';
+  /** Node x on the scenario rail. */
   x: number;
-  y: number;
-  railY: number;
-  stacked: boolean;
-  label: Label | null;
+  /** Label centre (spread so labels never overlap); its leader runs from here to `x`. */
+  cx: number;
+  /** 0 = the tier nearest the rail, 1 = the tier above it. */
+  tier: 0 | 1;
 }
 
-export interface ProxyGeom {
+export interface RealityDot {
   p: Proxy;
-  lag: ProxyLag;
+  l: ProxyLag;
+  /** Scenario date on the scenario rail. */
   sx: number;
-  sy: number;
+  /** Reality (or projected, or today's) date on the reality rail, after dodging. */
   ex: number | null;
-  ey: number;
-  label: Label | null;
 }
 
-export interface Scale {
-  ppm: number;
+export interface Tick {
+  x: number;
+  label: string;
+  /** False when its label would collide with the NOW label. */
+  show: boolean;
+}
+
+export interface TrackLayout {
   width: number;
+  start: string;
+  end: string;
   x: (d: string) => number;
-  endX: number;
-  overflowX: number;
+  stops: Stop[];
+  /** Label width (both tiers). */
+  labelW: number;
+  dots: RealityDot[];
+  ticks: Tick[];
+  nowX: number;
+  /** NOW label box on the axis row: [left, right] and which side of the line it sits. */
+  nowLabel: { left: number; right: number; side: 'left' | 'right' };
 }
 
-export function makeScale(containerWidth: number, zoom: number): Scale {
-  const months = monthsBetween(DOMAIN_START, DOMAIN_END);
-  const fit = (containerWidth - PAD_L - OVERFLOW - PAD_R) / months;
-  const ppm = Math.max(MIN_PPM, fit) * zoom;
-  const endX = PAD_L + months * ppm;
-  const overflowX = endX + OVERFLOW * 0.62;
-  const x = (d: string) => {
-    if (d > DOMAIN_END) return overflowX;
-    return PAD_L + Math.max(0, monthsBetween(DOMAIN_START, d)) * ppm;
-  };
-  return { ppm, width: Math.ceil(endX + OVERFLOW + PAD_R), x, endX, overflowX };
-}
-
-type Interval = [number, number];
-interface Placed {
-  y: number;
-  x: number;
-  anchor: 'start' | 'end';
-  span: Interval;
-}
-class LaneBook {
-  private occ = new Map<number, Interval[]>();
-  constructor(private width: number, private forkX: number) {}
-  reserve(y: number, span: Interval) {
-    const list = this.occ.get(y) ?? [];
-    list.push(span);
-    this.occ.set(y, list);
-  }
-  release(y: number, span: Interval) {
-    const list = this.occ.get(y) ?? [];
-    const i = list.indexOf(span);
-    if (i >= 0) list.splice(i, 1);
-  }
-  place(nodeX: number, text: string, lanes: Lane[]): Placed | null {
-    const w = text.length * CHAR_W + 2;
-    for (const lane of lanes) {
-      let anchor: 'start' | 'end' = 'start';
-      let a = nodeX - 4;
-      let b = a + w;
-      if (b > this.width - 4) {
-        anchor = 'end';
-        b = nodeX + 4;
-        a = b - w;
-      }
-      if (a < 2) continue;
-      if (lane.preFork && b > this.forkX - 8) continue;
-      const list = this.occ.get(lane.y) ?? [];
-      if (list.some(([p, q]) => a < q + LABEL_GAP && b > p - LABEL_GAP)) continue;
-      const span: Interval = [a, b];
-      this.reserve(lane.y, span);
-      return { y: lane.y, x: anchor === 'start' ? a : b, anchor, span };
-    }
-    return null;
-  }
-}
-
-interface Want {
-  x: number;
-  lanes: Lane[];
-  /** longest first; the last one is the minimal label */
-  variants: string[];
-}
 /**
- * Coverage first, detail second: every item gets its minimal label where any lane has room,
- * then each one upgrades to a longer variant in its own lane if that still fits.
+ * The milestones the track shows: every graded shared-timeline milestone, every shared one
+ * already behind us, and the next `ahead` ungraded ones (ties on the cut-off date included).
+ * The race and slowdown endings are left to the full list.
  */
-function placeLabels(book: LaneBook, wants: Want[]): ({ got: Placed; text: string } | null)[] {
-  const out = wants.map((w) => {
-    const text = w.variants[w.variants.length - 1];
-    const got = book.place(w.x, text, w.lanes);
-    return got ? { got, text } : null;
-  });
-  wants.forEach((w, i) => {
-    const cur = out[i];
-    if (!cur) return;
-    const lane = w.lanes.find((l) => l.y === cur.got.y)!;
-    for (const text of w.variants.slice(0, -1)) {
-      book.release(cur.got.y, cur.got.span);
-      const got = book.place(w.x, text, [lane]);
-      if (got) {
-        out[i] = { got, text };
-        return;
-      }
-      book.reserve(cur.got.y, cur.got.span);
+export function selectMilestones(milestones: Milestone[], now: string, ahead = 3): Milestone[] {
+  const shared = milestones.filter((m) => m.branch === 'shared').sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+  const keep = new Set(shared.filter((m) => m.date <= now || m.status !== 'n/a'));
+  const upcoming = shared.filter((m) => !keep.has(m) && m.date > now);
+  const cut = upcoming[ahead - 1]?.date;
+  for (const m of upcoming) if (cut && m.date <= cut) keep.add(m);
+  return shared.filter((m) => keep.has(m));
+}
+
+/**
+ * Order-preserving 1-D spread: positions as close as possible (least squares) to `targets`,
+ * at least `min` apart, inside [lo, hi]. Pool-adjacent-violators on `t_i − i·min`.
+ * `targets` must be sorted ascending.
+ */
+export function spread(targets: number[], min: number, lo: number, hi: number): number[] {
+  const n = targets.length;
+  if (!n) return [];
+  const blocks: { sum: number; n: number }[] = [];
+  for (let i = 0; i < n; i++) {
+    blocks.push({ sum: targets[i] - i * min, n: 1 });
+    while (blocks.length > 1) {
+      const b = blocks[blocks.length - 1];
+      const a = blocks[blocks.length - 2];
+      if (a.sum / a.n <= b.sum / b.n) break;
+      blocks.splice(blocks.length - 2, 2, { sum: a.sum + b.sum, n: a.n + b.n });
     }
-  });
+  }
+  const upper = hi - (n - 1) * min;
+  const out: number[] = [];
+  let i = 0;
+  for (const b of blocks) {
+    const q = Math.max(lo, Math.min(upper, b.sum / b.n));
+    for (let k = 0; k < b.n; k++, i++) out.push(q + i * min);
+  }
   return out;
 }
 
-export interface Layout {
-  scale: Scale;
-  forkX: number | null;
-  nodes: TrackNode[];
-  proxies: ProxyGeom[];
-  railEnds: Record<Branch, { from: number; to: number } | null>;
-  nowX: number;
+/** Approximate rendered widths (Geist Mono 12 ≈ 7.2px/char, Geist 13 ≈ 7px/char). */
+const monoW = (s: string) => s.length * 7.2;
+const smallW = (s: string) => s.length * 7;
+
+/** "Now · 18 Dec": right of the line only when there's no room on its left. */
+export function placeNowLabel(nowX: number, text: string, width: number): TrackLayout['nowLabel'] {
+  const w = smallW(text);
+  if (nowX - 8 - w >= 0) return { left: nowX - 8 - w, right: nowX - 8, side: 'left' };
+  return { left: nowX + 8, right: Math.min(width, nowX + 8 + w), side: 'right' };
 }
 
-export function layoutTrack(milestones: Milestone[], proxies: Proxy[], lags: ProxyLag[], now: string, scale: Scale): Layout {
-  const { x } = scale;
-  const shared = milestones.filter((m) => m.branch === 'shared');
-  const branchDates = milestones.filter((m) => m.branch !== 'shared').map((m) => m.date);
-  // The fork is the last shared milestone (AI 2027: Oct 2027, "Government Oversight").
-  const forkDate = shared.length ? shared.reduce((a, m) => (m.date > a ? m.date : a), shared[0].date) : branchDates.sort()[0] ?? null;
-  const forkX = forkDate ? x(forkDate) : null;
-  // Branches split vertically at the fork date (git-graph style), so every node keeps its true x.
-  const railY = (b: Branch) => Y[b];
-
-  // Position + stack coincident nodes on the rail's free side.
-  const order = [...milestones].sort((a, b) => a.date.localeCompare(b.date));
-  const placed: TrackNode[] = [];
-  for (const m of order) {
-    const nx = x(m.date);
-    const ry = railY(m.branch);
-    const same = placed.filter((n) => n.m.branch === m.branch && Math.abs(n.x - nx) < NODE_R * 2 - 2);
-    const k = same.length;
-    const dir = m.branch === 'slowdown' ? -1 : 1;
-    placed.push({ m, x: nx, y: ry + dir * k * STACK_STEP, railY: ry, stacked: k > 0, label: null });
+/** Year ticks (1 Jan) inside the domain; a label that would touch the NOW label is hidden. */
+export function yearTicks(start: string, end: string, x: (d: string) => number, now: TrackLayout['nowLabel']): Tick[] {
+  const out: Tick[] = [];
+  for (let y = Number(start.slice(0, 4)) + 1; `${y}-01-01` <= end; y++) {
+    const tx = x(`${y}-01-01`);
+    const label = String(y);
+    const a = tx + 6;
+    const b = a + monoW(label);
+    out.push({ x: tx, label, show: b + 6 <= now.left || a - 6 >= now.right });
   }
+  return out;
+}
 
-  // Labels: primary nodes first (in time order per rail), then stacked ones.
-  const book = new LaneBook(scale.width, forkX ?? scale.width);
-  if (forkX != null) {
-    book.reserve(234, [forkX - 118, forkX - 4]); // "slowdown" tag
-  }
-  const rank = (b: Branch) => (b === 'shared' ? 0 : b === 'race' ? 1 : 2);
-  const byRail = [...placed].sort((a, b) => Number(a.stacked) - Number(b.stacked) || rank(a.m.branch) - rank(b.m.branch) || a.x - b.x);
-  placeLabels(
-    book,
-    byRail.map((n) => ({ x: n.x, lanes: n.stacked ? LANES[n.m.branch].stacked : LANES[n.m.branch].primary, variants: [shortTitle(n.m.title, 30), shortTitle(n.m.title, 16)] })),
-  ).forEach((r, i) => {
-    if (!r) return;
-    const n = byRail[i];
-    const above = r.got.y < n.y;
-    n.label = {
-      x: r.got.x,
-      y: r.got.y,
-      anchor: r.got.anchor,
-      text: r.text,
-      lx: n.x,
-      ly1: above ? n.y - NODE_R - 2 : n.y + NODE_R + 2,
-      ly2: above ? r.got.y + 4 : r.got.y - 11,
-    };
-  });
+const addMonths = (d: string, n: number) => {
+  const [y, m] = d.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + n, 1));
+  return t.toISOString().slice(0, 10);
+};
 
-  // Proxies: scenario tick on the rail → reality node on the reality rail.
-  const msById = new Map(milestones.map((m) => [m.id, m]));
-  const pg: ProxyGeom[] = proxies.map((p, i) => {
-    const lag = lags[i];
-    const ref = p.scenarioRef ? msById.get(p.scenarioRef) : undefined;
-    const onBranch = ref && ref.branch !== 'shared' && forkDate != null && p.scenarioDate > forkDate;
-    const sy = onBranch ? Y[ref!.branch] : Y.shared;
-    const sx = x(p.scenarioDate);
-    // Every reality node sits ON the reality rail; coincident dates are dodged sideways below.
-    return { p, lag, sx, sy, ex: lag.endDate ? x(lag.endDate) : null, ey: Y.reality, label: null };
-  });
-  dodgeOnRail(pg.filter((g) => g.ex != null));
-  // Reality labels: lag first (it's the point), then a short name; fall back to the lag alone.
-  const rbook = new LaneBook(scale.width, scale.width);
-  const ordered = pg.filter((g) => g.ex != null).sort((a, b) => a.ex! - b.ex! || b.p.weight - a.p.weight);
-  const variants = (g: ProxyGeom) => {
-    const lag = fmtLag(g.lag.months, g.lag.atLeast).replace(' mo', '');
-    const proj = g.lag.kind === 'projected';
-    const name = g.p.name.replace(/\s*\([^)]*\)/g, '');
-    return [`${lag}${proj ? ' projected' : ''} · ${clip(name, 24)}`, `${lag}${proj ? ' proj.' : ''} · ${clip(name, 12)}`, `${lag}${proj ? ' proj.' : ''}`];
-  };
-  placeLabels(
-    rbook,
-    ordered.map((g) => ({ x: g.ex!, lanes: REALITY_LANES, variants: variants(g) })),
-  ).forEach((r, i) => {
-    if (!r) return;
-    const g = ordered[i];
-    g.label = { x: r.got.x, y: r.got.y, anchor: r.got.anchor, text: r.text, lx: g.ex!, ly1: Y.reality + NODE_R, ly2: r.got.y - 11 };
-  });
+export function layoutTrack(args: { milestones: Milestone[]; proxies: Proxy[]; lags: ProxyLag[]; now: string; width: number; nowText: string }): TrackLayout {
+  const { milestones, proxies, lags, now, width, nowText } = args;
+  const shown = selectMilestones(milestones, now);
 
-  const extent = (b: Branch) => {
-    const xs = placed.filter((n) => n.m.branch === b).map((n) => n.x);
-    if (!xs.length) return null;
-    return { from: b === 'shared' ? PAD_L : forkX ?? Math.min(...xs), to: Math.max(...xs) };
-  };
-  return {
-    scale,
-    forkX,
-    nodes: placed,
-    proxies: pg,
-    railEnds: { shared: extent('shared'), race: extent('race'), slowdown: extent('slowdown') },
-    nowX: x(now),
-  };
+  // Domain: every shown milestone, every proxy end, and today, with a month either side.
+  const dates = [now, ...shown.map((m) => m.date)];
+  proxies.forEach((p, i) => {
+    dates.push(p.scenarioDate.slice(0, 10));
+    if (lags[i]?.endDate) dates.push(lags[i].endDate!);
+  });
+  dates.sort();
+  const start = addMonths(dates[0], -1);
+  const end = addMonths(dates[dates.length - 1], 1);
+  const span = Math.max(1, monthsBetween(start, end));
+  const pad = 12;
+  const x = (d: string) => pad + (Math.max(0, Math.min(span, monthsBetween(start, d))) / span) * (width - 2 * pad);
+
+  // Labels: one slot per stop, alternating tiers, so each label can be two slots wide while
+  // a tier-1 leader still drops through the gap between its tier-0 neighbours.
+  const n = shown.length;
+  const slot = Math.max(40, Math.min((LABEL_MAX + LABEL_GAP) / 2, (width + LABEL_GAP) / (n + 1)));
+  const labelW = n > 1 ? 2 * slot - LABEL_GAP : Math.min(LABEL_MAX, width);
+  const half = labelW / 2;
+  const xs = shown.map((m) => x(m.date));
+  const cxs = n > 1 ? spread(xs, slot, half, width - half) : xs.map((v) => Math.max(half, Math.min(width - half, v)));
+  const stops: Stop[] = shown.map((m, i) => ({ m, status: effectiveStatus(m, now), x: xs[i], cx: cxs[i], tier: n > 1 ? ((i % 2) as 0 | 1) : 0 }));
+
+  const dots: RealityDot[] = proxies.map((p, i) => ({ p, l: lags[i], sx: x(p.scenarioDate), ex: lags[i]?.endDate ? x(lags[i].endDate!) : null }));
+  dodgeOnRail(dots.filter((d) => d.ex != null));
+
+  const nowX = x(now);
+  const nowLabel = placeNowLabel(nowX, nowText, width);
+  return { width, start, end, x, stops, labelW, dots, ticks: yearTicks(start, end, x, nowLabel), nowX, nowLabel };
 }
 
 /**
@@ -284,10 +190,4 @@ export function dodgeOnRail(nodes: { ex: number | null }[]) {
     const prev = items[q - 1].n.ex as number;
     if ((items[q].n.ex as number) - prev < MIN) items[q].n.ex = prev + MIN;
   }
-}
-
-/** S-curve between two points (vertical tangents at both ends). */
-export function connector(x1: number, y1: number, x2: number, y2: number): string {
-  const k = (y2 - y1) * 0.55;
-  return `M${x1.toFixed(1)},${y1.toFixed(1)} C${x1.toFixed(1)},${(y1 + k).toFixed(1)} ${x2.toFixed(1)},${(y2 - k).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
 }

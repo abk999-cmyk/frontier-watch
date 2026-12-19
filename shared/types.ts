@@ -163,9 +163,187 @@ export interface AlanData {
   asi: AsiData;
 }
 
-export interface SnapshotMeta {
+/* ── First-paint bundles (Night Edition) ────────────────────────────────────
+   Small precomputed files so the shell and the Now / Models pages render without the big
+   bundles. Built at the end of scripts/build-data.ts. */
+
+/** public/data/summary.json: the shell's only data (the header's "Data as of"). */
+export interface SummaryData {
+  generatedAt: string;
+  /** Build date, YYYY-MM-DD. */
+  asOf: string;
+}
+
+/** Step series point: [date YYYY-MM-DD, ECI, model name]. */
+export type EciStep = [date: string, eci: number, name: string];
+
+export type ChangeKind = 'release' | 'countdown' | 'asi' | 'breakthrough' | 'forecast';
+
+/** One "What changed" event. */
+export interface ChangeEvent {
+  date: string;
+  /** 'month' when the source only gives a month (Alan's logs): show "Dec", not "1 Dec". */
+  precision: 'day' | 'month';
+  kind: ChangeKind;
+  /** The bold part (a model, a result, a milestone). */
+  title: string;
+  /** One plain sentence of context. */
+  summary?: string;
+  url?: string;
+  labGroup?: LabGroup;
+  modelId?: string;
+}
+
+export type WatchKind = 'projected' | 'medians' | 'overdue' | 'forecast';
+
+/** One "Watch next" item: an upcoming or overdue date from the forecasts. */
+export interface WatchItem {
+  id: string;
+  kind: WatchKind;
+  /** "Superhuman coder", "Automated coder", "Longevity escape velocity"… */
+  label: string;
+  /** "AI 2027", "Authors' medians", "Metaculus"… */
   source: string;
-  fetchedAt: string;
-  ok: boolean;
-  note?: string;
+  /** projected: the projected date. forecast: the median. */
+  date?: string;
+  /** medians / forecast: the range (earliest and latest median, or the interquartile range). */
+  from?: string;
+  to?: string;
+  /** projected / overdue: the scenario's date. */
+  scenarioDate?: string;
+  /** projected / overdue: months behind (+) or ahead (−) of the scenario. */
+  lagMonths?: number;
+  /** overdue: lagMonths is a lower bound (the event hasn't happened yet). */
+  atLeast?: boolean;
+  /** medians: who; forecast: number of forecasters. */
+  forecasters?: string[] | number;
+  /** medians: when the latest of those medians was published. */
+  published?: string;
+  url?: string;
+}
+
+/** public/data/overview.json: everything the Now page needs for first paint (< 8 KB). */
+export interface OverviewData {
+  generatedAt: string;
+  /** Build date (YYYY-MM-DD); also the "now" used for the AI 2027 lag. */
+  asOf: string;
+  vitals: {
+    /** Frontier Epoch Capabilities Index: the highest ECI any model has. */
+    eci: {
+      value: number;
+      low: number;
+      high: number;
+      model: string;
+      modelId?: string;
+      labGroup: LabGroup;
+      date: string;
+      /** Frontier change over the last 12 months, and where it stood then. */
+      delta12m: number | null;
+      before?: { value: number; model: string; date: string };
+    } | null;
+    /** METR 50% time horizon of the best model, with the doubling time fitted since 2024. */
+    metr: {
+      minutes: number;
+      model: string;
+      modelId?: string;
+      labGroup: LabGroup;
+      date: string;
+      doublingMonths: number | null;
+      /** Frontier points the doubling fit used. */
+      fitPoints: number;
+    } | null;
+    /** AI 2027 lag: weighted median over the proxies (same math as src/tabs/timelines/lag.ts). */
+    lag: { months: number | null; atLeast: boolean; counted: number; total: number; reached: number } | null;
+    asi: { achieved: number; partial: number; none: number; total: number };
+  };
+  /** Alan D. Thompson's AGI countdown; history keeps the first date each value was reached. */
+  agi: { value: number; lastUpdate: string; history: [date: string, value: number][] } | null;
+  /** The 50 ASI checklist items. `label` is the short keyword ("Math proof"); the full wording is in alan.json. */
+  asi: { id: number; label: string; status: AsiStatus; phase: 1 | 2 | 3 }[];
+  /** Best-so-far ECI per lab as a step series (first point carries the pre-window best forward). */
+  frontierByLab: Partial<Record<LabGroup, EciStep[]>>;
+  /** Current best ECI model per lab, highest first. */
+  leaders: { labGroup: LabGroup; name: string; modelId?: string; eci: number; date: string; open: boolean }[];
+  /** Latest dated events, newest first: up to 3 releases, 2 breakthroughs (significance ≥ 3), and the
+   *  latest countdown move, ASI-evidence entry and AI 2027 change (8 in all). */
+  changes: ChangeEvent[];
+  /** Upcoming and overdue forecast dates. */
+  watch: WatchItem[];
+}
+
+/** One leaderboard cell: the model's best score (highest across effort levels). */
+export interface LeaderCell {
+  v: number;
+  /** Lab-reported (otherwise an independent run). */
+  lab?: true;
+  /** A new state of the art when released: beat every model released before it on this column
+   *  (all registry models, same-day releases compete together). */
+  sota?: true;
+}
+
+/** public/data/leaderboard.json: the Models leaderboard without the ~1 MB scores.json. */
+export interface LeaderboardData {
+  generatedAt: string;
+  totals: { models: number; benchmarks: number; results: number; independentShare: number };
+  /** The headline benchmarks, in column order. */
+  benchmarks: {
+    id: string;
+    /** Column title ("FrontierMath"). */
+    name: string;
+    /** Column sub-label ("Tier 4 · %", "saturated"). */
+    detail: string;
+    unit: Unit;
+    higherIsBetter: boolean;
+    saturated: boolean;
+    /** Only results with (true) or without (false) tools count; undefined = any. */
+    tools?: boolean;
+  }[];
+  /** Every registry model (flagships and variants), newest first. `scores` is aligned with `benchmarks`. */
+  models: {
+    id: string;
+    name: string;
+    lab: LabId;
+    labGroup: LabGroup;
+    released: string;
+    datePrecision?: 'day' | 'month';
+    tier: Model['tier'];
+    status: Model['status'];
+    pretrain: boolean;
+    openWeights: boolean;
+    /** Introduced a new scaling vector (details in core.json's scalingVectors). */
+    vector?: true;
+    scores: (LeaderCell | null)[];
+  }[];
+}
+
+/**
+ * public/data/breakthroughs.json: the curated AI-assisted results in math and science
+ * (data/curated/breakthroughs.yaml), with only the fields Log and Trends › Science read.
+ * Empty optional fields are omitted.
+ */
+export interface BreakthroughRow {
+  id: string;
+  date: string;
+  datePrecision?: 'day' | 'month' | 'year';
+  title: string;
+  domain: 'math' | 'science';
+  field?: string;
+  system?: string;
+  model?: string;
+  modelId?: string;
+  org?: string;
+  /** 0–5 (5 = landmark). */
+  significance: number;
+  verification: 'formal-proof' | 'peer-reviewed' | 'expert-endorsed' | 'claimed' | 'disputed';
+  autonomy?: 'tool' | 'collaborative' | 'autonomous';
+  problem?: string;
+  tags?: string[];
+  /** Row number in Alan's discoveries table (alan.json → asi.discoveries) for the same result. */
+  alanRef?: number;
+  summary?: string;
+  url: string;
+}
+export interface BreakthroughsData {
+  generatedAt: string;
+  breakthroughs: BreakthroughRow[];
 }

@@ -27,6 +27,37 @@ export function buildColumns(benchmarks: Benchmark[]): Column[] {
   return cols;
 }
 
+/** How many of the newest models the default column order looks at. */
+export const RECENT_MODELS = 12;
+
+/**
+ * The matrix's default column order, so its first screen opens on the benchmarks the newest
+ * models actually report: groups by how well their best-covered columns (top three) cover the
+ * `newest` models, then columns within a group by that coverage. Ties keep the standard order
+ * (BENCH_GROUP_ORDER, then the registry's). `newest` is a fixed list (the newest registry
+ * models, not the rows in view), so the order doesn't jump while filters change.
+ */
+export function orderByRecentData(cols: Column[], newest: string[], has: (modelId: string, colKey: string) => boolean): Column[] {
+  const score = new Map(cols.map((c) => [c.key, newest.reduce((n, id) => n + (has(id, c.key) ? 1 : 0), 0)]));
+  const groupScore = new Map<BenchGroup, number>();
+  for (const g of BENCH_GROUP_ORDER) {
+    const top = cols
+      .filter((c) => c.group === g)
+      .map((c) => score.get(c.key)!)
+      .sort((a, b) => b - a)
+      .slice(0, 3);
+    if (top.length) groupScore.set(g, top.reduce((a, b) => a + b, 0) / top.length);
+  }
+  const pos = new Map(cols.map((c, i) => [c.key, i]));
+  const gi = (g: BenchGroup) => BENCH_GROUP_ORDER.indexOf(g);
+  return [...cols].sort(
+    (a, b) => groupScore.get(b.group)! - groupScore.get(a.group)! || gi(a.group) - gi(b.group) || score.get(b.key)! - score.get(a.key)! || pos.get(a.key)! - pos.get(b.key)!,
+  );
+}
+
+/** Distinct benchmarks behind a set of columns (HLE's three columns count once). */
+export const benchCount = (cols: Column[]) => new Set(cols.map((c) => c.bench.id)).size;
+
 export interface CellInfo {
   value: number;
   rec: ReturnType<typeof bestRecord> & object;

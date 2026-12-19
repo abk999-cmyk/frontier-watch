@@ -1,11 +1,10 @@
 import { Billboard, Html, Line, OrbitControls, Text } from '@react-three/drei';
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import * as THREE from 'three';
 import type { LabGroup } from '../../../shared/types.ts';
-import { monthYear } from '../../lib/format.ts';
-import { LAB_META } from '../../lib/labs.ts';
+import { dayMonthYear, fixed1 } from '../../lib/format.ts';
+import { LAB_META, LAB_PATH } from '../../lib/labs.ts';
 import { useTokens, type Tokens } from '../../lib/tokens.ts';
 import { DPR, LOW_POWER } from '../../lib/perf.ts';
 import { openModel } from '../../lib/ui-state.ts';
@@ -13,7 +12,8 @@ import { openModel } from '../../lib/ui-state.ts';
 /**
  * Orbitable 3D capability scatter: x = release date, y = ECI, z = caller-chosen axis
  * (log compute, log METR horizon, or lab lanes). Points without a z value are parked on the
- * back plane at reduced opacity. Frontier (best-ECI-so-far) points are joined by a glowing line.
+ * back plane at reduced opacity. Frontier (best-ECI-so-far) points are joined by an ink line.
+ * Night Edition: no bloom, no glow, flat tooltip card.
  */
 
 export interface SpacePoint {
@@ -115,15 +115,8 @@ function Tick({ position, children, strong = false }: { position: [number, numbe
   const t = useTokens();
   return (
     <Billboard position={position}>
-      <Text
-        fontSize={strong ? 0.2 : 0.17}
-        letterSpacing={strong ? 0.08 : 0}
-        color={strong ? t.text2 : t.text3}
-        anchorX="center"
-        anchorY="middle"
-        raycast={() => null}
-      >
-        {strong ? String(children).toUpperCase() : String(children)}
+      <Text fontSize={strong ? 0.2 : 0.17} color={strong ? t.ink2 : t.ink3} anchorX="center" anchorY="middle" raycast={() => null}>
+        {String(children)}
       </Text>
     </Billboard>
   );
@@ -176,23 +169,23 @@ function Frame({ xAxis, yAxis, zAxis, t }: { xAxis: SpaceAxis; yAxis: SpaceAxis;
   return (
     <group>
       <lineSegments geometry={grid}>
-        <lineBasicMaterial color={t.text} transparent opacity={dark ? 0.085 : 0.12} depthWrite={false} />
+        <lineBasicMaterial color={t.ink} transparent opacity={dark ? 0.085 : 0.12} depthWrite={false} />
       </lineSegments>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color={t.text} transparent opacity={dark ? 0.24 : 0.3} depthWrite={false} />
+        <lineBasicMaterial color={t.ink} transparent opacity={dark ? 0.24 : 0.3} depthWrite={false} />
       </lineSegments>
       {/* Faint wall fills give the box a body without hiding points. */}
       <mesh position={[0, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[X1 - X0, Z1 - Z0]} />
-        <meshBasicMaterial color={t.glowB} transparent opacity={dark ? 0.035 : 0.05} side={THREE.DoubleSide} depthWrite={false} />
+        <meshBasicMaterial color={t.ink2} transparent opacity={dark ? 0.035 : 0.05} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
       <mesh position={[0, H / 2, Z0]}>
         <planeGeometry args={[X1 - X0, H]} />
-        <meshBasicMaterial color={t.glowA} transparent opacity={dark ? 0.03 : 0.035} side={THREE.DoubleSide} depthWrite={false} />
+        <meshBasicMaterial color={t.ink3} transparent opacity={dark ? 0.03 : 0.035} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
       <mesh position={[X0, H / 2, 0]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[Z1 - Z0, H]} />
-        <meshBasicMaterial color={t.glowA} transparent opacity={dark ? 0.02 : 0.03} side={THREE.DoubleSide} depthWrite={false} />
+        <meshBasicMaterial color={t.ink3} transparent opacity={dark ? 0.02 : 0.03} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
 
       {xAxis.ticks.map((k) => (
@@ -262,7 +255,6 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
   const anim = useRef({ k: 1, from: new Float32Array(0), to: new Float32Array(0) });
   const zNow = useRef(new Float32Array(0));
   const meshes = useRef<(THREE.InstancedMesh | null)[]>([]);
-  const halo = useRef<THREE.InstancedMesh>(null);
   const line = useRef<ComponentRef<typeof Line>>(null);
   const shadow = useRef<ComponentRef<typeof Line>>(null);
   const drops = useRef<THREE.LineSegments>(null);
@@ -288,17 +280,6 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
     });
-    if (halo.current) {
-      frontIdx.forEach((li, j) => {
-        const l = laid[li];
-        dummy.position.set(l.x, l.y, z[li] ?? l.z);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.setScalar(1);
-        dummy.updateMatrix();
-        halo.current!.setMatrixAt(j, dummy.matrix);
-      });
-      halo.current.instanceMatrix.needsUpdate = true;
-    }
     if (frontIdx.length >= 2) {
       const flat: number[] = [];
       const floor: number[] = [];
@@ -377,7 +358,6 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
   useEffect(() => () => void (document.body.style.cursor = ''), []);
 
   const dark = t.theme === 'dark';
-  const accent = useMemo(() => new THREE.Color(t.accent).multiplyScalar(dark ? 1.9 : 1), [t.accent, dark]);
   const initialLine = useMemo(() => frontIdx.map((li) => [laid[li].x, laid[li].y, laid[li].z] as [number, number, number]), [frontIdx, laid]);
   const initialShadow = useMemo(() => frontIdx.map((li) => [laid[li].x, 0.005, laid[li].z] as [number, number, number]), [frontIdx, laid]);
   const dropGeo = useMemo(() => {
@@ -405,7 +385,7 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
           <meshStandardMaterial
             color={t.lab[grp.g]}
             emissive={t.lab[grp.g]}
-            emissiveIntensity={dark ? (grp.parked ? 0.12 : 0.32) : 0.08}
+            emissiveIntensity={dark ? (grp.parked ? 0.08 : 0.18) : 0.06}
             roughness={0.38}
             metalness={0.15}
             transparent={grp.parked || grp.g === 'other'}
@@ -415,18 +395,12 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
         </instancedMesh>
       ))}
 
-      {frontIdx.length > 0 && (
-        <instancedMesh key={`halo${frontIdx.length}`} ref={halo} args={[undefined, undefined, frontIdx.length]} raycast={() => null}>
-          <sphereGeometry args={[0.26, 16, 12]} />
-          <meshBasicMaterial color={accent} transparent opacity={dark ? 0.16 : 0.22} depthWrite={false} toneMapped={false} />
-        </instancedMesh>
-      )}
       {frontIdx.length >= 2 && (
         <>
-          <Line ref={line} points={initialLine} color={accent} lineWidth={2.4} toneMapped={false} transparent opacity={0.95} raycast={() => null} />
-          <Line ref={shadow} points={initialShadow} color={t.accent} lineWidth={1.2} transparent opacity={dark ? 0.22 : 0.35} raycast={() => null} />
+          <Line ref={line} points={initialLine} color={t.ink} lineWidth={2} transparent opacity={0.9} raycast={() => null} />
+          <Line ref={shadow} points={initialShadow} color={t.ink3} lineWidth={1} transparent opacity={dark ? 0.35 : 0.45} raycast={() => null} />
           <lineSegments key={`drops${frontIdx.length}`} ref={drops} geometry={dropGeo} raycast={() => null}>
-            <lineBasicMaterial color={t.accent} transparent opacity={dark ? 0.18 : 0.3} depthWrite={false} />
+            <lineBasicMaterial color={t.ink3} transparent opacity={dark ? 0.22 : 0.3} depthWrite={false} />
           </lineSegments>
         </>
       )}
@@ -435,7 +409,7 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
         <>
           <mesh position={[h.x, h.y, hz]} raycast={() => null}>
             <sphereGeometry args={[0.3, 20, 14]} />
-            <meshBasicMaterial color={t.text} wireframe transparent opacity={0.35} depthWrite={false} />
+            <meshBasicMaterial color={t.ink} wireframe transparent opacity={0.35} depthWrite={false} />
           </mesh>
           {/* Read-off guides: to the floor, the back wall and the side wall. */}
           <Line
@@ -448,7 +422,7 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
               [X0, h.y, hz],
             ]}
             segments
-            color={t.text}
+            color={t.ink}
             lineWidth={1}
             dashed
             dashSize={0.12}
@@ -458,34 +432,26 @@ function Points({ laid, t, reducedMotion, zLabel, onHoverChange }: PointsProps) 
             raycast={() => null}
           />
           <Html position={[h.x, h.y, hz]} zIndexRange={[12, 10]} style={{ pointerEvents: 'none' }}>
-            <div className="w-max max-w-[260px] -translate-y-1/2 translate-x-4 rounded-xl border border-line-2 bg-surface-2/95 px-3 py-2 text-[12px] shadow-xl backdrop-blur">
+            <div className="w-max max-w-[280px] -translate-y-1/2 translate-x-4 rounded-[8px] border border-line-2 bg-surface-2 px-3.5 py-3 t-small">
               <div className="flex items-center gap-1.5 font-semibold text-ink">
-                <span className="text-[11px]" style={{ color: t.lab[h.p.g] }}>
-                  {LAB_META[h.p.g].glyph}
-                </span>
                 {h.p.name}
+                <svg aria-hidden viewBox="0 0 10 10" className="h-[0.75em] w-[0.75em]" style={{ fill: t.lab[h.p.g] }}>
+                  <path d={LAB_PATH[h.p.g]} />
+                </svg>
               </div>
-              <div className="text-[11px] text-ink-3">
-                {LAB_META[h.p.g].label} · {monthYear(h.p.date)}
+              <div className="text-ink-2">
+                {dayMonthYear(h.p.date)} · ECI <span className="font-semibold text-ink">{fixed1(h.p.eci)}</span>
+                {h.p.eciLo != null && h.p.eciHi != null && ` (${fixed1(h.p.eciLo)}–${fixed1(h.p.eciHi)})`}
+              </div>
+              <div className="text-ink-3">
+                {zLabel}: {h.p.zText ?? (h.parked ? 'unknown, parked on the back wall' : '—')}
+                {zLabel !== 'Training compute' && h.p.flopText ? ` · ${h.p.flopText}` : ''}
+              </div>
+              <div className="text-ink-3">
+                {LAB_META[h.p.g].label}
                 {h.p.frontier && ' · frontier'}
+                {h.p.modelId && ' · click for details'}
               </div>
-              <div className="mt-1.5 grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 text-[11.5px]">
-                <span className="text-ink-3">ECI</span>
-                <span className="text-right font-mono text-ink">
-                  {h.p.eci.toFixed(1)}
-                  {h.p.eciLo != null && h.p.eciHi != null && <span className="text-ink-3"> ({h.p.eciLo.toFixed(0)}–{h.p.eciHi.toFixed(0)})</span>}
-                </span>
-                <span className="text-ink-3">{zLabel}</span>
-                <span className="text-right font-mono text-ink">{h.p.zText ?? (h.parked ? 'unknown' : '—')}</span>
-                {zLabel !== 'Training compute' && (
-                  <>
-                    <span className="text-ink-3">Training compute</span>
-                    <span className="text-right font-mono text-ink">{h.p.flopText ?? 'unknown'}</span>
-                  </>
-                )}
-              </div>
-              {h.parked && <div className="mt-1 text-[10.5px] text-ink-3">No {zLabel.toLowerCase()} value: parked on the back plane.</div>}
-              {h.p.modelId && <div className="mt-1 text-[10.5px] text-ink-3">Click for model details</div>}
             </div>
           </Html>
         </>
@@ -601,7 +567,7 @@ export default function CapabilitySpace({ points, xAxis, yAxis, zAxis, zLabel, t
   const spinning = autoRotate && !reducedMotion && !interacting && !hovering;
   const frameloop = !active ? 'never' : spinning ? 'always' : 'demand';
   const dark = t.theme === 'dark';
-  const bg = dark ? t.bg : t.surface2;
+  const bg = t.ground;
 
   return (
     <div className="absolute inset-0" onPointerDown={() => setEngaged(true)} onPointerLeave={() => setEngaged(false)}>
@@ -616,9 +582,9 @@ export default function CapabilitySpace({ points, xAxis, yAxis, zAxis, zLabel, t
         <color attach="background" args={[bg]} />
         <fog attach="fog" args={[bg, 18, 42]} />
         <ambientLight intensity={dark ? 0.55 : 0.9} />
-        <hemisphereLight args={[t.glowB, t.glowA, dark ? 0.55 : 0.3]} />
+        <hemisphereLight args={[t.ink2, t.ink3, dark ? 0.55 : 0.3]} />
         <directionalLight position={[6, 10, 8]} intensity={dark ? 1.5 : 1.9} />
-        <directionalLight position={[-8, 4, -6]} intensity={0.4} color={t.glowA} />
+        <directionalLight position={[-8, 4, -6]} intensity={0.4} color={t.ink3} />
 
         <Frame xAxis={xAxis} yAxis={yAxis} zAxis={zAxis} t={t} />
         <Points laid={laid} t={t} reducedMotion={reducedMotion} zLabel={zLabel} onHoverChange={setHovering} />
@@ -651,11 +617,6 @@ export default function CapabilitySpace({ points, xAxis, yAxis, zAxis, zLabel, t
         <TouchPolicy engaged={engaged} />
         <Kick active={active} />
 
-        {dark && !LOW_POWER && (
-          <EffectComposer multisampling={2}>
-            <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.72} luminanceSmoothing={0.2} radius={0.7} />
-          </EffectComposer>
-        )}
       </Canvas>
     </div>
   );

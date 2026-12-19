@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Ref } from './types.ts';
-import { applyFilter, EMPTY_FILTER, facet, fromQuery, groupItems, pageGroups, prepare, sortItems, toQuery } from './filter.ts';
+import { applyFilter, EMPTY_FILTER, facet, fromQuery, groupItems, pageGroups, prepare, sectionsFor, sortItems, toQuery } from './filter.ts';
 
 const ref = (url: string, title: string, kind: Ref['kind'], count: number, usedIn: Ref['usedIn'], origins: Ref['origins'] = ['curated']): Ref => ({
   url,
@@ -69,5 +69,11 @@ describe('deep links', () => {
     const f = { ...EMPTY_FILTER, q: 'swe bench', sections: ['Benchmarks' as const], hosts: ['arxiv.org'], uses: { min: 3 } };
     expect(fromQuery(toQuery(f))).toEqual(f);
     expect(fromQuery('kind=paper,bogus&section=Nope')).toEqual({ ...EMPTY_FILTER, kinds: ['paper'] });
+  });
+  it('accepts the site’s section ids and any casing', () => {
+    expect(fromQuery('section=forecasts').sections).toEqual(['Timelines']);
+    expect(fromQuery('section=models').sections).toEqual(['Benchmarks', 'Registry']);
+    expect(fromQuery('section=charts%20lab,Trends').sections).toEqual(['Charts Lab']);
+    expect(sectionsFor('nope')).toEqual([]);
   });
 });

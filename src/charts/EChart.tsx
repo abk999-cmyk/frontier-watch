@@ -1,5 +1,6 @@
 import type { ECharts, EChartsOption } from 'echarts';
 import { useEffect, useRef, useState } from 'react';
+import { LOW_POWER } from '../lib/perf.ts';
 import { useTokens, type Tokens } from '../lib/tokens.ts';
 
 type Option = EChartsOption;
@@ -7,11 +8,20 @@ type Option = EChartsOption;
 // The ECharts runtime is fetched once, on first need, as its own chunk.
 let corePromise: Promise<typeof import('./echartsCore.ts')> | null = null;
 const loadCore = () => (corePromise ??= import('./echartsCore.ts'));
-// Warm it during idle time so the first chart on screen doesn't wait for the download.
-if (typeof window !== 'undefined') {
+// Warm it during idle time so the first chart on screen doesn't wait for the download. Not on
+// Data Saver or low-power devices (LOW_POWER covers both): they fetch it when a chart nears the viewport.
+if (typeof window !== 'undefined' && !LOW_POWER) {
   const ric = (window as unknown as { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1200));
   ric(() => void loadCore());
 }
+
+/**
+ * Touch-first screens (no hover): a tooltip opens on tap instead of following the pointer, and
+ * closes on a tap outside the chart or on scroll. Without this a tapped tooltip stays up.
+ */
+const TOUCH = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: none), (pointer: coarse)').matches;
+/** Phones get a smaller tooltip card (the shortest charts are 220px tall). */
+const isPhone = () => typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 767px)').matches;
 
 interface Props {
   /** Build the option from resolved theme tokens so colours follow light/dark. */
@@ -39,11 +49,13 @@ export function EChart({ option, height = 360, className = '', onEvents, ariaLab
     let disposed = false;
     let ro: ResizeObserver | null = null;
     let raf = 0;
+    let unbindTouch: (() => void) | null = null;
     const start = async () => {
       const { echarts } = await loadCore();
       if (disposed || !el.current) return;
       const c = echarts.init(el.current, undefined, { renderer: 'canvas', devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
       chart.current = c;
+      if (TOUCH) unbindTouch = bindTouchDismiss(c, el.current);
       ro = new ResizeObserver(() => {
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => c.resize());
@@ -65,6 +77,7 @@ export function EChart({ option, height = 360, className = '', onEvents, ariaLab
       disposed = true;
       io.disconnect();
       ro?.disconnect();
+      unbindTouch?.();
       cancelAnimationFrame(raf);
       chart.current?.dispose();
       chart.current = null;
@@ -83,7 +96,8 @@ export function EChart({ option, height = 360, className = '', onEvents, ariaLab
     const entries = Object.entries(onEvents);
     for (const [ev, fn] of entries) c.on(ev, (p: any) => fn(p, c));
     return () => {
-      for (const [ev] of entries) c.off(ev);
+      // On unmount the chart is already disposed (the init effect cleans up first).
+      if (!c.isDisposed()) for (const [ev] of entries) c.off(ev);
     };
   }, [onEvents, ready]);
 
@@ -91,44 +105,78 @@ export function EChart({ option, height = 360, className = '', onEvents, ariaLab
   return (
     <div className={`relative ${className}`} style={{ height, width: '100%' }}>
       <div ref={el} role="img" aria-label={ariaLabel} className="absolute inset-0" />
-      {!ready && <div aria-hidden className="shimmer pointer-events-none absolute inset-0 rounded-xl opacity-40" />}
+      {!ready && <div aria-hidden className="shimmer pointer-events-none absolute inset-0 rounded-[8px] opacity-40" />}
     </div>
   );
 }
 
-/** Shared chrome: hairline axes, recessive grid, token-driven tooltip, Geist type. */
+/** Touch: close an open tooltip (and its axis pointer) on a tap outside the chart or on any scroll. */
+function bindTouchDismiss(c: ECharts, node: HTMLElement): () => void {
+  let open = false;
+  c.on('showTip', () => (open = true));
+  c.on('hideTip', () => (open = false));
+  const hide = () => {
+    if (!open || c.isDisposed()) return;
+    open = false;
+    c.dispatchAction({ type: 'hideTip' });
+    c.dispatchAction({ type: 'updateAxisPointer', currTrigger: 'leave' });
+  };
+  const onDown = (e: Event) => {
+    if (!node.contains(e.target as Node)) hide();
+  };
+  // Capture, so taps on elements that stop propagation and scrolls of inner containers count too.
+  document.addEventListener('pointerdown', onDown, { capture: true, passive: true });
+  window.addEventListener('scroll', hide, { capture: true, passive: true });
+  return () => {
+    document.removeEventListener('pointerdown', onDown, { capture: true });
+    window.removeEventListener('scroll', hide, { capture: true });
+  };
+}
+
+/**
+ * Night Edition chart chrome: hairline axes, a recessive grid, Geist Mono 12 ticks, a flat
+ * surface-2 tooltip card (no shadow, no glow) and short (< 200ms) animations. Tooltips stay
+ * inside the chart (`confine`), open on tap on touch screens, and are smaller on phones.
+ * Options only need to set what is specific to the chart; anything they set wins over these
+ * defaults.
+ */
 function withBase(o: Option, t: Tokens): Option {
+  const phone = isPhone();
   const axis = (a: any) =>
     a && {
-      axisLine: { lineStyle: { color: t.axis } },
+      axisLine: { lineStyle: { color: t.axis, width: 1 } },
       axisTick: { show: false },
-      axisLabel: { color: t.text3, fontFamily: t.mono, fontSize: 10.5 },
+      axisLabel: { color: t.ink3, fontFamily: t.mono, fontSize: t.size.tick },
       splitLine: { lineStyle: { color: t.grid, width: 1 } },
-      nameTextStyle: { color: t.text3, fontFamily: t.mono, fontSize: 10.5 },
+      nameTextStyle: { color: t.ink3, fontFamily: t.mono, fontSize: t.size.tick },
       ...a,
     };
   const mapAxis = (a: any) => (Array.isArray(a) ? a.map(axis) : axis(a));
   return {
     backgroundColor: 'transparent',
-    animationDuration: 700,
+    animationDuration: 180,
+    animationDurationUpdate: 180,
     animationEasing: 'cubicOut',
-    textStyle: { fontFamily: t.font, color: t.text2 },
-    grid: { left: 52, right: 24, top: 28, bottom: 40, containLabel: false, ...(o.grid as object) },
+    textStyle: { fontFamily: t.font, color: t.ink2 },
+    grid: { left: 48, right: 16, top: 16, bottom: 32, containLabel: false, ...(o.grid as object) },
     ...o,
     xAxis: mapAxis(o.xAxis),
     yAxis: mapAxis(o.yAxis),
     tooltip: o.tooltip && {
+      confine: true,
+      ...(TOUCH ? { triggerOn: 'click' } : {}),
       backgroundColor: t.surface2,
       borderColor: t.line2,
       borderWidth: 1,
-      padding: [8, 10],
-      textStyle: { color: t.text, fontFamily: t.font, fontSize: 12 },
-      extraCssText: 'border-radius:12px;box-shadow:0 12px 32px -12px rgba(0,0,0,.5);',
+      padding: phone ? [8, 10] : [12, 14],
+      textStyle: { color: t.ink, fontFamily: t.font, fontSize: phone ? 12 : t.size.label, lineHeight: phone ? 16 : 20 },
+      extraCssText: `border-radius:8px;box-shadow:none;${phone ? 'max-width:min(280px,calc(100vw - 48px));white-space:normal;' : ''}`,
+      axisPointer: { lineStyle: { color: t.line2, width: 1 }, crossStyle: { color: t.line2 } },
       ...(o.tooltip as object),
     },
     legend: o.legend && {
-      textStyle: { color: t.text2, fontFamily: t.font, fontSize: 12 },
-      inactiveColor: t.text3,
+      textStyle: { color: t.ink2, fontFamily: t.font, fontSize: t.size.label },
+      inactiveColor: t.ink3,
       itemWidth: 10,
       itemHeight: 10,
       icon: 'circle',
