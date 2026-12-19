@@ -18,6 +18,18 @@
 # exploratory bio evals (Bio-Probe, EUREKA-Bench, Sequitur) and SecureBio VCT deltas (only relative pp were published).
 #   conflict: GPT-6.2 card gives GPT-6 Astra SHP2 as 0.4210 (Astra card: 0.40); the original Astra entry is kept.
 #   fix: GPT-6.1 Terra virology 52.54 is refusal-adjusted per the GPT-6.2 card (observed 46.52 added separately).
+# Updated 2026-12-18: GPT-6.3 Astra (launch post openai.com/index/introducing-gpt-6-3-astra read directly, incl. the
+# Vega-Lite chart data; GPT-6.3 Astra System Card PDF on deploymentsafety.openai.com/gpt-6-3-astra), plus independent
+# tbench.ai TB 4.1 and ARC-AGI-3 rows for it. The post and card report no HLE/HLE-Diamond, SWE-bench (any), OSWorld,
+# BrowseComp, GDPval v2, τ², Toolathlon, MCP Atlas, FrontierMath, FrontierScience, AIME or lab ARC-AGI numbers; the
+# post's headline table covers only TB 4.1 and TB-Science among tracked benchmarks. Off-list results not recorded: Vals
+# Index v2.3, AA Intelligence Index v5.0.2, FrontierCode-AA 2.0, Vals Code Migration v1.1, Harvey Legal Agent
+# Benchmark-AA v1.1, Julius DeepFinance, internal Data Science, LVBench, KernelGen 1P (v4), internal open-math problems,
+# cyber evals (SEC-Bench Pro, ExploitBench V8 / Internal Port) and AI self-improvement evals (Research Debugging,
+# KernelGen 1P, NanoGPT, PostTrainBench Lite, MLE-Bench Revised). No GPT-6.3 sibling was released.
+# Re-checked 2026-12-18 with no new OpenAI rows: TB-Science (Harbor Hub, updated 2026-12-08), TB 4.0, Scale SWE-Bench
+# Pro V2 (Full/HARD) and original public set, Scale MCP Atlas, Toolathlon-Verified. No independent BrowseComp board.
+#   conflict: GPT-6.3 card gives GPT-6.2 Astra SHP2 as 0.4436 (GPT-6.2 card: 0.4604); the original entry is kept.
 
 newBenchmarks:
   - id: multimodal-troubleshooting-virology
@@ -4930,3 +4942,126 @@ scores:
     date: 2026-09-22
     source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
     url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+  # ── gpt-6.3-astra ──
+  - model: gpt-6.3-astra
+    benchmark: terminal-bench-4.1
+    value: 67.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "$4.40 per task (xhigh: 64.8%, high: 65.5%, medium: 62.4%, low: 49.7%)"
+    date: 2026-12-11
+    source: "Introducing GPT-6.3 Astra"
+    url: https://openai.com/index/introducing-gpt-6-3-astra/
+  - model: gpt-6.3-astra
+    benchmark: terminal-bench-science
+    value: 78.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; $10.28 per task; headline table, effort not labelled (its TB 4.1 cell matches the max-effort chart)"
+    date: 2026-12-11
+    source: "Introducing GPT-6.3 Astra"
+    url: https://openai.com/index/introducing-gpt-6-3-astra/
+  - model: gpt-6.3-astra
+    benchmark: gpqa-diamond
+    value: 96.59
+    provenance: lab
+    tools: false
+    setting: "no tools; best observed across production reasoning efforts and 24-hour Persistent mode; Preparedness High-bio evaluation (Table 2)"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: multimodal-troubleshooting-virology
+    value: 62.39
+    provenance: lab
+    setting: "322 SecureBio questions; observed pass@1; refusal-adjusted 65.57%; best across efforts and Persistent mode"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5990
+    provenance: lab
+    effort: max
+    setting: "mean Spearman rank correlation; updated prompt; max reasoning budget (24-hour Persistent mode: 0.5942); threshold 0.60"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: shp2-protein-function
+    value: 0.4318
+    provenance: lab
+    setting: "mean of per-assay median R² across three assays; best production reasoning setting, below max (24-hour Persistent mode: 0.4158)"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4646
+    provenance: lab
+    setting: "median composite score; 24-hour Persistent mode (max reasoning budget: 0.4560)"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: phage-plasmid-coevolution
+    value: 11.8718
+    provenance: lab
+    effort: max
+    setting: "median pair-weighted NLL; lower is better; max reasoning budget (24-hour Persistent mode: 11.9756); card treats scores above 10.6 as indistinguishable"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: terminal-bench-4.1
+    value: 68.18
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "agent: Codex; 95% CI ±2.10"
+    date: 2026-12-12
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/
+  - model: gpt-6.3-astra
+    benchmark: terminal-bench-4.1
+    value: 60.6
+    provenance: independent
+    tools: true
+    effort: medium
+    setting: "Artificial Analysis run of TB 4.1 at medium effort, $1.26 per task; as quoted in the GPT-6.3 Astra post"
+    date: 2026-12-11
+    source: "Introducing GPT-6.3 Astra"
+    url: https://openai.com/index/introducing-gpt-6-3-astra/
+  - model: gpt-6.3-astra
+    benchmark: arc-agi-3
+    value: 100.0
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "Provider Adapter harness (xhigh and high also 100%; medium: 98.75%, low: 85.15%); leaderboard retrieved 2026-12-18"
+    date: 2026-12-18
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-3-astra
+  - model: gpt-6.3-astra
+    benchmark: arc-agi-3
+    value: 82.96
+    provenance: independent
+    tools: true
+    effort: max
+    setting: "standard ARC harness; partial coverage (full-catalog denominators) (xhigh: 73.40%, high: 70.68%, medium: 61.38%, low: 46.42%); leaderboard retrieved 2026-12-18"
+    date: 2026-12-18
+    source: "ARC Prize leaderboard (ARC-AGI-3 semi-private)"
+    url: https://arcprize.org/results/openai-gpt-6-3-astra
+  # ── 2026-12-18 update: earlier models re-reported in the GPT-6.3 Astra post ──
+  - model: gpt-6.2-astra
+    benchmark: terminal-bench-4.1
+    value: 62.4
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "$4.91 per task (xhigh: 60.9%, high: 61.2%, medium: 59.1%, low: 51.8%); reported in GPT-6.3 Astra post"
+    date: 2026-12-11
+    source: "Introducing GPT-6.3 Astra"
+    url: https://openai.com/index/introducing-gpt-6-3-astra/

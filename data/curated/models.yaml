@@ -4,6 +4,10 @@
 # Updated 2026-11-14: releases from 2026-09-24 to 2026-11-14 added; Gemini 3.5 Pro status and new ECI names re-checked.
 # Updated 2026-11-29: releases from 2026-11-14 to 2026-11-29 added (GPT-6.2 Astra/Sol, Gemini 4 Neon, GLM-5.4); Qwen4-Max GA,
 # Gemini 4 Carbon/Hydrogen Epoch entries and Grok 4.8 status re-checked.
+# Updated 2026-12-18: releases from 2026-11-29 to 2026-12-18 added (GPT-6.3 Astra, Gemini Helium, Anthropic's internal Model 7);
+# GLM-5.4 Epoch ids added; Grok 4.8, DeepSeek V4.1 Flash 1214 and Gemini 4 Argon's deprecation re-checked. Considered and left
+# out: Gemini 4 Krypton/Cobalt (test-code leaks, not announced), Gemini Titanium (cyber-only), Qwen4-35B-A3B (small), and
+# non-scope labs (Amazon Ergo, Mistral 5 Flash/Nano Preview, Meta Muse Ember 1.1, Tencent Hy4, Thinking Machines, ByteDance).
 
 # ── OpenAI ──────────────────────────────────────────────
 - id: gpt-4
@@ -469,6 +473,25 @@
     - https://deploymentsafety.openai.com/gpt-6-2-astra-sol
     - https://developers.openai.com/api/docs/models/gpt-6.2-sol
 
+- id: gpt-6.3-astra
+  name: GPT-6.3 Astra
+  lab: openai
+  released: 2026-12-11
+  tier: flagship
+  status: released
+  pretrain: false
+  pretrainNote: "Inferred: same May 18, 2026 knowledge cutoff as GPT-6.2 Astra and shipped 24 days later; native audio/video input is new to Astra, but OpenAI describes no new base"
+  openWeights: false
+  # Released 2026-12-11 in ChatGPT and Codex (Plus, Pro, Business, Edu, Enterprise) and the API, with a new persistent mode
+  # (hours- to day-long runs) in Codex and the Responses API. API prices unchanged from GPT-6.2 Astra; Epoch has no compute estimate.
+  # No GPT-6.3 Sol, Terra or Pro: none on OpenAI's model list or system-card hub as of 2026-12-18, and Epoch lists no promax setting.
+  epochIds: ["gpt-6.3-astra"]
+  eciNames: ["GPT-6.3 Astra"]
+  sources:
+    - https://openai.com/index/introducing-gpt-6-3-astra/
+    - https://deploymentsafety.openai.com/gpt-6-3-astra
+    - https://developers.openai.com/api/docs/models/gpt-6.3-astra
+
 # ── Anthropic ───────────────────────────────────────────
 - id: claude-3.5-sonnet
   name: Claude 3.5 Sonnet
@@ -837,6 +860,26 @@
     - https://www.anthropic.com/claude-fable-and-mythos-5-2
     - https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
 
+- id: anthropic-model-7
+  name: Anthropic Model 7
+  lab: anthropic
+  released: 2026-12-10
+  tier: flagship
+  status: restricted
+  pretrain: null
+  pretrainNote: "Undisclosed: known only from Anthropic's risk updates, which describe its RL run but not its base (Anthropic's next frontier pretrain was delayed to Jan 2027, so it is not that run)"
+  openWeights: false
+  # Internal only, so "restricted" (Mythos Preview precedent: officially disclosed, beyond the public frontier, not generally available).
+  # "Model 7" is Anthropic's placeholder name for an unreleased internal model. Date = disclosure in the 2026-12-10 risk updates,
+  # after "several weeks" of staged internal deployment (Alan Thompson's log infers internal use by 2026-11-19; unverified).
+  # Anthropic: the first model to cross its RSP "Automated R&D in key domains" threshold on its own, and "substantially more
+  # capable than Claude Fable 5.2". Internal Models 5 and 6 are not added (never individually assessed). No Epoch entry.
+  epochIds: []
+  sources:
+    - https://www.anthropic.com/news/risk-report-updates
+    - https://www.anthropic.com/dec-2026-aird-risk-update
+    - https://www.anthropic.com/dec-2026-alignment-risk-update
+
 # ── Google ──────────────────────────────────────────────
 - id: gemini-2.5-pro
   name: Gemini 2.5 Pro
@@ -1037,6 +1080,7 @@
   pretrainNote: "Model card: \"a new frontier model, is not a modification or a fine-tune of a prior model\" (sparse MoE; March 2026 cutoff)"
   openWeights: false
   # Announced 2026-09-30 for Fairwind Program cyber defenders only; GA via the API and Gemini app 2026-10-13 (Epoch's date).
+  # Deprecated 2026-12-15: API calls to gemini-4-argon now route to gemini-4-carbon (Gemini API changelog).
   epochIds: ["gemini-4-argon"]
   eciNames: ["Gemini 4 Argon"]
   sources:
@@ -1094,6 +1138,26 @@
   sources:
     - https://deepmind.google/models/model-cards/gemini-4-neon/
     - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+    - https://aistudio.google.com/docs/changelog
+
+- id: gemini-helium
+  name: Gemini Helium
+  lab: google
+  released: 2026-12-18
+  tier: flagship
+  status: released
+  pretrain: false
+  pretrainNote: "Model card: \"Gemini Helium is adapted from Gemini 4 Hydrogen\" (fast tier, succeeding Hydrogen; March 2026 cutoff)"
+  openWeights: false
+  # GA 2026-12-18 as gemini-helium in the Gemini API, AI Studio, Antigravity, Gemini for business, the Gemini app and AI Mode;
+  # Google's name drops the "4". No Epoch entry yet.
+  # Not added: Gemini Titanium (2026-12-16), a cyber-defense model for Fairwind Beacon partners only (domain-specialized, like
+  # GPT-6 Cyber); and Gemini 4 Krypton/Cobalt ("Gemini 4 Next"), Pro-tier names seen in Google test code on 2026-12-05 but never
+  # announced by Google (Alan Thompson's AGI countdown cites them).
+  epochIds: []
+  sources:
+    - https://deepmind.google/models/model-cards/gemini-helium/
+    - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
     - https://aistudio.google.com/docs/changelog
 
 # ── xAI ─────────────────────────────────────────────────
@@ -1316,6 +1380,8 @@
   openWeights: false
   # Grok 4.8 (~2.5T per Musk) is not added: as of 2026-11-29 it is only in a soft rollout to some Grok Bot users, with several
   # beta variants and "another week or two of polish before general release" (Musk, 2026-11-17); the xAI API still lists grok-4.7.
+  # Re-checked 2026-12-18: still no general release. The API models page lists grok-4.7 as latest and the API release notes
+  # (latest entry 2026-12-14) add no new model. No Grok 5 announcement found.
   epochIds: ["grok-4.7"]
   eciNames: ["Grok 4.7"]
   sources:
@@ -1393,6 +1459,8 @@
   openWeights: true
   # Released 2026-09-10 (DeepSeek's date; MIT weights on Hugging Face). Epoch dates it 2026-09-09. It became DeepSeek's flagship
   # when V4-Pro traffic was routed to it; the 1017 upgrade (2026-10-17, own weights repo) is mapped here.
+  # The 1214 upgrade (DeepSeek-V4.1-Flash-1214, 2026-12-14, own weights repo; agentic and computer-use gains) is the same model;
+  # Epoch has no entry for it yet, so no id is mapped. No V4.2 or V5 as of 2026-12-18.
   epochIds: ["deepseek-v4.1-flash", "deepseek-v4.1-flash-1017"]
   eciNames: ["DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017"]
   sources:
@@ -1601,9 +1669,11 @@
   scalingVector: recurrent-depth
   params: "~750B, with 28 layers looped twice (official)"
   openWeights: false
-  # Released 2026-11-23 to GLM Coding Plan subscribers (also ZCode and Z.ai Chat). Z.ai says the Model API opens after a security
-  # assessment and open weights follow safety hardening. No Epoch entry yet.
-  epochIds: []
+  # Released 2026-11-23 to GLM Coding Plan subscribers (also ZCode and Z.ai Chat). Z.ai said the Model API would open after a
+  # security assessment and open weights after safety hardening; by 2026-12-18 its docs list a Model API (glm-5.4), but there are
+  # still no weights on Hugging Face. Epoch dates it 2026-11-23 (API access).
+  epochIds: ["glm-5.4"]
+  eciNames: ["GLM-5.4"]
   sources:
     - https://docs.z.ai/guides/llm/glm-5.4
     - https://z.ai/blog/glm-5.4

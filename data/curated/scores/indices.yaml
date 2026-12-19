@@ -1,0 +1,1321 @@
+# Capability indices and independent leaderboards that are not fetched from Epoch. Format: data/curated/README.md.
+# Researched 2026-12-18. The benchmarks themselves are declared in benchmarks.yaml (group: index / agentic).
+#
+# aeci: Anthropic Epoch Capabilities Index, Anthropic's fork of Epoch's ECI (IRT over Epoch's public data plus
+#   hundreds of internal benchmark versions; scaled like ECI, Claude 3.5 Sonnet = 130). Values are the 4 Dec 2026 fit,
+#   read from the chart data embedded in Jared Kaplan's post (aria labels + the inline CSV behind Figures 2 and 3).
+#   Same data as Figure 1 of Anthropic Institute Working Paper 2026-04 ("AECI around 186 today" = the internal
+#   Nov 2026 point, labelled Model 7 in the paper's Figure 4 and recorded below as anthropic-model-7). Each refit rescales the index, so only this one fit is recorded here.
+#   Every AECI value is Anthropic-published (its own fit, mostly on internal benchmarks), so all rows are provenance: lab.
+#   Claude rows use best internal settings; OpenAI rows were scored by Anthropic from public settings, partly from its
+#   own runs, so they are not like-for-like with Claude rows and are not independent results.
+#   Not recorded (different fits, not comparable): Opus 5.5 System Card table (18 Sep fit), Fable 5.2 & Mythos 5.2
+#   System Card table (6 Nov fit), AI R&D Risk Update Dec 2026 chart (no labelled values), METR's assessment chart
+#   (no labelled values; only "Model 4 178.6").
+# mci, metr-50-th2: METR Q4 2026 capability update (2026-11-20); values from the JSON behind Figures 12 and 10.
+#   METR rows not in the registry: Claude 3 Opus, GPT-4 Turbo, GPT-5.1-Codex-Max.
+# aa-progress-index: Artificial Analysis Progress Index v1, read from the model list embedded in
+#   artificialanalysis.ai/evaluations/artificial-analysis-progress-index on 2026-12-18 (one entry per release, at its
+#   highest-scoring effort). The index is refit as results arrive, so values can drift slightly.
+newBenchmarks: []
+scores:
+  - model: claude-3.5-sonnet
+    benchmark: aeci
+    value: 130.0
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label '3.5 Sonnet'; best internal settings, plotted at internal release (Jun 2024); scale anchor (130)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-3.5-sonnet-oct
+    benchmark: aeci
+    value: 132.9
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label '3.6 Sonnet'; best internal settings, plotted at internal release (Oct 2024)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-3.7-sonnet
+    benchmark: aeci
+    value: 140.5
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label '3.7 Sonnet'; best internal settings, plotted at internal release (Feb 2025)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4
+    benchmark: aeci
+    value: 143.5
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4'; best internal settings, plotted at internal release (May 2025)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4.1
+    benchmark: aeci
+    value: 139.4
+    provenance: lab
+    effort: none
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4.1 (no thinking)'; no-thinking configuration, plotted at internal release (Jul 2025)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-sonnet-4.5
+    benchmark: aeci
+    value: 148.0
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Sonnet 4.5'; best internal settings, plotted at internal release (Sep 2025)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4.5
+    benchmark: aeci
+    value: 151.8
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4.5'; best internal settings, plotted at internal release (Nov 2025)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4.6
+    benchmark: aeci
+    value: 157.6
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4.6'; best internal settings, plotted at internal release (Jan 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-mythos-preview
+    benchmark: aeci
+    value: 168.0
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Mythos Preview'; best internal settings, plotted at internal release (Apr 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4.7
+    benchmark: aeci
+    value: 161.1
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4.7'; best internal settings, plotted at internal release (Apr 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-4.8
+    benchmark: aeci
+    value: 164.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 4.8'; best internal settings, plotted at internal release (May 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-fable-5
+    benchmark: aeci
+    value: 169.9
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Fable 5'; best internal settings, plotted at internal release (Jun 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-5
+    benchmark: aeci
+    value: 170.7
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 5'; best internal settings, plotted at internal release (Jul 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-fable-5.1
+    benchmark: aeci
+    value: 174.6
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Fable 5.1'; best internal settings, plotted at internal release (Aug 2026); Anthropic: point is an earlier internal version of the model"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-opus-5.5
+    benchmark: aeci
+    value: 177.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Opus 5.5'; best internal settings, plotted at internal release (Sep 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: anthropic-model-7
+    benchmark: aeci
+    value: 186.3
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart point 'Internal model (Nov 2026)', labelled Model 7 in Anthropic Institute Working Paper 2026-04 Figure 4 (anthropic.com/research/working-papers/2026-04); internal, unreleased"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: claude-fable-5.2
+    benchmark: aeci
+    value: 179.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'Fable 5.2'; best internal settings, plotted at internal release (Sep 2026)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-4
+    benchmark: aeci
+    value: 120.2
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-4'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-4o
+    benchmark: aeci
+    value: 127.3
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-4o'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: o1-preview
+    benchmark: aeci
+    value: 134.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'o1-preview'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: o1
+    benchmark: aeci
+    value: 142.5
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'o1'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: o3
+    benchmark: aeci
+    value: 148.8
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'o3'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-4.5
+    benchmark: aeci
+    value: 136.8
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-4.5'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows; value from the AECI-vs-loss chart (text rounds it to 137)"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-5
+    benchmark: aeci
+    value: 151.6
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-5'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-5.2
+    benchmark: aeci
+    value: 156.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-5.2'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-5.4
+    benchmark: aeci
+    value: 160.2
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-5.4'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-5.5
+    benchmark: aeci
+    value: 162.6
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-5.5'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-5.6-sol
+    benchmark: aeci
+    value: 165.8
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-5.6 Sol'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-6-astra
+    benchmark: aeci
+    value: 173.6
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-6 Astra'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-6.2-astra
+    benchmark: aeci
+    value: 176.4
+    provenance: lab
+    setting: "4 Dec 2026 AECI fit, chart label 'GPT-6.2 Astra'; Anthropic-published: scored by Anthropic (a competing lab) from OpenAI public settings, partly from its own runs, so not like-for-like with Claude rows"
+    date: 2026-12-04
+    source: "Jared Kaplan, \"Measuring model capabilities for pacing the frontier\" (Anthropic), AECI chart data"
+    url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - model: gpt-4o
+    benchmark: mci
+    value: 0.0
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-4o'; scale anchor"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-3.5-sonnet
+    benchmark: mci
+    value: 70.6
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude 3.5 Sonnet (Old)'; 95% CI -29.6 to 170.9"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: o1-preview
+    benchmark: mci
+    value: 140.2
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'o1-preview'; 95% CI 3.9 to 226.8"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-3.5-sonnet-oct
+    benchmark: mci
+    value: 192.0
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude 3.5 Sonnet (New)'; 95% CI 76.7 to 285.5"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: o1
+    benchmark: mci
+    value: 237.4
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'o1'; 95% CI 155.9 to 326.3"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-3.7-sonnet
+    benchmark: mci
+    value: 310.0
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude 3.7 Sonnet'; 95% CI 239.6 to 398.1"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: o3
+    benchmark: mci
+    value: 417.3
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'o3'; 95% CI 316.6 to 481.9"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4
+    benchmark: mci
+    value: 392.7
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4'; 95% CI 319.4 to 484.5"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.1
+    benchmark: mci
+    value: 398.5
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4.1'; 95% CI 331.6 to 486.7"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5
+    benchmark: mci
+    value: 478.6
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5'; 95% CI 433.0 to 543.3"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gemini-3-pro
+    benchmark: mci
+    value: 490.5
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Gemini 3 Pro'; 95% CI 448.6 to 550.2"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.5
+    benchmark: mci
+    value: 533.3
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4.5'; 95% CI 495.7 to 581.8"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.2
+    benchmark: mci
+    value: 551.5
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5.2'; 95% CI 515.9 to 596.9"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.6
+    benchmark: mci
+    value: 633.0
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4.6'; scale anchor"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.3-codex
+    benchmark: mci
+    value: 566.5
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5.3-Codex'; 95% CI 525.5 to 623.8"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gemini-3.1-pro
+    benchmark: mci
+    value: 568.9
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Gemini 3.1 Pro'; 95% CI 514.1 to 633.9"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.4
+    benchmark: mci
+    value: 593.2
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5.4'; 95% CI 559.7 to 638.0"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-mythos-preview
+    benchmark: mci
+    value: 671.2
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Mythos Preview (early)'; 95% CI 637.5 to 761.4"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.7
+    benchmark: mci
+    value: 631.2
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4.7'; 95% CI 589.0 to 688.7"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.5
+    benchmark: mci
+    value: 705.7
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5.5'; 95% CI 657.8 to 817.1"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.8
+    benchmark: mci
+    value: 708.6
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 4.8'; 95% CI 661.3 to 784.3"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-fable-5
+    benchmark: mci
+    value: 778.7
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Fable 5'; 95% CI 712.9 to 890.9"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.6-sol
+    benchmark: mci
+    value: 738.3
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-5.6 Sol'; 95% CI 681.6 to 855.8"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-5
+    benchmark: mci
+    value: 796.2
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 5'; 95% CI 735.9 to 910.1"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-fable-5.1
+    benchmark: mci
+    value: 839.1
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Fable 5.1'; 95% CI 753.7 to 1019.1"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-6-astra
+    benchmark: mci
+    value: 859.0
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'GPT-6 Astra'; 95% CI 761.1 to 1085.3"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-5.5
+    benchmark: mci
+    value: 854.1
+    provenance: independent
+    setting: "MCI fit on TH1.1, TH2 and MirrorCode tasks; METR label 'Claude Opus 5.5'; 95% CI 765.2 to 1069.3"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 12 data (METR Capability Index)"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-4o
+    benchmark: metr-50-th2
+    value: 7.1
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 4 to 14 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: o1
+    benchmark: metr-50-th2
+    value: 35.3
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 16 to 66 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5
+    benchmark: metr-50-th2
+    value: 180.6
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 98 to 334 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.5
+    benchmark: metr-50-th2
+    value: 275.4
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 145 to 511 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.6
+    benchmark: metr-50-th2
+    value: 384.0
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 193 to 730 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.4
+    benchmark: metr-50-th2
+    value: 356.7
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 199 to 592 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.7
+    benchmark: metr-50-th2
+    value: 503.0
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 258 to 938 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.5
+    benchmark: metr-50-th2
+    value: 664.3
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 366 to 1116 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-4.8
+    benchmark: metr-50-th2
+    value: 710.6
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 367 to 1268 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-fable-5
+    benchmark: metr-50-th2
+    value: 934.7
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 535 to 1939 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-5.6-sol
+    benchmark: metr-50-th2
+    value: 716.6
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 393 to 1239 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-5
+    benchmark: metr-50-th2
+    value: 1194.8
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 567 to 5175 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-fable-5.1
+    benchmark: metr-50-th2
+    value: 1812.9
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 719 to 18464 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-6-astra
+    benchmark: metr-50-th2
+    value: 2416.3
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 792 to 158701 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: claude-opus-5.5
+    benchmark: metr-50-th2
+    value: 2337.4
+    provenance: independent
+    setting: "TH1.1 + TH2 combined suite, METR ReAct scaffold at xhigh or higher effort; 95% CI 715 to 75177 min"
+    date: 2026-11-20
+    source: "METR Q4 2026 capability update, Figure 10 data"
+    url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - model: gpt-4
+    benchmark: aa-progress-index
+    value: 141.7
+    provenance: independent
+    setting: "AA entry 'GPT-4' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-4o
+    benchmark: aa-progress-index
+    value: 165.1
+    provenance: independent
+    setting: "AA entry 'GPT-4o (May '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: o1-preview
+    benchmark: aa-progress-index
+    value: 226.3
+    provenance: independent
+    setting: "AA entry 'o1-preview' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: o1
+    benchmark: aa-progress-index
+    value: 227.9
+    provenance: independent
+    setting: "AA entry 'o1' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: o3-mini
+    benchmark: aa-progress-index
+    value: 220
+    provenance: independent
+    effort: high
+    setting: "AA entry 'o3-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: o3
+    benchmark: aa-progress-index
+    value: 257.9
+    provenance: independent
+    setting: "AA entry 'o3' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: o4-mini
+    benchmark: aa-progress-index
+    value: 247.6
+    provenance: independent
+    effort: high
+    setting: "AA entry 'o4-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5
+    benchmark: aa-progress-index
+    value: 271.2
+    provenance: independent
+    effort: high
+    setting: "AA entry 'GPT-5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.1
+    benchmark: aa-progress-index
+    value: 274.9
+    provenance: independent
+    effort: high
+    setting: "AA entry 'GPT-5.1 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.2
+    benchmark: aa-progress-index
+    value: 294.5
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'GPT-5.2 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.3-codex
+    benchmark: aa-progress-index
+    value: 300.7
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'GPT-5.3 Codex (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.4
+    benchmark: aa-progress-index
+    value: 309.1
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'GPT-5.4 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.5
+    benchmark: aa-progress-index
+    value: 320
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'GPT-5.5 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.6-luna
+    benchmark: aa-progress-index
+    value: 311.2
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-5.6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.6-terra
+    benchmark: aa-progress-index
+    value: 323.9
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-5.6 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-5.6-sol
+    benchmark: aa-progress-index
+    value: 331.7
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-5.6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6-astra
+    benchmark: aa-progress-index
+    value: 351.7
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6-sol
+    benchmark: aa-progress-index
+    value: 336.9
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6-luna
+    benchmark: aa-progress-index
+    value: 316.3
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6.1-sol
+    benchmark: aa-progress-index
+    value: 350.3
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6.1 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6.1-terra
+    benchmark: aa-progress-index
+    value: 346.3
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6.1 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6.2-astra
+    benchmark: aa-progress-index
+    value: 363.4
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'GPT-6.2 Astra (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6.2-sol
+    benchmark: aa-progress-index
+    value: 355.0
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6.2 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gpt-6.3-astra
+    benchmark: aa-progress-index
+    value: 368.5
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GPT-6.3 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-3.5-sonnet
+    benchmark: aa-progress-index
+    value: 160.8
+    provenance: independent
+    setting: "AA entry 'Claude 3.5 Sonnet (June '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-3.5-sonnet-oct
+    benchmark: aa-progress-index
+    value: 170.2
+    provenance: independent
+    setting: "AA entry 'Claude 3.5 Sonnet (Oct '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-3.7-sonnet
+    benchmark: aa-progress-index
+    value: 206.7
+    provenance: independent
+    setting: "AA entry 'Claude 3.7 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-4
+    benchmark: aa-progress-index
+    value: 237.6
+    provenance: independent
+    setting: "AA entry 'Claude 4 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4
+    benchmark: aa-progress-index
+    value: 233.9
+    provenance: independent
+    setting: "AA entry 'Claude 4 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4.1
+    benchmark: aa-progress-index
+    value: 242.1
+    provenance: independent
+    setting: "AA entry 'Claude 4.1 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-4.5
+    benchmark: aa-progress-index
+    value: 261.7
+    provenance: independent
+    setting: "AA entry 'Claude 4.5 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4.5
+    benchmark: aa-progress-index
+    value: 283.6
+    provenance: independent
+    setting: "AA entry 'Claude Opus 4.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4.6
+    benchmark: aa-progress-index
+    value: 295.1
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Opus 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-4.6
+    benchmark: aa-progress-index
+    value: 291.8
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Sonnet 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4.7
+    benchmark: aa-progress-index
+    value: 311.2
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Opus 4.7 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-4.8
+    benchmark: aa-progress-index
+    value: 317.2
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Opus 4.8 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-fable-5
+    benchmark: aa-progress-index
+    value: 330.1
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Fable 5 (Max, Opus 4.8 Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-5
+    benchmark: aa-progress-index
+    value: 310.5
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Sonnet 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-5
+    benchmark: aa-progress-index
+    value: 334.8
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Opus 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-fable-5.1
+    benchmark: aa-progress-index
+    value: 343.0
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Fable 5.1 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-5.5
+    benchmark: aa-progress-index
+    value: 353.6
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'Claude Opus 5.5 (Xhigh, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-5.5
+    benchmark: aa-progress-index
+    value: 350.6
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Sonnet 5.5 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-fable-5.2
+    benchmark: aa-progress-index
+    value: 366.3
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Fable 5.2 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-2.5-pro
+    benchmark: aa-progress-index
+    value: 245.0
+    provenance: independent
+    setting: "AA entry 'Gemini 2.5 Pro' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-2.5-flash
+    benchmark: aa-progress-index
+    value: 226.3
+    provenance: independent
+    setting: "AA entry 'Gemini 2.5 Flash (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3-pro
+    benchmark: aa-progress-index
+    value: 290.0
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 3 Pro Preview (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3-flash
+    benchmark: aa-progress-index
+    value: 289.3
+    provenance: independent
+    setting: "AA entry 'Gemini 3 Flash Preview (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.1-pro
+    benchmark: aa-progress-index
+    value: 298.7
+    provenance: independent
+    setting: "AA entry 'Gemini 3.1 Pro Preview' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.5-flash
+    benchmark: aa-progress-index
+    value: 304.4
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 3.5 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.5-flash-lite
+    benchmark: aa-progress-index
+    value: 272.9
+    provenance: independent
+    setting: "AA entry 'Gemini 3.5 Flash-Lite' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.6-flash
+    benchmark: aa-progress-index
+    value: 304.5
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 3.6 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.7-flash
+    benchmark: aa-progress-index
+    value: 316.7
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 3.7 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-3.8-flash
+    benchmark: aa-progress-index
+    value: 321.4
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 3.8 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-4-argon
+    benchmark: aa-progress-index
+    value: 344.9
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 4 Argon (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-4-carbon
+    benchmark: aa-progress-index
+    value: 354.0
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Gemini 4 Carbon (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-4-hydrogen
+    benchmark: aa-progress-index
+    value: 347.1
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'Gemini 4 Hydrogen (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-4-neon
+    benchmark: aa-progress-index
+    value: 359.4
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'Gemini 4 Neon (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-3
+    benchmark: aa-progress-index
+    value: 195.2
+    provenance: independent
+    setting: "AA entry 'Grok 3' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4
+    benchmark: aa-progress-index
+    value: 261.9
+    provenance: independent
+    setting: "AA entry 'Grok 4' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4-fast
+    benchmark: aa-progress-index
+    value: 248.6
+    provenance: independent
+    setting: "AA entry 'Grok 4 Fast (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4.20
+    benchmark: aa-progress-index
+    value: 276.1
+    provenance: independent
+    setting: "AA entry 'Grok 4.20 0309 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4.3
+    benchmark: aa-progress-index
+    value: 276.9
+    provenance: independent
+    effort: medium
+    setting: "AA entry 'Grok 4.3 (Medium)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4.5
+    benchmark: aa-progress-index
+    value: 311.3
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Grok 4.5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4.6
+    benchmark: aa-progress-index
+    value: 320.6
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Grok 4.6 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: grok-4.7
+    benchmark: aa-progress-index
+    value: 320.5
+    provenance: independent
+    effort: high
+    setting: "AA entry 'Grok 4.7 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v3
+    benchmark: aa-progress-index
+    value: 177.9
+    provenance: independent
+    setting: "AA entry 'DeepSeek V3 (Dec '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-r1
+    benchmark: aa-progress-index
+    value: 209.0
+    provenance: independent
+    setting: "AA entry 'DeepSeek R1 (Jan '25)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v4-pro
+    benchmark: aa-progress-index
+    value: 291.6
+    provenance: independent
+    effort: max
+    setting: "AA entry 'DeepSeek V4 Pro 0424 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v4-pro
+    benchmark: aa-progress-index
+    value: 309.1
+    provenance: independent
+    effort: max
+    setting: "AA entry 'DeepSeek V4 Pro 0813 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v4.1-flash
+    benchmark: aa-progress-index
+    value: 318.0
+    provenance: independent
+    effort: max
+    setting: "AA entry 'DeepSeek V4.1 Flash (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v4.1-flash
+    benchmark: aa-progress-index
+    value: 321.1
+    provenance: independent
+    effort: max
+    setting: "AA entry 'DeepSeek V4.1 Flash 1017 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: deepseek-v4.1-flash
+    benchmark: aa-progress-index
+    value: 330.2
+    provenance: independent
+    effort: high
+    setting: "checkpoint: 1214; AA entry 'DeepSeek V4.1 Flash 1214 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: qwen3
+    benchmark: aa-progress-index
+    value: 209.4
+    provenance: independent
+    setting: "AA entry 'Qwen3 235B A22B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: qwen3.5
+    benchmark: aa-progress-index
+    value: 271.5
+    provenance: independent
+    setting: "AA entry 'Qwen3.5 397B A17B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: qwen3.8-max
+    benchmark: aa-progress-index
+    value: 319.1
+    provenance: independent
+    setting: "AA entry 'Qwen3.8 Max' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: qwen3.8-max
+    benchmark: aa-progress-index
+    value: 321.9
+    provenance: independent
+    setting: "AA entry 'Qwen3.8 Max (0902)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: qwen4-max
+    benchmark: aa-progress-index
+    value: 334.2
+    provenance: independent
+    setting: "AA entry 'Qwen4 Max' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: kimi-k2
+    benchmark: aa-progress-index
+    value: 212.0
+    provenance: independent
+    setting: "AA entry 'Kimi K2' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: kimi-k2.5
+    benchmark: aa-progress-index
+    value: 269.7
+    provenance: independent
+    setting: "AA entry 'Kimi K2.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: kimi-k3
+    benchmark: aa-progress-index
+    value: 319.9
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Kimi K3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: kimi-k3.1-pro
+    benchmark: aa-progress-index
+    value: 337.2
+    provenance: independent
+    setting: "AA entry 'Kimi K3.1 Pro' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: glm-5
+    benchmark: aa-progress-index
+    value: 280.0
+    provenance: independent
+    setting: "AA entry 'GLM-5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: glm-5.3
+    benchmark: aa-progress-index
+    value: 319.8
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GLM-5.3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: glm-5.4
+    benchmark: aa-progress-index
+    value: 329.1
+    provenance: independent
+    effort: max
+    setting: "AA entry 'GLM-5.4 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
+    date: 2026-12-18
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index

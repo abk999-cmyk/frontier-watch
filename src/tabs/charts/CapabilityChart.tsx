@@ -16,7 +16,18 @@ import { openModel } from '../../lib/ui-state.ts';
 import { alpha, Chart, ClearFiltersButton, DataTable, EmptyState, fmtHorizon, LabCell, labSymbol, monthOf, Readout, SearchSelect, tipHead, tipHint, tipRows, ViewToggle, xZoom, type View } from './common.tsx';
 import { ALL_GROUPS, useChartFilters, useModelScope } from './filters.tsx';
 
-type Metric = 'eci' | 'metr' | 'bench';
+type Metric = 'index' | 'metr' | 'bench';
+
+/** Capability indices on IRT-style scales. ECI comes from Epoch's trend feed (every model Epoch rates);
+ *  the others are registry-model records from scores.json. */
+const INDEX_IDS = ['eci', 'aeci', 'mci', 'aa-progress-index'] as const;
+type IndexId = (typeof INDEX_IDS)[number];
+const INDEX_NOTE: Record<IndexId, string> = {
+  eci: 'ECI covers all models Epoch rates, not just the registry. ',
+  aeci: "AECI is Anthropic's own fit of the ECI method (Kaplan, Dec 2026): Claude values are Anthropic-reported, OpenAI values were scored by Anthropic from public settings, and the scale is not comparable with Epoch's ECI. ",
+  mci: "METR's index over its own agentic task suites, anchored at GPT-4o = 0. ",
+  'aa-progress-index': "Artificial Analysis's cross-era IRT scale over all of its evaluations. ",
+};
 
 interface P {
   key: string;
@@ -46,16 +57,23 @@ export default function CapabilityChart() {
   const { inRange, clearAll } = useChartFilters();
   const { keep, picked, highlight } = useModelScope();
 
-  const [metric, setMetric] = useState<Metric>('eci');
+  const [metric, setMetric] = useState<Metric>('index');
+  const [indexId, setIndexId] = useState<IndexId>('eci');
   const benchChoices = useMemo(
     () =>
       core.benchmarks
-        .filter((b) => b.id !== 'eci' && (trends.frontierByBenchmark[b.id]?.length ?? 0) > 0)
+        .filter((b) => !(INDEX_IDS as readonly string[]).includes(b.id) && (trends.frontierByBenchmark[b.id]?.length ?? 0) > 0)
         .sort((a, b) => BENCH_GROUP_ORDER.indexOf(a.group) - BENCH_GROUP_ORDER.indexOf(b.group)),
     [core.benchmarks, trends.frontierByBenchmark],
   );
   const [benchId, setBenchId] = useState<string>(() => benchChoices.find((b) => b.id === 'hle')?.id ?? benchChoices[0]?.id ?? '');
-  const bench: Benchmark | undefined = benchChoices.find((b) => b.id === benchId);
+  const isEci = metric === 'index' && indexId === 'eci';
+  // A non-ECI index reads like a benchmark: each registry model's best record.
+  const bench: Benchmark | undefined = metric === 'index' ? core.benchmarks.find((b) => b.id === indexId) : benchChoices.find((b) => b.id === benchId);
+  const indexOptions = useMemo(
+    () => INDEX_IDS.filter((id) => id === 'eci' || (trends.frontierByBenchmark[id]?.length ?? 0) > 0).map((id) => ({ value: id, label: core.benchmarks.find((b) => b.id === id)?.short ?? id.toUpperCase() })),
+    [core.benchmarks, trends.frontierByBenchmark],
+  );
   const [showCI, setShowCI] = useState(false);
   const [showPretrain, setShowPretrain] = useState(true);
   const [showVectors, setShowVectors] = useState(true);
@@ -65,7 +83,7 @@ export default function CapabilityChart() {
 
   // All points for the chosen metric (before filters).
   const all = useMemo<P[]>(() => {
-    if (metric === 'eci')
+    if (isEci)
       return trends.eci.map((p, i) => ({ key: `e${i}`, t: toTime(p.date), y: p.eci, lo: p.low, hi: p.high, name: p.name, modelId: p.modelId, g: p.labGroup, date: p.date, org: p.org, open: p.open }));
     if (metric === 'metr')
       return trends.metr.map((p, i) => ({ key: `m${i}`, t: toTime(p.date), y: p.p50, lo: p.p50Low, hi: p.p50High, name: p.name, modelId: p.modelId, g: p.labGroup, date: p.date }));
@@ -77,9 +95,9 @@ export default function CapabilityChart() {
       out.push({ key: m.id, t: toTime(m.released), y: r.v, lo: r.x?.ciLow, hi: r.x?.ciHigh, name: m.name, modelId: m.id, g: m.labGroup, date: m.released });
     }
     return out;
-  }, [metric, bench, trends, core.models, idx]);
+  }, [metric, isEci, bench, trends, core.models, idx]);
 
-  const higherIsBetter = metric === 'bench' ? (bench?.higherIsBetter ?? true) : true;
+  const higherIsBetter = metric === 'metr' || isEci ? true : (bench?.higherIsBetter ?? true);
   const pts = useMemo(() => all.filter((p) => Number.isFinite(p.t) && Number.isFinite(p.y) && keep({ ...p, date: p.t })), [all, keep]);
   const pickedKeys = useMemo(() => (highlight ? new Set(pts.filter((p) => picked(p)).map((p) => p.key)) : null), [pts, picked, highlight]);
   const front = useMemo(() => frontier(pts, (p) => p.t, (p) => p.y, higherIsBetter), [pts, higherIsBetter]);
@@ -100,11 +118,11 @@ export default function CapabilityChart() {
     [core.scalingVectors, core.models, inRange],
   );
 
-  const unit = metric === 'eci' ? 'index' : metric === 'metr' ? 'minutes' : (bench?.unit ?? 'pct');
+  const unit = isEci ? 'index' : metric === 'metr' ? 'minutes' : (bench?.unit ?? 'pct');
   const logY = unit === 'minutes';
   const fmtY = useCallback((v: number) => (unit === 'minutes' ? fmtHorizon(v) : unit === 'index' ? v.toFixed(1) : fmtValue(v, unit)), [unit]);
   const axisY = useCallback((v: number) => (unit === 'minutes' ? fmtHorizon(v) : unit === 'pct' ? `${v}%` : String(v)), [unit]);
-  const metricName = metric === 'eci' ? 'ECI' : metric === 'metr' ? 'METR 50% horizon' : (bench?.short ?? 'Score');
+  const metricName = isEci ? 'ECI' : metric === 'metr' ? 'METR 50% horizon' : (bench?.short ?? 'Score');
 
   // Latest-12-month frontier pace, for the readout.
   const pace = useMemo(() => {
@@ -114,9 +132,9 @@ export default function CapabilityChart() {
     const f = fitPoints(w, logY ? 'exponential' : 'linear');
     if (!f) return null;
     if (f.kind === 'exponential') return `doubling every ${(f.doublingTime * 12).toFixed(1)} mo`;
-    if (f.kind === 'linear') return `${f.slope >= 0 ? '+' : ''}${f.slope.toFixed(1)}${unit === 'pct' ? ' pts' : unit === 'index' ? ' ECI' : ''} / yr`;
+    if (f.kind === 'linear') return `${f.slope >= 0 ? '+' : ''}${f.slope.toFixed(1)}${unit === 'pct' ? ' pts' : unit === 'index' ? ` ${metricName}` : ''} / yr`;
     return null;
-  }, [front, logY, unit]);
+  }, [front, logY, unit, metricName]);
 
   const groups = useMemo(() => ALL_GROUPS.filter((g) => pts.some((p) => p.g === g)), [pts]);
 
@@ -292,7 +310,7 @@ export default function CapabilityChart() {
   return (
     <Panel
       kicker="Capability over time"
-      title={metric === 'eci' ? 'Epoch Capabilities Index, every model Epoch scores' : metric === 'metr' ? 'METR 50% time horizon' : `${bench?.name ?? 'Benchmark'}: each model's best score`}
+      title={isEci ? 'Epoch Capabilities Index, every model Epoch scores' : metric === 'metr' ? 'METR 50% time horizon' : metric === 'index' ? `${bench?.name ?? 'Index'}, registry models` : `${bench?.name ?? 'Benchmark'}: each model's best score`}
       actions={
         <>
           <Segmented<Metric>
@@ -300,18 +318,19 @@ export default function CapabilityChart() {
             value={metric}
             onChange={setMetric}
             options={[
-              { value: 'eci', label: 'ECI' },
+              { value: 'index', label: 'Index' },
               { value: 'metr', label: 'METR 50%' },
               { value: 'bench', label: 'Benchmark…' },
             ]}
           />
+          {metric === 'index' && <Segmented<IndexId> label="Index" value={indexId} onChange={setIndexId} options={indexOptions} />}
           {metric === 'bench' && <SearchSelect label="Benchmark" value={benchId} onChange={setBenchId} options={benchOptions} align="end" />}
           <ViewToggle value={view} onChange={setView} />
         </>
       }
       footer={
         <>
-          Frontier = best score so far by release date, within the current filters. {metric === 'eci' && 'ECI covers all models Epoch rates, not just the registry; '}
+          Frontier = best score so far by release date, within the current filters. {metric === 'index' && INDEX_NOTE[indexId]}
           {metric === 'metr' && 'METR horizons via Epoch; log scale. '}
           Drag or use the slider to zoom (shift + wheel zooms). Click a registry model for details.
           {(pretrainLines.length === 0 || vectorLines.length === 0) && (

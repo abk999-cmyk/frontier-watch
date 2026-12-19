@@ -1,5 +1,6 @@
 # Hyperscaler capital expenditure by CALENDAR quarter, 2022-Q1 to the latest reported quarter.
-# Researched 2026-09-24; calendar 2026-Q3 (Microsoft FY27 Q1, Alphabet, Amazon, Meta) and guidance added 2026-11-14.
+# Researched 2026-09-24; calendar 2026-Q3 (Microsoft FY27 Q1, Alphabet, Amazon, Meta) and guidance added 2026-11-14;
+# Oracle FY27 Q2 (2026-Q4) added and all guidance re-checked 2026-12-18.
 # Values in billions of USD (three decimals = the filing's $ millions).
 #
 # Format
@@ -19,7 +20,7 @@
 # YTD minus the prior YTD (Q4 = 10-K annual minus 9-month YTD). Values are as FIRST reported for that period, except
 # Meta 2022-2023, which use the net figures from Meta's earnings releases (see definition).
 # Cross-checks: every Microsoft quarter matches "cash paid for PP&E" in the CFO's earnings remarks; Alphabet 2025-Q3..2026-Q3,
-# Amazon 2026-Q2..Q3, Oracle FY26 Q1..FY27 Q1 and all Meta quarters match the companies' earnings releases; cash PP&E +
+# Amazon 2026-Q2..Q3, Oracle FY26 Q1..FY27 Q2 and all Meta quarters match the companies' earnings releases; cash PP&E +
 # finance-lease ROU reproduces Epoch's "broad capex" exactly for Microsoft and Amazon for every quarter 2022-Q1..2025-Q4.
 
 definition: >-
@@ -57,7 +58,8 @@ financeLeasesBasis:
     leases as not material for 2022-2023), so earlier quarters are null.
   oracle: >-
     ROU assets obtained in exchange for finance-lease liabilities, only where a standalone quarter can be derived from
-    filings (2025-Q3, 2026-Q2, 2026-Q3); the other quarters are null.
+    filings (2025-Q3 onward); earlier quarters are null. 2025-Q4 and 2026-Q1 became derivable from the prior-year
+    six-month comparative (2.142) in the FY27 Q2 10-Q; FY26's four quarters sum to the 10-K's 4.946.
 
 fiscalMapping: >-
   Alphabet, Amazon and Meta use calendar fiscal years (quarter = calendar quarter). Microsoft's fiscal year ends
@@ -175,15 +177,18 @@ quarters:
   - { company: oracle, quarter: 2025-Q1, capex: 5.862, financeLeases: null, period: "2024-12-01..2025-02-28", note: "FY25 Q3, Dec 2024-Feb 2025", url: https://www.sec.gov/Archives/edgar/data/1341439/000095017025037143/0000950170-25-037143-index.htm }
   - { company: oracle, quarter: 2025-Q2, capex: 9.08, financeLeases: null, period: "2025-03-01..2025-05-31", note: "FY25 Q4, Mar 2025-May 2025", url: https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/0000950170-25-087926-index.htm }
   - { company: oracle, quarter: 2025-Q3, capex: 8.502, financeLeases: 1.122, period: "2025-06-01..2025-08-31", note: "FY26 Q1, Jun 2025-Aug 2025", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525200095/0001193125-25-200095-index.htm }
-  - { company: oracle, quarter: 2025-Q4, capex: 12.033, financeLeases: null, period: "2025-09-01..2025-11-30", note: "FY26 Q2, Sep 2025-Nov 2025", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/0001193125-25-315925-index.htm }
-  - { company: oracle, quarter: 2026-Q1, capex: 18.635, financeLeases: null, period: "2025-12-01..2026-02-28", note: "FY26 Q3, Dec 2025-Feb 2026", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/0001193125-26-101045-index.htm }
+  - { company: oracle, quarter: 2025-Q4, capex: 12.033, financeLeases: 1.02, period: "2025-09-01..2025-11-30", note: "FY26 Q2, Sep 2025-Nov 2025", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/0001193125-25-315925-index.htm }
+  - { company: oracle, quarter: 2026-Q1, capex: 18.635, financeLeases: 1.277, period: "2025-12-01..2026-02-28", note: "FY26 Q3, Dec 2025-Feb 2026", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526101045/0001193125-26-101045-index.htm }
   - { company: oracle, quarter: 2026-Q2, capex: 16.493, financeLeases: 1.527, period: "2026-03-01..2026-05-31", note: "FY26 Q4, Mar 2026-May 2026", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/0001193125-26-277521-index.htm }
   - { company: oracle, quarter: 2026-Q3, capex: 28.499, financeLeases: 1.539, period: "2026-06-01..2026-08-31", note: "FY27 Q1, Jun 2026-Aug 2026", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/0001193125-26-389274-index.htm }
-  # Oracle FY27 Q2 (Sep-Nov 2026 = 2026-Q4) is not reported yet; as of 2026-11-14 the latest Oracle 10-Q on EDGAR is FY27 Q1 (filed 2026-09-11).
+  - { company: oracle, quarter: 2026-Q4, capex: 30.825, financeLeases: 1.425, period: "2026-09-01..2026-11-30", note: "FY27 Q2, Sep 2026-Nov 2026 (10-Q filed 2026-12-15; six-month YTD 59.324 minus Q1 28.499, matching the earnings release). Early capacity delivery, including the completed Abilene campus, pulled capex forward from Q3; Oracle's non-GAAP net cash outlay for capex was 25.493", url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/0001193125-26-497485-index.htm }
+  # Calendar 2026-Q4 for Microsoft (FY27 Q2), Alphabet, Amazon and Meta is reported in late January 2027.
 
 guidance:        # latest forward capex guidance per company (earlier ranges in note). No company gave a 2027 dollar figure on its Q3 2026 call.
+  # 2026-12-18 check: no change for Amazon, Alphabet, Meta or Microsoft since their Q3 calls (their 8-Ks since 2026-11-25
+  # cover a debt offering, a shareholder vote and an officer designation; no capex update found from December conferences).
   - { company: amazon, year: 2026, period: "CY2026", low: 220, high: 220, basis: "cash capex, net of proceeds and incentives (approximate point estimate)", stated: 2026-07-30, note: "Jassy on the Q2 2026 call: about $220B in 2026, up from about $200B (given Feb 2026, held in Apr 2026); raised mainly on higher memory prices. Kept with Q3 results on 2026-10-29 (\"We continue to expect 2026 cash capital expenditures to be approximately $220 billion\"); Jassy said Amazon expects to spend meaningfully more in 2027 but gave no figure.", url: "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm" }
   - { company: google, year: 2026, period: "CY2026", low: 195, high: 205, basis: "purchases of property and equipment", stated: 2026-07-22, note: "Raised from $180-190B on the Q2 2026 call because capacity delivery sped up. Kept on the Q3 call (2026-10-28), when Q3 was about 65% servers and networking, 35% data centers. Alphabet expects capex to \"increase significantly in 2027\", with details on the Q4 call; no 2027 figure yet.", url: "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf" }
   - { company: meta, year: 2026, period: "CY2026", low: 135, high: 145, basis: "capex including principal payments on finance leases (Meta headline)", stated: 2026-10-21, note: "Narrowed from $130-145B (Jul 2026), which narrowed $125-145B (Apr 2026), itself raised from $115-135B (Jan 2026) on higher component prices. For 2027 Meta is \"still developing our budget and capacity plans\" and expects \"to continue investing aggressively\"; no figure until the Q4 call.", url: "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm" }
   - { company: microsoft, year: 2026, period: "CY2026", low: 170, high: 170, basis: "capital expenditures including finance leases (Microsoft headline); approximate", stated: 2026-10-28, note: "About $170B for calendar 2026 \"due to the 3P capacity delays\", down from about $175B (2026-07-29; cut from about $190B on 2026-04-29 only by the FY27 useful-life change that moves some datacenter leases from finance to operating). Q2 FY27 (Oct-Dec 2026) guided at over $50B, with capex accelerating in H2 FY27 as the delayed third-party capacity lands. No FY27 or CY2027 total given.", url: "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1" }
-  - { company: oracle, year: 2027, period: "FY2027 (Jun 2026-May 2027)", low: 90, high: 95, basis: "gross capital expenditures", stated: 2026-06-10, note: "Given with FY26 Q4 results and kept on 2026-09-10 (FY27 Q1). Net cash capex, after customer prepayments and vendor financing, is expected to be no more than about $70B. FY26 actual was $55.7B. At its 2026-10-28 Investor Day Oracle said capex peaks in FY27-FY28 and steps down in FY29, without restating a dollar range.", url: "https://www.investing.com/news/company-news/oracle-q1-fy2027-slides-cloud-infrastructure-surges-121-guides-90b-93CH-4897025" }
+  - { company: oracle, year: 2027, period: "FY2027 (Jun 2026-May 2027)", low: 90, high: 95, basis: "gross capital expenditures", stated: 2026-06-10, note: "Given with FY26 Q4 results, kept on 2026-09-10 (FY27 Q1) and reaffirmed with FY27 Q2 results on 2026-12-14: \"$90 to $95 billion\" gross and \"approximately $70 billion\" net cash outlay (after customer prepayments and vendor financing). Q2 capex was pulled forward from Q3, so Q3 and Q4 \"will be lighter\"; capex for this cycle peaks over FY27-FY28. FY26 actual was $55.7B.", url: "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm" }

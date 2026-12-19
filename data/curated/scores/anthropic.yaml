@@ -95,6 +95,21 @@
 #   conflict: Harbor Hub TB 3.0 board now shows Opus 5 (mini-SWE-agent, max) 42.7 and Fable 5 (Claude Code) 34.0 vs 43.3
 #     (Opus 5 card) and 33.8 (TB 3.0 announcement); earlier values kept, not duplicated
 #   gap: no new ARC-AGI-3 rows for Claude since 2026-11-14 (Opus 5.5 / Fable 5.1 still ARC-AGI-1/2 only)
+#
+# 2026-12-18 update (no new released Claude model since Fable/Mythos 5.2 per anthropic.com/news; Dec 10 risk updates;
+#   leaderboards). No score rows added:
+#   anthropic-model-7 (internal "Model 7"): its only tracked number is AECI 186.3 (Kaplan's 4 Dec fit), recorded in
+#     scores/indices.yaml with the other AECI rows. The AI R&D Risk Update
+#     (assets.claude.com/5138206b…pdf) and Alignment Risk Update report only AECI (Anthropic's internal ECI, not comparable
+#     with Epoch's ECI), internal no-CoT suites (14k Sonnet-5.5-token 50% horizon on math/science), the public No-CoT
+#     Reasoning Index (Model 7 "above the difficulty ceiling of 177", no point value; not tracked) and behavioural-audit
+#     metrics. No cyber, bio or SWE/agentic benchmark values for Model 7
+#   finding: the AI R&D update says METR's "Model 3" is now released as Claude Mythos 5.2 (later snapshot)
+#   gap: no new Claude rows since 2026-11-29 on tbench.ai / Harbor Hub TB 4.1, TB 4.0 or TB-Science 0.1, Scale SWE-Bench Pro
+#     V1/V2, MCP Atlas, Toolathlon-Verified (last updated 2026-08-30) or ARC-AGI-3 (Opus 5.5 / Fable 5.1 still have none).
+#     ARC Prize does list Opus 4.6 (max, 0.51) and Opus 4.7 (high, 0.18) on ARC-AGI-3 standard, never recorded here
+#   finding: the Gemini Helium card quotes Sonnet 5.5 TB 4.1 63.9 (= tbench.ai 63.94) and TB-Science 59.9 (= Sonnet 5.5 card);
+#     both already recorded
 
 newBenchmarks:
   - id: toolathlon-verified

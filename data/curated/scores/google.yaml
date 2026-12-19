@@ -38,6 +38,23 @@
 # - Scale SWE-Bench Pro V2 (ids declared in china.yaml, copied here) had Argon and 3.8 Flash rows from Sep-Oct that were not
 #   recorded on 2026-11-14; added now. The Harbor Hub TB 4.0 board (tbench.ai now shows 4.1 only) has Argon and 3.1 Pro rows
 #   that were absent from the 2026-11-04 tbench.ai snapshot; added with the retrieval date.
+# 2026-12-18 update (Gemini Helium model card / eval-methodology PDF / launch post / Safety & Security report; leaderboards):
+# - Gemini Helium (GA 2026-12-18, adapted from Gemini 4 Hydrogen): its table has only TB 4.1, TB-Science 0.1 and HLE-Diamond on
+#   tracked ids. Skipped untracked rows: AA Index v5.1, SWE-sweep, Agents' Last Exam v1.1, AutomationBench v1.5, MKA,
+#   Video-MME-v2, GraphWalks (+ AA-Briefcase, Code Arena WebDev, Agent Arena, TrustyWebBench, CWE-bench v2, AutoBaxBench in the
+#   post and safety report).
+# - conflict: the Helium card re-reports Hydrogen on TB 4.1 as 59.7 and TB-Science as 52.9, both self-computed with the
+#   Antigravity CLI harness, vs 57.0 / 51.4 with mini-swe-agent in Hydrogen's own card. Different harnesses, so both kept.
+#   Its Hydrogen HLE-Diamond (58.8) matches the existing row and is not duplicated.
+# - gap: the Helium Safety & Security report gives FSF bio results as targeted expert red-teaming only (bio and cyber CCLs
+#   "cannot be ruled out"), plus safeguard jailbreak/refusal rates. No WMDP / VMQA / LAB-Bench / VCT numbers.
+# - gap: Gemini 4 Neon's model card and eval PDF are unchanged since 2026-11-18. Gemini Titanium (2026-12-16, cyber-only,
+#   Fairwind Beacon), Gemini Decision 2, Gemini 4 Live / Live 1 / Live Duplex 1 and Gemini Transcribe 1 are not in models.yaml
+#   (Titanium's post reports only untracked cyber benchmarks: SEC-bench Pro, ExploitBench, WebExploitBench, SRE-Bench, etc.).
+# - ARC-AGI-3: ARC Prize added Neon Provider Adapter results between 2026-12-07 and 2026-12-13 (Wayback); Neon's standard-harness
+#   run is "incomplete after repeated blank API responses". Hydrogen and Helium still have no ARC-AGI-3 entry.
+# - gap: no new Gemini rows since 2026-11-29 on tbench.ai TB 4.1 (Helium not yet submitted), Harbor Hub TB 4.0 / TB-Science,
+#   Scale SWE-Bench Pro V1/V2, MCP Atlas or Toolathlon-Verified (last updated 2026-08-30).
 
 newBenchmarks:
   - { id: tau2-bench, name: "τ²-bench (average)", short: "τ²-bench", group: agentic, unit: pct, ceiling: 100, released: 2025-06-09, url: https://arxiv.org/abs/2506.07982, description: "Dual-control conversational agent benchmark; single number averaged across domains (Retail, Airline, Telecom) as labs report it." }
@@ -2610,3 +2627,65 @@ scores:
     date: 2026-09-22
     source: "Scale SWE-Bench Pro V2 leaderboard (HARD)"
     url: https://scale.com/leaderboard/swe_bench_pro_public_v2
+
+  # ── 2026-12-18 update: gemini-helium (lab) ──────────────────────
+  - model: gemini-helium
+    benchmark: terminal-bench-4.1
+    value: 60.0
+    provenance: lab
+    tools: true
+    setting: "cheating-adjusted accuracy; self-computed with the public Google Antigravity CLI harness, avg of 5 attempts/task; highest-scoring thinking level"
+    date: 2026-12-18
+    source: "Gemini Helium model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+  - model: gemini-helium
+    benchmark: terminal-bench-science
+    value: 61.0
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1; self-computed, Google Antigravity CLI harness, avg of 3 attempts/task (average reward)"
+    date: 2026-12-18
+    source: "Gemini Helium model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+  - model: gemini-helium
+    benchmark: hle-diamond
+    value: 64.7
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "no tools; Artificial Analysis HLE-Diamond leaderboard run (xhigh per the launch post), quoted in Google's Helium evaluation methodology, which says it is sourced from the Artificial Analysis leaderboard"
+    date: 2026-12-18
+    source: "Gemini Helium model card (evaluation table)"
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+
+  # ── gemini-4-hydrogen (lab, re-reported in the Gemini Helium card with a different harness) ──
+  - model: gemini-4-hydrogen
+    benchmark: terminal-bench-4.1
+    value: 59.7
+    provenance: lab
+    tools: true
+    setting: "cheating-adjusted accuracy; self-computed with the public Google Antigravity CLI harness, avg of 5 attempts/task (Hydrogen's own card: 57.0 with mini-swe-agent)"
+    date: 2026-12-18
+    source: "Gemini Helium model card (evaluation table, Gemini Hydrogen column)"
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+  - model: gemini-4-hydrogen
+    benchmark: terminal-bench-science
+    value: 52.9
+    provenance: lab
+    tools: true
+    setting: "Terminal-Bench-Science 0.1; self-computed, Google Antigravity CLI harness, avg of 3 attempts/task (average reward); Hydrogen's own card: 51.4 with mini-swe-agent, 5 attempts"
+    date: 2026-12-18
+    source: "Gemini Helium model card (evaluation table, Gemini Hydrogen column)"
+    url: https://deepmind.google/models/model-cards/gemini-helium/
+
+  # ── Independent leaderboards: 2026-12-18 update ─────────────────
+  - model: gemini-4-neon
+    benchmark: arc-agi-3
+    value: 98.33
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Provider Adapter (lab-supplied harness), best effort (high 97.41, medium 94.31, low 90.06); standard-harness run incomplete after repeated blank API responses; first in the 2026-12-13 Wayback snapshot (absent 12-07); retrieved 2026-12-18"
+    date: 2026-12-13
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard

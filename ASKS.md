@@ -3,7 +3,12 @@
 Things that need Abhinav's input or his own hands. Go through this list before any commit or push.
 
 ## Open
-_(none)_
+- **UI redesign direction (2026-12-18).** Mockups: https://claude.ai/artifact/AbPA72UZw71CiucjjFsduu ("Night Edition", plus a light no-3D "Almanac" alternative). Proposed sections: Now · Models · Trends · Forecasts · Log. Decisions needed before building (~7–8 agent-days in 5 phases):
+  1. Night Edition or Almanac?
+  2. AGI orbit as WebGL 3D or a lighter SVG?
+  3. Cut the header ticker and starfield outright?
+  4. Log (evidence feed + discoveries) as its own section?
+  5. Which ~8 headline benchmarks for the Models leaderboard?
 
 ## Parked
 Abhinav decided on 2026-11-14 that none of these need action now. Don't raise them again unless he asks.

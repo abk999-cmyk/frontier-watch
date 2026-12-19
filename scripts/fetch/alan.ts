@@ -8,6 +8,9 @@ import type { AgiData, AsiData, AsiItem, AsiStatus } from '../../shared/types.ts
 const AGI_URL = 'https://lifearchitect.ai/agi/';
 const ASI_URL = 'https://lifearchitect.ai/asi/';
 const ASI_ANIM_URL = 'https://lifearchitect.ai/asi-animation.html';
+// Since Dec 2026 the /asi/ page renders its evidence log client-side from this CSV (columns:
+// Date, Indicators, Short, Long, Links, Achieved, Square, Square status).
+const ASI_LOG_URL = 'https://asi-data.adt-360.workers.dev/';
 const ASI_SHEET_URL =
   'https://docs.google.com/spreadsheets/d/e/2PACX-1vRXekMEE3KEmD0ADHCGVBW1Ki0vFaectMyFgz0I1vu9qc1zfIjzLxih5xxeoKrSXCdq4chM-W-eTMDp/pub?output=csv';
 
@@ -162,6 +165,27 @@ export function parseAsiPage(html: string) {
   return { keywords, log, discoveries };
 }
 
+/** The ASI evidence log CSV. `Long` and `Links` hold HTML; ids listed in `Achieved` were achieved by that entry. */
+export function parseAsiLog(csv: string): AsiData['log'] {
+  const rows = Papa.parse<Record<string, string>>(csv, { header: true, skipEmptyLines: true }).data;
+  const log: AsiData['log'] = [];
+  for (const r of rows) {
+    const date = parseAlanDate(r.Date ?? '');
+    const long = (r.Long ?? '').trim();
+    const short = clean(r.Short ?? '');
+    if (!date || (!long && !short)) continue;
+    const achieved = new Set((r.Achieved ?? '').match(/\d+/g)?.map(Number) ?? []);
+    const ids = ((r.Indicators ?? '').match(/\d+/g) ?? []).map(Number).map((id) => ({ id, status: (achieved.has(id) ? 'achieved' : 'partial') as AsiStatus }));
+    const $ = cheerio.load(`<div id="l">${long}</div><div id="k">${r.Links ?? ''}</div>`);
+    const title = clean($('#l strong').first().text()) || short;
+    const text = clean($('#l').text());
+    const summary = (text.startsWith(title) ? text.slice(title.length) : text).trim().slice(0, 700);
+    log.push({ date, ids, title, summary, links: links($, $('#k')) });
+  }
+  if (log.length < 50) throw new Error(`ASI evidence log suspiciously short (${log.length} rows)`);
+  return log;
+}
+
 export function parseAsiEvents(html: string): AsiData['events'] {
   const events: AsiData['events'] = [];
   for (const m of html.matchAll(/\[\s*"([A-Za-z]{3}\/\d{4})"\s*,\s*(\d+)\s*,\s*\[([\d,\s]*)\]\s*(?:,\s*(true|1|false|0))?\s*\]/g)) {
@@ -176,14 +200,15 @@ export function parseAsiEvents(html: string): AsiData['events'] {
 
 export async function fetchAlan() {
   const fetchedAt = new Date().toISOString();
-  const [agiHtml, asiHtml, animHtml, sheetCsv] = await Promise.all([get(AGI_URL), get(ASI_URL), get(ASI_ANIM_URL), get(ASI_SHEET_URL)]);
+  const [agiHtml, asiHtml, animHtml, sheetCsv, logCsv] = await Promise.all([get(AGI_URL), get(ASI_URL), get(ASI_ANIM_URL), get(ASI_SHEET_URL), get(ASI_LOG_URL)]);
   const agi = { ...parseAgi(agiHtml), fetchedAt };
   const page = parseAsiPage(asiHtml);
   const asi: AsiData = {
     fetchedAt,
     items: parseAsiSheet(sheetCsv, page.keywords),
     events: parseAsiEvents(animHtml),
-    log: page.log,
+    // The page's own log table was the source until Nov 2026; keep it as a fallback if it ever returns.
+    log: page.log.length ? page.log : parseAsiLog(logCsv),
     discoveries: page.discoveries,
   };
   writeJson(path.join(RAW, 'alan.json'), { agi, asi }, true);

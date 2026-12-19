@@ -133,6 +133,16 @@
   url: https://metr.org/time-horizons/
   description: Task length completed with 80% reliability.
   epoch: { file: metr_time_horizons_external.csv, score: "Time Horizon (80%)", scale: 1, provenance: independent }
+- id: metr-50-th2
+  name: METR time horizon, TH1.1 + TH2 (50%)
+  short: METR 50% TH2
+  group: agentic
+  version: TH2
+  unit: minutes
+  ceiling: null
+  released: 2026-11-20
+  url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  description: "METR's Nov 2026 suite: Time Horizon 1.1 (222 tasks) plus TH2, 36 long open-ended tasks (optimization contests, NanoGPT speedrunning, game bots, building METR tasks) with human score thresholds up to 200 hours. Harder per hour than TH1.1, so values sit below the older METR 50% column. METR fits a 3.6-month doubling. Not comparable with metr-50."
 - id: vending-bench-2
   name: Vending-Bench 2
   short: Vending 2
@@ -145,6 +155,37 @@
   epoch: { file: vending_bench_2_external.csv, score: Score, scale: 1, provenance: independent }
 - { id: toolathlon, name: Toolathlon, short: Toolathlon, group: agentic, unit: pct, ceiling: 100, released: 2025-10-01, url: https://toolathlon.xyz, description: Long-horizon multi-app tool use. }
 - { id: mcp-atlas, name: MCP Atlas, short: MCP Atlas, group: agentic, unit: pct, ceiling: 100, url: https://scale.com/leaderboard/mcp_atlas, description: Scale AI MCP tool-use benchmark. }
+- id: remote-labor-index
+  name: Remote Labor Index
+  short: RLI
+  group: agentic
+  unit: pct
+  ceiling: 100
+  released: 2025-10-29
+  url: https://www.remotelabor.ai/
+  description: "CAIS and Scale AI: 240 real freelance projects across 23 domains (over 6,000 hours of paid work). Automation rate = share of projects delivered to the standard a commissioned professional would meet."
+  epoch: { file: rli_external.csv, score: Score, scale: 100, provenance: independent }
+- id: posttrainbench
+  name: PostTrainBench
+  short: PostTrainBench
+  group: agentic
+  unit: pct
+  ceiling: 100
+  released: 2026-03-11
+  url: https://arxiv.org/abs/2603.08640
+  description: "An agent post-trains a small open base model for a target benchmark on one H100 under a fixed time limit; score is the average result across tasks (Epoch). A direct probe of automated AI R&D. Not the same as OpenAI's 'PostTrainBench Lite'."
+  epoch: { file: posttrainbench_external.csv, score: "Average (%)", scale: 100, provenance: independent, extra: { harness: Scaffold } }
+- id: mazebench
+  name: MazeBench v1.1
+  short: MazeBench
+  group: agentic
+  version: "1.1"
+  unit: pct
+  ceiling: 100
+  released: 2026-09-04
+  url: https://mazebench.com/
+  description: "Learn an unfamiliar 3D puzzle game by playing it: collect 100 gems across 256 rooms. Score = % of gems collected within a $2,000 budget (ASCII view, no tools), one run per model in its developer's own agent harness."
+  epoch: { file: mazebench_external.csv, score: Score, scale: 100, provenance: independent, extra: { costUsd: Cost } }
 
 # ── Science ──────────────────────────────────────────────
 - id: gpqa-diamond
@@ -161,15 +202,27 @@
 - { id: frontierscience-olympiad, name: FrontierScience (Olympiad), short: FS Olympiad, group: science, unit: pct, ceiling: 100, released: 2026-01-29, url: https://arxiv.org/abs/2601.21165, description: OpenAI's olympiad-level science problems. }
 - { id: frontierscience-research, name: FrontierScience (Research), short: FS Research, group: science, unit: pct, ceiling: 100, released: 2026-01-29, url: https://arxiv.org/abs/2601.21165, description: OpenAI's research-level science problems. }
 - id: critpt
-  name: CritPt
-  short: CritPt
+  name: CritPt (v1)
+  short: CritPt v1
   group: science
+  version: v1
   unit: pct
   ceiling: 100
   released: 2025-09-30
   url: https://critpt.com
-  description: Research-level physics reasoning challenges.
-  epoch: { file: critpt_external.csv, score: Accuracy, scale: 100, provenance: independent, extra: { costUsd: Cost } }
+  description: Research-level physics reasoning challenges (71), answered without an agent harness. Epoch now flags v1 as flawed; see CritPt v2.
+  epoch: { file: critpt_external.csv, score: Accuracy, scale: 100, provenance: independent, tools: false, extra: { costUsd: Cost } }
+- id: critpt-v2
+  name: CritPt v2
+  short: CritPt v2
+  group: science
+  version: v2
+  unit: pct
+  ceiling: 100
+  released: 2026-10-22
+  url: https://artificialanalysis.ai/evaluations/critpt-v2
+  description: "The authors' corrected revision of CritPt: 70 research-level physics challenges, run by Artificial Analysis with a code-execution tool in an offline sandbox. Not comparable with v1."
+  epoch: { file: critpt_v2_external.csv, score: Accuracy, scale: 100, provenance: independent, tools: true, extra: { costUsd: Cost } }
 - id: scicode
   name: SciCode
   short: SciCode
@@ -301,3 +354,41 @@
   epoch: { file: arc_agi_2_external.csv, score: Score, scale: 100, provenance: independent, extra: { costPerTask: "Cost per task" } }
 - { id: arc-agi-3, name: ARC-AGI-3, short: ARC 3, group: index, unit: pct, ceiling: 100, url: https://arcprize.org/arc-agi/3/, description: Interactive game-based ARC. }
 - { id: eci, name: Epoch Capabilities Index, short: ECI, group: index, unit: index, ceiling: null, url: https://epoch.ai/eci, description: "Composite capability scale stitched across many benchmarks (Claude 3.5 Sonnet ≈ 130, GPT-5 ≈ 150)." }
+- id: aeci
+  name: Anthropic Epoch Capabilities Index
+  short: AECI
+  group: index
+  unit: index
+  ceiling: null
+  released: 2026-04-07
+  url: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  description: "Anthropic's fork of ECI: the same IRT method run on Epoch's public data plus hundreds of mostly internal benchmarks, on the ECI scale (Claude 3.5 Sonnet = 130). Values are Anthropic's 4 Dec 2026 fit; Claude models at best internal settings, OpenAI models at public settings. Each refit rescales it, and it is not comparable with public ECI (Fable 5.2: AECI 179.4 vs ECI 172.5). Anthropic and METR use its slope to measure AI R&D acceleration: ~15 points/yr before Oct 2025, ~32/yr since on this fit."
+- id: mci
+  name: METR Capability Index
+  short: MCI
+  group: index
+  unit: index
+  ceiling: null
+  released: 2026-11-20
+  url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  description: "METR's IRT index over its own agentic tasks (TH1.1, TH2, MirrorCode), with the individual task as the unit. Anchored at GPT-4o = 0 and Claude Opus 4.6 = 633; frontier rises ~29 points/month. METR finds no clear acceleration across all public models."
+- id: aa-progress-index
+  name: Artificial Analysis Progress Index v1
+  short: AA Progress
+  group: index
+  version: "1"
+  unit: index
+  ceiling: null
+  released: 2026-10-27
+  url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  description: "Artificial Analysis's ECI-style IRT scale across all of its evaluations, built for comparing models released years apart (o3-mini (high) = 220, GPT-5.5 (xhigh) = 320). Each release at its best effort level. Unlike the versioned AA Intelligence Index, it stays on one scale."
+- id: precision-chess
+  name: Precision Chess
+  short: Prec. Chess
+  group: index
+  unit: pct
+  ceiling: 100
+  released: 2026-12-18
+  url: https://epoch.ai/benchmarks/precision-chess
+  description: "Epoch: play ten moves against Stockfish (2800 Elo) from 100 complex Chess960 middlegames, with no tools. Shown is Epoch's 0–100% score: each game is scored 1/(1+(CPL/45)^4) and the scores are averaged. The headline average centipawn loss (lower is better) is in the CSV's mean_score column."
+  epoch: { file: precision_chess.csv, score: "Best score (across scorers)", scale: 100, provenance: independent, tools: false }

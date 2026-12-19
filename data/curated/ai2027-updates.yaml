@@ -1,4 +1,4 @@
-# How the AI 2027 authors' own forecasts moved, Apr 2025 to Nov 2026.
+# How the AI 2027 authors' own forecasts moved, Apr 2025 to Dec 2026.
 #
 # Format (one list item per forecaster x publication x milestone)
 #   forecaster       person, or group for aggregates
@@ -33,6 +33,18 @@
 # TED-AI Oct 2027) and the Nov 24 Lifland-Dean post (baseline SAR Jul 2027, TED-AI Nov 2027).
 # FutureSearch's Nov 26 RSI forecast set has no AC/SAR/TED-AI/ASI question. The only new median is
 # Nikola Jurkovic's (Nov 13).
+# Checked 2026-12-18 (blog.aifutures.org archive, aifuturesnotes.substack.com, LessWrong posts and comments
+# by the authors; X not searchable): no new AC/SAR/TED-AI/ASI median after Nov 10, and no post yet reacting
+# to Anthropic's 2026-12-10 Model 7 risk updates. Posts since Nov 29 are policy analyses: Nov 30 (safety-case
+# pacing, Westover & Sheffield), Dec 1 (reaction to Dario's "We Must Pace the Frontier, Part 2": a 14-day
+# waiting period delays SAR/TED-AI by a median ~2/~4 weeks; the six-week pretraining delay only ~2-3 days),
+# Dec 2 (OpenAI's perplexity-limit proposal), Dec 9 (California SB 27) and Dec 11 (Dwarkesh's deployment-lag
+# proposal). The Dec 9 post restates Daniel's SAR median (May 2027, entry below) with "the rest of us having
+# medians later in 2027", puts ~20-35% on SAR and ~10-25% on TED-AI by 2027-04-01, and says Eli's overall
+# TED-AI median is "around mid-2028" (his Nov 10 table: Sep 2028; not recorded as a revision). The Dec 11
+# post gives P(SAR by Apr 2027) of 20% on Eli's views and 37% on Daniel's. Kokotajlo commented on LessWrong
+# (2026-12-06) that his timelines "have shortened again", without a new date. No new FutureSearch or
+# Jurkovic medians.
 
 # ───────────── Daniel Kokotajlo ─────────────
 - forecaster: Daniel Kokotajlo
@@ -205,6 +217,15 @@
   basis: all-things-considered
   note: "Forecast table: TED-AI median Sep 2027 (from Nov 2028 in Aug); P(TED-AI by end of 2027) 65%."
   url: https://blog.aifutures.org/p/q35-timelines-update-looks-like-the
+
+- forecaster: Daniel Kokotajlo
+  published: 2026-12-09
+  milestone: superhuman-ai-researcher
+  median: 2027-05-01
+  medianPrecision: month
+  basis: all-things-considered
+  note: "Restated by his co-authors in the SB 27 analysis: 'Daniel's median for Superhuman AI Researcher is May 2027, with the rest of us having medians later in 2027.' Unchanged from Nov 10; published the day before Anthropic's Model 7 risk updates. The team gives ~20-35% to SAR by 2027-04-01 (Daniel 'slightly lower' than the 37% on its chart); on 2026-12-11 Dean put Daniel's P(SAR by Apr 2027) at 37%."
+  url: https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control
 
 # ───────────── Eli Lifland ─────────────
 - forecaster: Eli Lifland

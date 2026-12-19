@@ -13,6 +13,13 @@
 # GLM-5.4 (2026-11-23, Coding Plan only) has no published benchmark scores yet: the Z.ai blog/docs
 # show only pairwise win rates (vs GLM-5.3, Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1017) and a 30B
 # loop-ablation table, and a Z.ai team member said scores will come later. No leaderboard rows either.
+# Updated 2026-12-18: DeepSeek-V4.1-Flash-1214 (2026-12-14 checkpoint of deepseek-v4.1-flash) card table, new tbench.ai
+# TB 4.1 rows (V4.1-Flash-1214, Qwen4-Max, GLM-5.4), an ARC-AGI-3 row for 1214, and a backfill of four TB 4.0 rows posted
+# 2026-11-10..13 that the 11-14 pass (Wayback 11-04) missed. GLM-5.4 still has no lab benchmark numbers: its Model API opened
+# 2026-12-02, but docs.z.ai, the bigmodel.cn docs and the blog still show only win rates and the 30B loop ablation. No new
+# Kimi/GLM/Qwen flagship release 2026-11-29 → 12-18 (Qwen4-35B-A3B is a small open model, not tracked); the Qwen4-Max blog
+# chart is unchanged. No new Chinese rows on Scale SWE-Bench Pro V2 or MCP Atlas (newest rows 2026-11-06), Toolathlon(-Verified)
+# or Terminal-Bench-Science, and no new TB versions.
 #
 # Conventions used in this file:
 # - `setting` starting with "checkpoint: <name>" marks a later same-name checkpoint
@@ -2461,3 +2468,169 @@ scores:
     date: 2026-11-09
     source: "ARC Prize leaderboard (ARC-AGI-3)"
     url: https://arcprize.org/leaderboard
+
+  # ══ added 2026-12-18 ══════════════════════════════════════════════════════
+  # ── DeepSeek-V4.1-Flash-1214 (2026-12-14): same model id, so filed under deepseek-v4.1-flash with "checkpoint: 1214".
+  #    Its card/release-news table lists TB 4.1, TB-Science 0.1, SWE-sweep, OSWorld V2.1 and THU-ResearchMath; SWE-sweep and
+  #    the private 65-problem THU-ResearchMath are untracked and skipped. Its footnote says 1214's
+  #    coding-agent scores use the Claude Code harness and starred OSWorld V2.1 scores are on the official 82-task offline
+  #    subset. No effort is stated in the table; the TB 4.1 values match the Max points of the card's TB 4.1 Pareto chart.
+  #    The 1017 column gives first-published lab numbers for that checkpoint on these benchmarks. ──
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4.1
+    value: 61.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "checkpoint: 1214 (DeepSeek-V4.1-Flash-1214); Claude Code harness; Max per the card's TB 4.1 performance-vs-wall-clock chart"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table; same table in the 2026-12-14 release news)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-science
+    value: 46.5
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1214 (DeepSeek-V4.1-Flash-1214); Terminal-Bench Science 0.1; Claude Code harness; effort not stated"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table; same table in the 2026-12-14 release news)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - model: deepseek-v4.1-flash
+    benchmark: osworld-2.1-offline
+    value: 83.3
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1214 (DeepSeek-V4.1-Flash-1214); reported as 'OSWorld V2.1*' = official 82-task offline subset (no internet); harness, effort and partial-vs-strict metric not stated"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table; same table in the 2026-12-14 release news)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4.1
+    value: 39.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "checkpoint: 1017, as reported in the 1214 card; Max per the card's TB 4.1 chart; harness not stated for the 1017 column"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table, 1017 column)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-science
+    value: 11.3
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1017, as reported in the 1214 card; Terminal-Bench Science 0.1; harness and effort not stated"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table, 1017 column)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+  - model: deepseek-v4.1-flash
+    benchmark: osworld-2.1-offline
+    value: 74.9
+    provenance: lab
+    tools: false
+    setting: "checkpoint: 1017, as reported in the 1214 card; 'OSWorld V2.1*' = official 82-task offline subset; harness and effort not stated"
+    date: 2026-12-14
+    source: "DeepSeek-V4.1-Flash-1214 model card (benchmark table, 1017 column)"
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+  # ── Independent: tbench.ai Terminal-Bench 4.1 rows created after 2026-11-29 (date = the row's created_at; the row's own
+  #    date field is the model release / API date). Read from the leaderboard's data endpoint (package terminal-bench/terminal-bench,
+  #    leaderboard 4-1-0), which backs https://www.tbench.ai/. ──
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4.1
+    value: 56.97
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1214 (row 'DeepSeek V4.1 Flash 1214'); Claude Code agent; ±3.61; 330 trials (188 passed); row created 2026-12-16"
+    date: 2026-12-16
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: qwen4-max
+    benchmark: terminal-bench-4.1
+    value: 45.15
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "row 'Qwen4 Max'; mini-swe-agent; ±3.54; 330 trials (149 passed); row created 2026-12-01 (row date 2026-11-16 is the model release date)"
+    date: 2026-12-01
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+  - model: glm-5.4
+    benchmark: terminal-bench-4.1
+    value: 44.24
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "row 'GLM 5.4' (run via OpenRouter); Claude Code agent; ±3.36; 330 trials (146 passed); row created 2026-12-03 (row date 2026-12-02 = API opening)"
+    date: 2026-12-03
+    source: "tbench.ai Terminal-Bench 4.1 leaderboard"
+    url: https://www.tbench.ai/
+
+  # ── Independent: ARC Prize ARC-AGI-3 (semi-private) for V4.1-Flash-1214. Only Max was run on ARC-AGI-3 (ARC-AGI-1/2 rows come
+  #    via Epoch). Not in the 2026-12-13 Wayback snapshot, so date = retrieval 2026-12-18. No GLM-5.4, Qwen4-Max or
+  #    Kimi K3.1 Pro rows. The existing V4.1-Flash and 1017 rows re-checked: unchanged. ──
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 1.23
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1214 (row 'DeepSeek V4.1 Flash 1214 (Max)'); ARC standard harness; only max effort evaluated; total cost $903"
+    date: 2026-12-18
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: deepseek-v4.1-flash
+    benchmark: arc-agi-3
+    value: 16.12
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1214; Provider Adapter harness (listed separately by ARC Prize); only max effort evaluated; total cost $1,230"
+    date: 2026-12-18
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+
+  # ── Backfill (not new since 2026-11-29): tbench.ai Terminal-Bench 4.0 rows created 2026-11-10..13, after the 2026-11-04
+  #    Wayback snapshot the 11-14 pass used. Original 4.0 grading (their 4.1 regrades are already in this file). Read from
+  #    the leaderboard's data endpoint (leaderboard 4-0-0), shown at https://www.tbench.ai/?version=4.0. ──
+  - model: kimi-k3.1-pro
+    benchmark: terminal-bench-4
+    value: 60.91
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±4.11; 330 trials (201 passed); row created 2026-11-10 (row date 2026-10-24 is the model release date)"
+    date: 2026-11-10
+    source: "tbench.ai Terminal-Bench 4.0 leaderboard"
+    url: https://www.tbench.ai/?version=4.0
+  - model: deepseek-v4.1-flash
+    benchmark: terminal-bench-4
+    value: 40.0
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: 1017 (row 'DeepSeek V4.1 Flash 1017'); Claude Code agent; ±3.73; 330 trials (132 passed); row created 2026-11-10"
+    date: 2026-11-10
+    source: "tbench.ai Terminal-Bench 4.0 leaderboard"
+    url: https://www.tbench.ai/?version=4.0
+  - model: kimi-k3
+    benchmark: terminal-bench-4
+    value: 22.42
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Claude Code agent; ±3.80; 330 trials (74 passed); row created 2026-11-12"
+    date: 2026-11-12
+    source: "tbench.ai Terminal-Bench 4.0 leaderboard"
+    url: https://www.tbench.ai/?version=4.0
+  - model: deepseek-v4-pro
+    benchmark: terminal-bench-4
+    value: 6.67
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "checkpoint: DeepSeek-V4-Pro-0813 (row 'DeepSeek V4 Pro 0813'); Claude Code agent; ±2.52; 330 trials (22 passed); row created 2026-11-13"
+    date: 2026-11-13
+    source: "tbench.ai Terminal-Bench 4.0 leaderboard"
+    url: https://www.tbench.ai/?version=4.0

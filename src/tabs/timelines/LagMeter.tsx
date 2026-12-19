@@ -62,10 +62,12 @@ export function LagMeter({ summary, proxies, milestones, updates, now }: Props) 
   const needleY = useTransform(mv, (v) => pt(R - BAND - 14, v)[1]);
   const sweep = useTransform(mv, (v) => (Math.abs(v) < 0.05 ? `M${CX},${CY}` : v >= 0 ? arcPath(R + 5, 0, v) : arcPath(R + 5, v, 0)));
   const sweepColor = useTransform(mv, (v) => lagVar(v));
-  const readout = useTransform(mv, (v) => {
-    const r = Math.abs(v) < 0.05 ? 0 : v;
+  // The number is always the real value; only the needle and sweep animate in (a motion-driven readout
+  // showed the −12 starting point until the gauge scrolled into view).
+  const readout = (() => {
+    const r = value == null || Math.abs(value) < 0.05 ? 0 : value;
     return `${r > 0 ? '+' : r < 0 ? '−' : '±'}${Math.abs(r).toFixed(1)}`;
-  });
+  })();
 
   const segs = useMemo(
     () =>
@@ -183,7 +185,7 @@ export function LagMeter({ summary, proxies, milestones, updates, now }: Props) 
             <>
               <div className="flex items-baseline justify-center gap-2">
                 {summary.atLeast && <span className="text-[40px] font-semibold leading-none text-ink-2">≥</span>}
-                <motion.span className="text-[56px] font-semibold leading-none tracking-tight text-ink">{readout}</motion.span>
+                <span className="text-[56px] font-semibold leading-none tracking-tight text-ink">{readout}</span>
                 <span className="text-[18px] font-medium text-ink-2">months</span>
               </div>
               <div className="mt-2 text-[13px] text-ink-2">

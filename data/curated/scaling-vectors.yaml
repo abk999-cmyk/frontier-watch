@@ -10,6 +10,11 @@
 # Re-checked 2026-11-29 against the 2026-11-14 → 2026-11-29 releases. Added recurrent-depth (GLM-5.4: Z.ai's primary docs
 # confirm the looped architecture and frame loop depth as a scaling axis). Considered and left out:
 #   - GPT-6.2 Astra as the first model at OpenAI's High AI self-improvement threshold: an extension of self-improvement.
+# Re-checked 2026-12-18 against the 2026-11-29 → 2026-12-18 releases: none introduced a new axis. Considered and left out:
+#   - GPT-6.3 Astra's persistent mode (one request worked on for hours to over a day): more test-time compute on long tasks,
+#     an extension of test-time-reasoning and long-horizon-agentic-coding.
+#   - Anthropic's internal Model 7 as the first model to cross its RSP "Automated R&D in key domains" threshold: an
+#     extension of self-improvement.
 
 - id: test-time-reasoning
   name: RL-trained test-time reasoning
