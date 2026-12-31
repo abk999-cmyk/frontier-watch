@@ -1,0 +1,258 @@
+# Internal names shown beside consumer names. Researched 2026-12-31.
+#
+# What counts: a lab's own designation for a model, a project or model codename, the name of the base model underneath,
+# or the anonymous name a model was publicly tested under. Only names that people use or that identify the model in
+# official documents. Left out: API snapshot ids, effort modes, and names that rest only on social-media guesses.
+#
+# status
+#   confirmed = the lab or its staff tied the name to this model on the record, or it is in the lab's own document.
+#   reported  = named by an outlet, a tracker or the platform that hosted the test (OpenRouter, LMArena), not by the lab.
+#   disputed  = sources disagree on which model the name belongs to; shown only in the model sheet.
+#
+# Anthropic's numbered models (Dec 2026 AI R&D risk update): each major internally deployed model without a public name
+# gets a number, in order of first internal deployment. Model 3 -> Mythos 5.2 / Fable 5.2 and Model 6 -> Opus 5.6 are
+# the only ones Anthropic has tied to a public model. It said in August it had no plans to release Models 1 and 2, and it
+# has not linked Models 4, 5 or 7 to a public name (Model 7 is its own registry entry, anthropic-model-7).
+
+# ── OpenAI ──────────────────────────────────────────────
+- model: gpt-4o
+  name: im-also-a-good-gpt2-chatbot
+  kind: preview
+  status: confirmed
+  note: "OpenAI's William Fedus said a version of GPT-4o had been tested on the LMSYS arena under this name."
+  source: "Ars Technica"
+  url: https://arstechnica.com/information-technology/2024/05/before-launching-gpt-4o-broke-records-on-chatbot-leaderboard-under-a-secret-name/
+
+- model: gpt-4o
+  name: gpt2-chatbot
+  kind: preview
+  status: reported
+  note: "Ars Technica says GPT-4o versions first appeared on the arena under this name, before the two 'good-gpt2-chatbot' names."
+  source: "Ars Technica"
+  url: https://arstechnica.com/information-technology/2024/05/before-launching-gpt-4o-broke-records-on-chatbot-leaderboard-under-a-secret-name/
+
+- model: o1-preview
+  name: Strawberry
+  kind: codename
+  status: confirmed
+  note: "OpenAI's Noam Brown confirmed that the o1 models announced on 2024-09-12 were the Strawberry project."
+  source: "Reuters, via Honolulu Star-Advertiser"
+  url: https://www.staradvertiser.com/2024/09/13/breaking-news/openai-launches-new-series-of-ai-models-with-reasoning-abilities/
+
+- model: o1-preview
+  name: Q*
+  kind: codename
+  status: reported
+  note: "Earlier name of the same project: Reuters reported it as Q* in November 2023 and as Strawberry in July 2024."
+  source: "Reuters, via Honolulu Star-Advertiser"
+  url: https://www.staradvertiser.com/2024/09/13/breaking-news/openai-launches-new-series-of-ai-models-with-reasoning-abilities/
+
+- model: o1
+  name: Strawberry
+  kind: codename
+  status: confirmed
+  note: "Project name for the o1 series, shared with o1-preview; OpenAI's Noam Brown confirmed it at the September 2024 launch."
+  source: "Reuters, via Honolulu Star-Advertiser"
+  url: https://www.staradvertiser.com/2024/09/13/breaking-news/openai-launches-new-series-of-ai-models-with-reasoning-abilities/
+
+- model: gpt-4.5
+  name: Orion
+  kind: codename
+  status: confirmed
+  note: "Sam Altman named GPT-4.5 as the model code-named Orion in his February 2025 roadmap post."
+  source: "TechCrunch"
+  url: https://techcrunch.com/2025/02/12/openai-cancels-its-o3-ai-model-in-favor-of-a-unified-next-gen-release/
+
+- model: gpt-5
+  name: summit
+  kind: preview
+  status: reported
+  note: "LMArena said at launch that GPT-5 had been tested under the codename 'summit'."
+  source: "OfficeChai, quoting LMArena"
+  url: https://officechai.com/ai/gpt-5-becomes-top-model-on-artificial-analysis-intelligence-index-lmarena/
+
+- model: gpt-5
+  name: Horizon Alpha
+  kind: preview
+  status: reported
+  note: "OpenRouter says earlier iterations of GPT-5 were available on its site as Horizon Alpha and Horizon Beta."
+  source: "OpenRouter"
+  url: https://openrouter.ai/blog/announcements/gpt-5-is-now-live/
+
+- model: gpt-5.1
+  name: Polaris Alpha
+  kind: preview
+  status: reported
+  note: "OpenRouter calls it an early snapshot of GPT-5.1 with reasoning effort set to minimal."
+  source: "OpenRouter"
+  url: https://openrouter.ai/openrouter/polaris-alpha
+
+- model: gpt-5.2
+  name: Garlic
+  kind: codename
+  status: reported
+  note: "Fortune, citing The Information, says GPT-5.2 was known internally as Garlic."
+  source: "Fortune"
+  url: https://fortune.com/2025/12/11/openai-gpt-5-2-launch-aims-to-silence-concerns-it-is-falling-behind-google-anthropic-code-red/
+
+# Brockman's Spud quote: https://officechai.com/ai/openai-spud-model/
+- model: gpt-5.5
+  name: Spud
+  kind: codename
+  status: reported
+  note: "Press reports at launch gave GPT-5.5's codename as Spud; OpenAI's Greg Brockman had earlier called Spud 'a new base'."
+  source: "The Next Web"
+  url: https://thenextweb.com/news/openai-gpt-5-5-launch-enterprise
+
+# Doug as a separate project: https://eu.36kr.com/en/p/3931902519639429 ; later correction to Astra's base:
+# https://www.orcarouter.ai/blog/gpt-6-5-doug-leak . "Bel" and "Betelgeuse" (GPT-6.x) are leaks with no released model tied to them.
+- model: gpt-6-astra
+  name: Doug
+  kind: pretrain
+  status: disputed
+  note: "LifeArchitect lists Doug as GPT-6 Astra's project name and a leaker's correction calls it Astra's base; an earlier leak called it a separate, larger model. OpenAI has confirmed neither."
+  source: "LifeArchitect, GPT-6"
+  url: https://lifearchitect.ai/GPT-6/
+
+# ── Anthropic ───────────────────────────────────────────
+# Fennec as Sonnet 5: https://lixiaolai.com/articles/2026-04-01/what-512000-lines-reveal
+- model: claude-opus-4.6
+  name: Fennec
+  kind: codename
+  status: disputed
+  note: "VentureBeat's reading of leaked Claude Code source maps Fennec to Opus 4.6; other analysts tie the name to Sonnet 5."
+  source: "VentureBeat"
+  url: https://venturebeat.com/technology/claude-codes-source-code-appears-to-have-leaked-heres-what-we-know
+
+- model: claude-mythos-preview
+  name: Capybara
+  kind: codename
+  status: reported
+  note: "Anthropic's leaked draft post used Capybara for a new tier above Opus; Fortune says it and Mythos appear to be the same model, while VentureBeat ties the name to a Claude 4.6 variant."
+  source: "Fortune"
+  url: https://fortune.com/2026/03/26/anthropic-says-testing-mythos-powerful-new-ai-model-after-data-leak-reveals-its-existence-step-change-in-capabilities/
+
+# Shared model: section 5 of https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
+- model: claude-fable-5.2
+  name: Model 3
+  kind: internal
+  status: confirmed
+  note: "Anthropic ties Model 3 to Claude Mythos 5.2 (a later snapshot); its system card says Fable 5.2 shares the same underlying model, with added safeguards."
+  source: "Anthropic, AI R&D risk update (Dec 2026)"
+  url: https://www.anthropic.com/dec-2026-aird-risk-update
+
+- model: claude-mythos-5.2
+  name: Model 3
+  kind: internal
+  status: confirmed
+  note: "Anthropic says a later snapshot of the model METR called Model 3 is now released as Claude Mythos 5.2."
+  source: "Anthropic, AI R&D risk update (Dec 2026)"
+  url: https://www.anthropic.com/dec-2026-aird-risk-update
+
+- model: claude-opus-5.6
+  name: Model 6
+  kind: internal
+  status: confirmed
+  note: "The system card says Model 6 in Anthropic's December 2026 risk updates is an early, unreleased version of Opus 5.6."
+  source: "Anthropic, Claude Opus 5.6 and Sonnet 5.6 system card"
+  url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+
+# ── Google ──────────────────────────────────────────────
+- model: gemini-2.5-pro
+  name: nebula
+  kind: preview
+  status: reported
+  note: "Analytics Vidhya reports that Gemini 2.5 Pro was tested on LMArena under the codename 'nebula'."
+  source: "Analytics Vidhya"
+  url: https://www.analyticsvidhya.com/blog/2025/03/gemini-2-5-pro-is-now-1-on-chatbot-arena/
+
+# ── xAI ─────────────────────────────────────────────────
+- model: grok-2
+  name: sus-column-r
+  kind: preview
+  status: confirmed
+  note: "xAI says an early version of Grok-2 was tested on the LMSYS leaderboard under this name."
+  source: "xAI, Grok-2 Beta Release"
+  url: https://x.ai/news/grok-2
+
+- model: grok-3
+  name: chocolate
+  kind: preview
+  status: confirmed
+  note: "xAI says an early version of Grok 3 topped the LMArena leaderboard under the codename 'chocolate'."
+  source: "xAI, Grok 3 announcement"
+  url: https://x.ai/news/grok-3
+
+- model: grok-4-fast
+  name: tahoe
+  kind: preview
+  status: confirmed
+  note: "xAI's code name for Grok 4 Fast in LMArena's Text Arena; the search version ran as 'menlo'."
+  source: "xAI, Grok 4 Fast announcement"
+  url: https://x.ai/news/grok-4-fast
+
+- model: grok-4-fast
+  name: Sonoma Sky Alpha
+  kind: preview
+  status: reported
+  note: "OpenRouter's page describes Sonoma Sky Alpha as an early test version of Grok 4 Fast."
+  source: "OpenRouter"
+  url: https://openrouter.ai/openrouter/sonoma-sky-alpha
+
+- model: grok-4.1
+  name: quasarflux
+  kind: preview
+  status: confirmed
+  note: "xAI's code name for Grok 4.1 Thinking on LMArena; the non-reasoning mode ran as 'tensor'."
+  source: "xAI, Grok 4.1 announcement"
+  url: https://x.ai/news/grok-4-1
+
+- model: grok-4.20
+  name: v8-small
+  kind: pretrain
+  status: confirmed
+  note: "Replying to a post about Grok 4.20, Elon Musk said 'This is just our V8 small foundation model, so 500B params'."
+  source: "Elon Musk on X"
+  url: https://x.com/elonmusk/status/2023840935285760142
+
+- model: grok-4.5
+  name: V9
+  kind: pretrain
+  status: confirmed
+  note: "Elon Musk said Grok 4.5 is based on xAI's 1.5T-parameter V9 foundation model, with Cursor data added in supplemental training."
+  source: "GIGAZINE, quoting Elon Musk"
+  url: https://gigazine.net/gsc_news/en/20260630-grok-4-5-cursor
+
+# ── Chinese labs ────────────────────────────────────────
+# Unconfirmed per https://kie.ai/blog/what-is-kaleb (published 2026-07-19)
+- model: qwen3.8-max
+  name: kaleb
+  kind: preview
+  status: reported
+  note: "AlphaSignal says Alibaba confirmed that the anonymous Code Arena model was Qwen3.8-Max; no Alibaba statement was found."
+  source: "AlphaSignal"
+  url: https://alphasignal.ai/news/alibaba-s-qwen3-8-max-sneaks-onto-leaderboards-before-its-2-4t-official-launch
+
+- model: kimi-k3
+  name: Kivine
+  kind: preview
+  status: reported
+  note: "TestingCatalog says Kimi K3 was on Arena in July 2026 under the codename Kivine; no Moonshot confirmation was found."
+  source: "TestingCatalog"
+  url: https://www.testingcatalog.com/kimi-k3-1-spotted-testing-arena/
+
+- model: kimi-k3.1-pro
+  name: Kibitz
+  kind: preview
+  status: reported
+  note: "Testers believed the anonymous Arena model Kibitz was Kimi K3.1 (the reports don't specify Pro); no Moonshot confirmation was found."
+  source: "TestingCatalog"
+  url: https://www.testingcatalog.com/kimi-k3-1-spotted-testing-arena/
+
+- model: glm-5
+  name: Pony Alpha
+  kind: preview
+  status: confirmed
+  note: "The GLM-5 technical report says the model was first released anonymously on OpenRouter as Pony Alpha."
+  source: "GLM-5 technical report"
+  url: https://arxiv.org/pdf/2602.15763

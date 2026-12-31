@@ -1,5 +1,5 @@
 # Longevity Escape Velocity (LEV): forecasts, milestones, the "top-to-bottom" LEV chart, and life-expectancy data.
-# Researched 2026-09-24; forecasts, Manifold and annotations refreshed 2026-11-14, 2026-11-29 and 2026-12-18. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
+# Researched 2026-09-24; forecasts, Manifold and annotations refreshed 2026-11-14, 2026-11-29, 2026-12-18 and 2026-12-31. Rules: see README.md (every fact has a url, ISO dates, never invent a number).
 #
 # Format
 #   lastChecked            date of the last verification pass
@@ -23,7 +23,7 @@
 #
 # Probabilities are 0-100. Dates are ISO; month-only dates use the 1st with datePrecision: month.
 
-lastChecked: 2026-12-18
+lastChecked: 2026-12-31
 
 definition:
   text: >-
@@ -49,9 +49,9 @@ forecasts:
         (recency_weighted.latest null, history empty); it still gives nr_forecasters (152). The HTML page is behind a
         Cloudflare challenge for curl (403); in a real browser the full aggregation history is embedded in the page's
         Next.js payload (aggregations.recency_weighted.history, values are 0-1 positions on the linear date scale).
-        Values below were read that way on 2026-09-24, 2026-11-14, 2026-11-29 and 2026-12-18.
+        Values below were read that way on 2026-09-24, 2026-11-14, 2026-11-29, 2026-12-18 and 2026-12-31.
     communityMedian:
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       windowStart: 2026-11-25
       forecasters: 149
       q1: 2038-10-30
@@ -75,6 +75,7 @@ forecasts:
       - { date: 2026-11-14, forecasters: 147, q1: 2038-10-25, median: 2053-11-22, q3: 2096-08-09, windowStart: 2026-10-18 }
       - { date: 2026-11-29, forecasters: 149, q1: 2038-10-30, median: 2053-04-17, q3: 2091-11-25, windowStart: 2026-11-25 }
       - { date: 2026-12-18, forecasters: 149, q1: 2038-10-30, median: 2053-04-17, q3: 2091-11-25, windowStart: 2026-11-25 }
+      - { date: 2026-12-31, forecasters: 149, q1: 2038-10-30, median: 2053-04-17, q3: 2091-11-25, windowStart: 2026-11-25 }
     note: >-
       On 2026-11-29 the page served 197 aggregation points (2021-03-21 to 2026-11-25; also 197 on 2026-11-14, when
       they ended 2026-10-18, and 204 on 2026-09-24, so the served series is thinned). The median fell from ~2083
@@ -83,7 +84,8 @@ forecasts:
       its lowest in the question's history. The current window (from 2026-11-25) has 149 forecasters; the page header
       shows "Apr 2053 (Oct 2038 - 2091)" and 152 forecasters in total. On 2026-12-18 nothing had changed: the same 197
       points, the latest window still starting 2026-11-25 (no new forecasts since), the same header, and the page's
-      7-day movement "unchanged". The legacy "Metaculus Prediction" stopped
+      7-day movement "unchanged". On 2026-12-31 it was the same again: 197 points, the latest window still starting
+      2026-11-25, the same header and 152 forecasters. The legacy "Metaculus Prediction" stopped
       updating on 2024-10-07 (137 forecasters; median 2039-07-19, IQR 2030-02-16 to 2133-06-20).
 
   manifold:
@@ -92,7 +94,7 @@ forecasts:
       url: https://manifold.markets/Jack1/longevity-escape-velocity-before-20
       probability: 10.6
       bettors: 8
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2029-12-31
       resolved: false
     - id: CAU6a6z6X13Qj8Lumji4
@@ -100,25 +102,25 @@ forecasts:
       url: https://manifold.markets/AutopoieticErgodicity/life-extension-velocity-lev-where-f
       probability: 33.8
       bettors: 13
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2037-01-01
       resolved: false
       note: Last trade 2025-06-01; thin market.
     - id: WAT0LR6n1qtctjE8U1Gr
       question: Will we find a way to live forever, i.e. reverse aging and achieve biological immortality by 2046?
       url: https://manifold.markets/BB/will-we-find-a-way-to-live-forever
-      probability: 29.1
-      bettors: 96
-      asOf: 2026-12-18
+      probability: 33.0
+      bettors: 97
+      asOf: 2026-12-31
       closes: 2047-01-01
       resolved: false
-      note: The most-traded LEV-adjacent market found (volume ~18.9k mana; 26.9 on 2026-09-24).
+      note: The most-traded LEV-adjacent market found (volume ~18.9k mana; 26.9 on 2026-09-24, 29.1 on 2026-12-18). Last trade 2026-12-31.
     - id: KTGxAy4pjUYVDytAGJe6
       question: Will human life expectancy eventually increase more than a year every year.
       url: https://manifold.markets/Lazy/will-human-life-expectancy-eventual
       probability: 47.0
       bettors: 11
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 3000-01-01
       resolved: false
     - id: 2zAySZAng2
@@ -126,7 +128,7 @@ forecasts:
       url: https://manifold.markets/programjames/will-aging-be-solved-by-eoy-2035
       probability: 6.0
       bettors: 9
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2035-12-31
       resolved: false
     - id: l03UrsByQ3ff6JeIuC8s
@@ -134,14 +136,14 @@ forecasts:
       url: https://manifold.markets/MinhTruong/will-there-be-a-solution-to-aging-b
       probability: 60.4
       bettors: 45
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2100-01-01
       resolved: false
     - id: 9J5xvjSeArzihkJReqrm
       question: What will be true about AGI and longevity in 2040? (multiple choice)
       url: https://manifold.markets/OlegEterevsky/what-will-be-true-about-agi-and-lon
       bettors: 46
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2040-01-02
       resolved: false
       note: >-
@@ -152,7 +154,7 @@ forecasts:
       url: https://manifold.markets/AllisonDuettmann/will-one-person-currently-alive-rea
       probability: 47.8
       bettors: 51
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2024-11-23
       resolved: false
       note: Closed to trading on 2024-11-23 and never resolved, so the number is frozen.
@@ -160,7 +162,7 @@ forecasts:
       question: Will the Robust Mouse Rejuvenation Study by the LEVF succeed in increasing mouse lifespan 12 months?
       url: https://manifold.markets/justifieduseofFallibilism/will-the-robust-mouse-rejuvenation
       bettors: 29
-      asOf: 2026-12-18
+      asOf: 2026-12-31
       closes: 2025-06-06
       resolved: true
       resolution: "NO"
@@ -170,6 +172,8 @@ forecasts:
     # bet 2026-09-25), so the values are unchanged. Searching new markets found no new LEV market with more than 2 bettors.
     # 2026-12-18: re-read again; still no trades since 2026-09-25 and every value unchanged. The newest-first API
     # search (longevity, lifespan, aging reversal, LEV) found no new LEV market.
+    # 2026-12-31: re-read again; only WAT0LR6n1qtctjE8U1Gr had traded (29.1 -> 33.0 on 2026-12-31, one new bettor). The same
+    # searches found no new LEV market.
     # Search: https://api.manifold.markets/v0/search-markets?term=longevity%20escape%20velocity
 
   named:
@@ -230,6 +234,22 @@ forecasts:
       statedOn: 2023-01-30
       claim: The first person to live to 150 has already been born. This is not a LEV date.
       url: https://news.harvard.edu/gazette/story/2023/01/has-first-person-to-live-to-be-150-been-born/
+    - id: diamandis-2025
+      who: Peter Diamandis
+      statedOn: 2025-04-06
+      claim: >-
+        "[T]he current thinking is that we're going to hit longevity escape velocity — if you're of reasonable means and in
+        good health — sometime in the next decade." (TechCrunch interview, edited excerpts.) No calendar year given.
+      url: https://techcrunch.com/2025/04/06/want-to-stay-young-peter-diamandis-says-survive-the-next-10-years
+    - id: unutmaz-2026
+      who: Derya Unutmaz
+      statedOn: 2026-12-22
+      claim: >-
+        The Jackson Laboratory immunologist: "I think we'll reach longevity escape velocity in seven or eight years, maybe
+        a bit earlier", and later in the same interview "in the next eight to 10 years, for sure". The range is those two
+        answers counted from the interview's publication date; he gave no probability.
+      levYearRange: [2033, 2036]
+      url: https://lifespan.io/derya-unutmaz-on-how-ai-will-defeat-aging/
     # de Grey's most recent quantified LEV estimate found is the 2022 one. No newer dated statement could be verified
     # in this pass (web-search budget exhausted); LEVF's 2025-2026 posts discuss RMR timing, not a LEV year.
     # 2026-11-14: no new named LEV year or probability found for 2026 (search was partial; the only 2026 item,
@@ -238,6 +258,8 @@ forecasts:
     # Ynet) is a paraphrase with no direct quote or named interview, so it is not added. De Grey's "50/50 in 12-15 years"
     # appears only in podcast blurbs and restates his 2022 estimate.
     # 2026-12-18: not re-searched (the shared web-search budget ran out); LEVF's 2026-12-01 update gives no LEV year.
+    # 2026-12-31: searched again; Unutmaz (2026-12-22) and Diamandis (2025, missed earlier) added. No new dated figure was
+    # found from de Grey, Kurzweil, Church or Sinclair, and nothing on LEV from Altman, Hassabis, Musk or Suleyman.
 
 annotations:
   - id: alphafold2-casp14
@@ -370,6 +392,17 @@ annotations:
       drug discovered and designed end-to-end with generative AI to reach phase 3.
     url: https://clinicaltrials.gov/study/NCT07687459
     sources: [https://en.wikipedia.org/wiki/Rentosertib]
+  - id: longevitybench-cell
+    date: 2026-09-17
+    category: ai-biology
+    title: LongevityBench tests AI models on aging biology; small tuned models match the frontier (Cell)
+    summary: >-
+      Insilico's open benchmark has 17 tasks across clinical, genetic, epigenetic, transcriptomic and proteomic data. No
+      frontier model led on all five, and predicting biological age from omics data was hardest. Per Insilico's release,
+      its own tuned open models (0.6B-9B parameters) "matched or exceeded all 16 frontier systems evaluated" (it says 18
+      elsewhere). Added 2026-12-31; earlier passes missed it.
+    url: https://www.eurekalert.org/news-releases/1144394
+    sources: [https://doi.org/10.1016/j.cell.2026.08.026]
   - id: claude-art-enzyme-discovery
     date: 2026-09-23
     category: ai-biology
@@ -532,8 +565,13 @@ annotations:
   # concerns ageing or longevity. https://www.anthropic.com/conjectures
   # 2026-12-18: the web-search budget ran out mid-pass, so trial readouts were checked only on primary sites (LEVF, Life
   # Biosciences, Retro, DeepMind, openFDA); no new longevity trial result was found there.
+  # 2026-12-31: searches for 2026-12-18 to 2026-12-31 (web, PubMed, the Fight Aging! and Lifespan.io digests) found no
+  # human longevity trial readout and no AI-designed drug result. Two mouse lifespan papers without an AI component were
+  # left out: adipose DsbA-L (Nature Aging, 2026-12-23, https://doi.org/10.1038/s43587-026-01293-x; the abstract gives no
+  # effect size) and FGF21+SIRT1 gene therapy (+60% in aged obese mice, https://doi.org/10.1016/j.omtn.2026.103182).
   # First AI-designed drug APPROVAL: none found. openFDA drugs@FDA returned "No matches found" for rentosertib and
-  # zasocitinib on 2026-09-24, 2026-11-14, 2026-11-29 and 2026-12-18: https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
+  # zasocitinib on 2026-09-24, 2026-11-14, 2026-11-29, 2026-12-18 and 2026-12-31 (zasocitinib's FDA target date is Q1 2027,
+  # https://www.takeda.com/newsroom/newsreleases/2026/fda-priority-review-zasocitinib-psoriasis/): https://api.fda.gov/drug/drugsfda.json?search=openfda.generic_name:%22rentosertib%22
 
 topToBottomCurve:
   bestGuess: degrey-2004-escape-velocity-figure

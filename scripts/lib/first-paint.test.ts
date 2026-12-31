@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Benchmark, EciPoint, Model, ScoreRecord } from '../../shared/types.ts';
-import { buildLeaderboard, buildOverview, clip, guessLab } from './first-paint.ts';
+import { buildLeaderboard, buildOverview, clip, guessLab, topBreakthroughs } from './first-paint.ts';
 
 const model = (id: string, released: string, extra: Partial<Model> = {}): Model => ({ id, name: id.toUpperCase(), lab: 'openai', labGroup: 'openai', released, tier: 'flagship', status: 'released', ...extra });
 const bench = (id: string, extra: Partial<Benchmark> = {}): Benchmark => ({ id, name: id, short: id, group: 'index', unit: 'pct', higherIsBetter: true, ceiling: 100, ...extra });
@@ -89,5 +89,22 @@ describe('buildLeaderboard', () => {
     expect(by.d.scores[0]).toEqual({ v: 155, sota: true });
     expect(by.b.vector).toBe(true);
     expect('vector' in by.a).toBe(false);
+  });
+});
+
+describe('topBreakthroughs', () => {
+  const b = (id: string, date: string, significance: number, verification: string) => ({ id, date, significance, verification });
+  const all = [
+    b('old-landmark', '2026-10-01', 5, 'formal-proof'),
+    b('landmark', '2026-12-19', 5, 'formal-proof'),
+    b('claimed-landmark', '2026-12-29', 5, 'claimed'),
+    b('solid', '2026-12-30', 3, 'formal-proof'),
+    b('minor', '2026-12-31', 2, 'formal-proof'),
+  ];
+  it('puts checked landmarks of the last 30 days before newer claims and smaller results', () => {
+    expect(topBreakthroughs(all, '2026-12-31', 3).map((x) => x.id)).toEqual(['landmark', 'claimed-landmark', 'solid']);
+  });
+  it('falls back to the newest major result when the last 30 days are empty', () => {
+    expect(topBreakthroughs(all.slice(0, 1), '2026-12-31', 2).map((x) => x.id)).toEqual(['old-landmark']);
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BENCH_GROUP_ORDER } from '../../shared/types.ts';
+import { AKA_KIND_LABEL } from '../lib/aka.ts';
 import { useCore, useScores } from '../lib/data.ts';
 import { textMatch } from '../lib/filters.ts';
 import { dayMonthYear, fixed1, fmtBench, fmtFlop, monthYear } from '../lib/format.ts';
@@ -10,6 +11,7 @@ import { GROUP_LABEL } from '../lib/benchGroups.ts';
 import { scoreIndex } from '../tabs/bench/hooks.ts';
 import { MultiSelect } from './filters/Filters.tsx';
 import { SearchInput } from './filters/SearchInput.tsx';
+import { Aka } from './ne/Aka.tsx';
 import { Tag } from './ne/Button.tsx';
 import { EmptyState } from './ne/EmptyState.tsx';
 import { LabMark } from './ne/LabMark.tsx';
@@ -72,7 +74,7 @@ function ModelSheet({ id }: { id: string | null }) {
   const description = [`Released ${date}`, model.status !== 'released' ? model.status : '', parent ? `variant of ${parent.name}` : ''].filter(Boolean).join(' · ');
 
   return (
-    <Sheet open={!!id} onClose={() => openModel(null)} eyebrow={<LabMark group={model.labGroup} label={LAB_NAME[model.lab]} />} title={model.name} description={description} width={560}>
+    <Sheet open={!!id} onClose={() => openModel(null)} eyebrow={<LabMark group={model.labGroup} label={LAB_NAME[model.lab]} />} title={<>{model.name}<Aka list={model.aka} className="ml-2" /></>} description={description} width={560}>
       <div className="flex flex-col gap-6 pb-2">
         {(sv || model.tier === 'variant') && (
           <div className="flex flex-wrap gap-1.5">
@@ -93,6 +95,27 @@ function ModelSheet({ id }: { id: string | null }) {
             {model.pretrainNote && <dd className="t-small m-0 mt-1 text-ink-2">{model.pretrainNote}</dd>}
           </div>
         </dl>
+
+        {!!model.aka?.length && (
+          <Block title="Internal names">
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {model.aka.map((a) => (
+                <li key={a.name}>
+                  <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-ink">
+                    <span className="font-semibold">{a.name}</span>
+                    <span className="t-small text-ink-3">
+                      {AKA_KIND_LABEL[a.kind]} · {a.status}
+                    </span>
+                  </p>
+                  {a.note && <p className="t-small m-0 mt-0.5 text-ink-2">{a.note}</p>}
+                  <a href={a.url} target="_blank" rel="noreferrer" className="hit t-small text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-ink">
+                    {a.source ?? 'Source'} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
 
         {sv && (
           <Block title="Scaling vector it introduced">

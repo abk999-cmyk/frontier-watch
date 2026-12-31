@@ -132,6 +132,7 @@ Geist for everything, Geist Mono for axis ticks and table numbers where alignmen
 - `SourceLine({ children, href? })`: "Source: … · All sources →".
 - `Vital({ label, value, unit?, sub?, source?, href?, onClick? })` and `VitalGrid({ cols?: 2 | 4, children })`: hero numbers in a hairline grid (two columns on phones).
 - `LabMark({ group, label?: true | ReactNode, dim? })`: the lab's coloured shape (SVG, 0.75em), optionally with an ink label.
+- `Aka({ list, className? })`: a model's internal name (`Model.aka`, from `data/curated/internal-names.yaml`) in quiet 13px ink-3 right after its consumer name; renders nothing without one. Unconfirmed names read "Orion, reported". Use it wherever a table or sheet names a model; charts use the pure helpers in `src/lib/aka.ts`. The evidence shows only in the model sheet.
 - `GlyphMark({ glyph, color, dim? })`: a shape mark from a text glyph. The lab shapes (● ◆ ▲ ■ ⬟ ▪) draw as the same SVG as `LabMark` (a Unicode ◆ at 11px shrinks to a dot); other glyphs draw as text. The filter kit uses it for `Option.color` + `glyph`.
 - `AsiMark({ status, label? })`: an ASI indicator's status as form + colour, from `src/lib/asi.ts` (see Tokens).
 - `SegmentedControl({ options: {value,label,title?}[], value, onChange, size?: 'md' | 'sm', label })`: mutually exclusive views. `md` is 32px, `sm` 26px (the Chart | Table toggle); both tap at 44px on touch. A control wider than its column scrolls inside its own wrapper.
@@ -187,7 +188,7 @@ What's left in `src/components/ui/`: `basic.tsx` (`Skeleton`, `TabSkeleton`, `Er
   - `asi[50]`: `{id, label (short keyword), status, phase}`.
   - `frontierByLab`: per-lab ECI step series `[date, eci, name]` from 2024.
   - `leaders`: the best ECI model per lab.
-  - `changes`: up to 8 `ChangeEvent`s: 3 releases, 2 breakthroughs (significance ≥ 3), and the latest countdown move, ASI-evidence entry and AI 2027 change. Each is `{date, precision, kind, title, summary?, url?, labGroup?, modelId?}`.
+  - `changes`: up to 8 `ChangeEvent`s: 3 releases, the 2 most significant breakthroughs of the last 30 days (checked ones first), and the latest countdown move, ASI-evidence entry and AI 2027 change. Each is `{date, precision, kind, title, summary?, url?, labGroup?, modelId?}`.
   - `watch`: `WatchItem`s (projected, medians, overdue, forecast), e.g. the superhuman-coder projection, the authors' medians, overdue proxies and Metaculus LEV.
 - **`leaderboard.json`** (about 29 KB raw; type `LeaderboardData`): `totals`, the 8 headline `benchmarks` (ECI, FrontierMath T4, ARC-AGI-2, ARC-AGI-3, SWE-bench Pro, Terminal-Bench 4.1, HLE (no tools), GPQA Diamond (saturated)), and **every registry model** (flagships and variants), newest first.
   - Each model row has `{id, name, lab, labGroup, released, datePrecision?, tier, status, pretrain, openWeights, vector?, scores}`. `tier` is `flagship` | `variant` (the "Flagships" filter); `vector: true` marks a model that introduced a new scaling vector (details in `core.json` → `scalingVectors`).

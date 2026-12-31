@@ -5,6 +5,7 @@
  * (leaderboard.json has every model's metadata); only the cell accessor differs.
  */
 import type { Effort, LabGroup, LeaderboardData, Unit } from '../../../shared/types.ts';
+import { akaSearch } from '../../lib/aka.ts';
 import { addMonths, ANY_DATE, inRange, isDateActive, isRangeActive, matchDate, textMatch, type DateFilterValue, type RangeValue } from '../../lib/filters.ts';
 import { dayMonthYear } from '../../lib/format.ts';
 import { LAB_META, LAB_NAME } from '../../lib/labs.ts';
@@ -200,7 +201,7 @@ export function matchRow(r: LbRow, f: Filters): boolean {
     (!f.models.length || f.models.includes(r.id)) &&
     matchDate(r.released, f.released) &&
     matchTypes(r, f.types) &&
-    textMatch(`${r.name} ${LAB_NAME[r.lab]} ${LAB_META[r.labGroup].label} ${r.id}`, f.q)
+    textMatch(`${r.name} ${akaSearch(r.aka)} ${LAB_NAME[r.lab]} ${LAB_META[r.labGroup].label} ${r.id}`, f.q)
   );
 }
 

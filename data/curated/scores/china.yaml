@@ -20,6 +20,12 @@
 # Kimi/GLM/Qwen flagship release 2026-11-29 → 12-18 (Qwen4-35B-A3B is a small open model, not tracked); the Qwen4-Max blog
 # chart is unchanged. No new Chinese rows on Scale SWE-Bench Pro V2 or MCP Atlas (newest rows 2026-11-06), Toolathlon(-Verified)
 # or Terminal-Bench-Science, and no new TB versions.
+# Updated 2026-12-31: Kimi K3.2 Flash (2026-12-22 blog table; no HF card or weights yet). The table reports HLE-Diamond only:
+# no full HLE, and no with-tools HLE. The three FrontierSWE rows from Jul/Aug 2026 (Qwen3.8-Max, Kimi K3, GLM-5.3) are V1
+# dominance scores, so they moved to frontierswe-v1. GLM-5.4 still has no lab benchmark numbers (blog, docs.z.ai and HF card
+# show win rates and the 30B loop ablation only). No other tracked-tier DeepSeek/Qwen/Kimi/GLM release 2026-12-18 → 12-31, and no
+# new Chinese rows on tbench.ai TB 4.1, Terminal-Bench-Science, Scale SWE-Bench Pro V2, MCP Atlas, ARC-AGI-3 or
+# Toolathlon-Verified. FrontierCode 2.0 rows for Chinese models are in indices.yaml with the rest of that leaderboard.
 #
 # Conventions used in this file:
 # - `setting` starting with "checkpoint: <name>" marks a later same-name checkpoint
@@ -994,12 +1000,12 @@ scores:
     source: "Qwen3.8-Max blog (full benchmark table; same table on HF Qwen3.8-2.4T-A95B card)"
     url: https://qwen.ai/blog?id=qwen3.8
   - model: qwen3.8-max
-    benchmark: frontierswe
+    benchmark: frontierswe-v1
     value: 73.5
     provenance: lab
     tools: false
     effort: unknown
-    setting: "Qwen3.8-Max; Claude Code harness; mean@5"
+    setting: "Qwen3.8-Max; Claude Code harness; mean@5; V1 (published before V2 existed)"
     date: 2026-08-02
     source: "Qwen3.8-Max blog (full benchmark table; same table on HF Qwen3.8-2.4T-A95B card)"
     url: https://qwen.ai/blog?id=qwen3.8
@@ -1354,12 +1360,12 @@ scores:
     source: "Kimi K3 model card (weights release; launch blog 2026-07-16)"
     url: https://huggingface.co/moonshotai/Kimi-K3
   - model: kimi-k3
-    benchmark: frontierswe
+    benchmark: frontierswe-v1
     value: 81.2
     provenance: lab
     tools: false
     effort: max
-    setting: "Kimi Code harness"
+    setting: "Kimi Code harness; V1 dominance score, recomputed with the official script against models as of 2026-07-16"
     date: 2026-07-27
     source: "Kimi K3 model card (weights release; launch blog 2026-07-16)"
     url: https://huggingface.co/moonshotai/Kimi-K3
@@ -1577,12 +1583,12 @@ scores:
     source: "GLM-5.3 blog / model card"
     url: https://z.ai/blog/glm-5.3
   - model: glm-5.3
-    benchmark: frontierswe
+    benchmark: frontierswe-v1
     value: 78.1
     provenance: lab
     tools: false
     effort: max
-    setting: "evaluation run by Proximal; dominance score as of 2026-08-14"
+    setting: "evaluation run by Proximal; V1 dominance score as of 2026-08-14"
     date: 2026-08-14
     source: "GLM-5.3 blog / model card"
     url: https://z.ai/blog/glm-5.3
@@ -2634,3 +2640,70 @@ scores:
     date: 2026-11-13
     source: "tbench.ai Terminal-Bench 4.0 leaderboard"
     url: https://www.tbench.ai/?version=4.0
+
+  # ══ added 2026-12-31 ══════════════════════════════════════════════════════
+  # ── Kimi K3.2 Flash (blog dated 2026-12-22): every value is a printed number in the blog's benchmark table, which is an image.
+  #    Table notes: all results at max effort; temperature 1.0, top-p 0.95; coding benchmarks in the Claude Code harness.
+  #    Untracked rows skipped (SWE-Marathon, SWE-sweep, ProgramBench, BenchCAD, AA-Briefcase, APEX-Agents, AutomationBench-AA,
+  #    GDP.pdf, OfficeQA, OWE Bench, Chartography, ZeroBench, MMMU-Pro, PerceptionBench, the Kimi-internal sets...). BioMystery
+  #    (80.0) is skipped because it doesn't say which of the two tracked BioMysteryBench subsets it is. ──
+  - model: kimi-k3.2-flash
+    benchmark: terminal-bench-4.1
+    value: 60.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code harness; temperature 1.0, top-p 0.95"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - model: kimi-k3.2-flash
+    benchmark: terminal-bench-science
+    value: 47.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code harness; temperature 1.0, top-p 0.95"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - model: kimi-k3.2-flash
+    benchmark: frontierswe
+    value: 46.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reported as 'FrontierSWE v2'; Claude Code harness; temperature 1.0, top-p 0.95; not on the official leaderboard"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - model: kimi-k3.2-flash
+    benchmark: hle-diamond
+    value: 39.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "no tools mentioned (the table marks tool runs 'w/ python'); temperature 1.0, top-p 0.95"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - model: kimi-k3.2-flash
+    benchmark: gpqa-diamond
+    value: 93.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "temperature 1.0, top-p 0.95"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash
+  - model: kimi-k3.2-flash
+    benchmark: osworld-2.1
+    value: 82.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "reported as 'OSWorld v2.1'; full vs 82-task offline set and partial vs strict metric not stated (its comparison columns mix both sets: Opus 5.5's 81.8 is the full set, DeepSeek 1214's 83.3 the offline set)"
+    date: 2026-12-22
+    source: "Kimi K3.2 Flash tech blog (benchmark results image)"
+    url: https://www.kimi.com/blog/kimi-k3-2-flash

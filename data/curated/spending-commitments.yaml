@@ -3,7 +3,10 @@
 # filings: Anthropic's S-1 and amendments, SpaceX, TeraWulf); events to 2026-11-29 and status changes (Anthropic's final
 # prospectus and IPO close, Oracle's funding statement) added 2026-11-29; events to 2026-12-18 and status changes (SpaceX's
 # definitive Apollo lease, Oracle's FY27 Q2 results, NVIDIA's 10-Q) added 2026-12-18, plus three earlier items the previous
-# passes missed (Google Malaysia, Riot's Corsicana lease to Anthropic, Meta's Delta Forge 1 lease). Every event's figures were checked against its `url` or one of its `sources`, unless the
+# passes missed (Google Malaysia, Riot's Corsicana lease to Anthropic, Meta's Delta Forge 1 lease); events to 2026-12-31 and
+# status changes (the AWS-Blackstone closing, the PORTS-Pike lease terms from SB Energy's S-1/A) added 2026-12-31, plus five
+# earlier items the previous passes missed (OpenAI Georgia, Paducah, SpaceX's unnamed hosting customer, Hut 8's December
+# lease, Oracle's supplier loan). Every event's figures were checked against its `url` or one of its `sources`, unless the
 # note says otherwise. openai.com blocks automated fetches, so those posts were read through the Wayback Machine.
 # WSJ, Reuters and NYT links are paywalled; they are cited for attribution, and the numbers were confirmed in
 # another listed source unless the note says otherwise.
@@ -204,8 +207,11 @@
   supersededBy: null
   note: >-
     The companies "have signed a term sheet" to deploy racks of the accelerators with Broadcom networking. No
-    dollar value was disclosed.
+    dollar value was disclosed. In Dec 2026 the FT reported that Broadcom had agreed to backstop most of the financing
+    for the first chip, Jalapeño (size not given; neither company confirmed it), as lenders sought terms as short as
+    three years. Oracle's supplier loan for these chips is in oracle-broadcom-supplier-loan-15-7b.
   url: https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/
+  sources: [https://247wallst.com/investing/2026/12/21/why-broadcom-is-stepping-in-as-lenders-tighten-the-leash-on-openai/]
 
 - id: openai-microsoft-250b-azure
   date: 2025-10-28
@@ -327,13 +333,19 @@
   status: contracted
   supersededBy: null
   note: >-
-    SB Energy builds and runs the campus and leases 8 IT-GW to OpenAI for 20 years: 4.25 GW firm plus an option on
-    3.75 GW. Nvidia is the exclusive compute supplier, invests $1.5B in SB Energy and provides credit support.
-    NVIDIA's 10-Q (filed 2026-12-09) confirms guarantees "capped at a total of $105 billion" for "approximately 4.25
-    gigawatts of IT load", effective only as each lease commences after SB Energy finances and commissions that phase
-    (nine phases, the first "originally scheduled for fiscal year 2029"), plus an option on about 3.8 GW more.
+    SB Energy builds and runs the campus and leases about 8.0 IT-GW to OpenAI for 20 years: 17 buildings, each under its
+    own lease, all signed in Aug 2026. Nvidia is the exclusive compute supplier, has prepaid $1.5B for SB Energy stock and agreed to buy $1.5B more at its IPO and provides
+    credit support. NVIDIA's 10-Q (filed 2026-12-09) confirms guarantees "capped at a total of $105 billion" for
+    "approximately 4.25 gigawatts of IT load", effective only as each lease commences after SB Energy finances and
+    commissions that phase (nine phases, the first "originally scheduled for fiscal year 2029"). The option on the other
+    3.78 GW is Nvidia's, to extend its guarantee, not OpenAI's to lease (corrected 2026-12-31 from SB Energy's S-1/A of
+    2026-11-19); without it OpenAI must find a replacement guarantor rated A- or its equivalent. The S-1/A puts SB
+    Energy's whole 8.8 GW data-center backlog at about $430B, "a hypothetical estimate", with this campus "a substantial
+    majority" of it, so press reports of a $430B Ohio lease are not used and usdBillions stays null. Construction
+    financing was still "in active discussions". On 2026-12-25 Bloomberg reported that SoftBank had paused SB Energy's
+    IPO; SB Energy said the first phase is "on track" for 2028.
   url: https://nvidianews.nvidia.com/news/nvidia-guarantees-sb-energy-s-ports-pike-technology-campus-in-ohio-to-exclusively-host-nvidia-ai-compute
-  sources: [https://www.reuters.com/business/media-telecom/nvidia-invest-15-billion-sb-energy-under-openai-data-center-deal-2026-08-17/, https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm]
+  sources: [https://www.reuters.com/business/media-telecom/nvidia-invest-15-billion-sb-energy-under-openai-data-center-deal-2026-08-17/, https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm, https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm, https://www.energyconnects.com/news/utilities/2026/december/masayoshi-sons-500-billion-data-center-bet-tested-by-unit-ipo-pause/]
 
 - id: openai-tensorwave-457mw
   date: 2026-11-16
@@ -367,9 +379,29 @@
     house on 2026-12-08. The county's draft tax-abatement agreement with the developer (published 2026-12-11, approved
     by the Commissioners Court on 2026-12-14 but not yet signed by OpenAI) commits "at least $4 billion in each of the
     first two phases" (Newsweek), so usdBillions is that $8B minimum. The 3,529-acre site is near Carbon; no power or
-    capacity figure was given.
+    capacity figure was given. OpenAI's project page (FAQ updated 2026-12-22) still describes the agreement as a
+    proposal, and no signing had been reported as of 2026-12-31.
   url: https://openai.com/compute-campus/project-primrose/
   sources: [https://newsweek.com/what-is-project-primrose-openai-plans-major-new-texas-data-centre-12823262]
+
+- id: openai-georgia-camellia-20b
+  date: 2026-07-22
+  company: openai
+  counterparties: [Effingham County (Georgia), Georgia Power]
+  title: OpenAI plans Project Camellia, a $20B, 3.2 GW campus it will develop itself near Savannah, Georgia
+  usdBillions: 20
+  gigawatts: 3.2
+  horizon: "power delivered in phases, 2028 to 2032"
+  status: announced
+  supersededBy: null
+  note: >-
+    OpenAI is contracting with Georgia Power for 3.2 GW, delivered in phases between 2028 and 2032, for four buildings on
+    about 1,400 acres in Effingham County, described as its first in-house campus. gigawatts is contracted power, not IT
+    capacity. The $20B is from news coverage, not OpenAI's post. The county development authority approved a 50% property
+    tax abatement for 15 years; OpenAI said it was "still at the beginning of the development process", with design and
+    financing to do. Added 2026-12-31; earlier passes missed it.
+  url: https://openai.com/index/building-ai-infrastructure-with-the-effingham-county-community/
+  sources: [https://www.commercialsearch.com/news/openai-unveils-plan-for-20b-data-center-project/, https://www.gpb.org/news/2026/07/22/openai-plans-build-20b-data-center-campus-in-effingham-county-it-could-be-georgias]
 
 # ---------------------------------------------------------------- Anthropic
 - id: anthropic-amazon-4b
@@ -536,9 +568,11 @@
     approximately $44.6 billion over terms extending into 2033", with fees accruing only as capacity is delivered and
     Nscale required to line up financing for the GPUs and data center. On 2026-12-10 Nscale began "a managed
     ramp-down of work at the Monarch Compute Campus, with work expected to temporarily pause as we address project
-    financing"; it hopes to close new financing in Q1 2027 (TechCrunch).
+    financing"; it hopes to close new financing in Q1 2027 (TechCrunch). On 2026-12-21 the FT, citing unnamed sources and
+    drone footage, reported that part of a building's steel frame had given way in high winds at the unoccupied site
+    days before the pause (via Silicon UK). No financing had been reported as of 2026-12-31.
   url: https://www.cnbc.com/2026/08/26/anthropic-and-nscale-strike-45-billion-cloud-deal-sources-say.html
-  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm, https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/]
+  sources: [https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm, https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/, https://www.silicon.co.uk/cloud/datacenter/nscale-monarch-collapse-632761]
 
 - id: anthropic-lambda-41b
   date: 2026-10-26
@@ -645,9 +679,10 @@
     The 20-year lease for about 401 MW of critical IT load at TeraWulf's Hawesville, Kentucky campus was signed in
     July 2026. On 2026-11-04 Google signed credit support agreements backing "approximately $19 billion of contracted
     lease commitments with Anthropic": if Anthropic defaults, Google can pay the rent and take over the lease. The $
-    is lease value, not Google spending.
+    is lease value, not Google spending. On 2026-12-28 TeraWulf closed $5.25 billion of 10.250% senior secured notes due
+    2031 to fund part of the campus's construction.
   url: https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulf-20261104.htm
-  sources: [https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulfhawesvillecsaandepcmpr.htm]
+  sources: [https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/wulfhawesvillecsaandepcmpr.htm, https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm]
 
 - id: anthropic-ipo-roadshow
   date: 2026-11-10
@@ -870,9 +905,46 @@
     figure was given by SpaceX (Fortune cites a 750 MW gas-turbine air permit). Musk later named the Arizona campus
     Colossus 3 (AZFamily, 2026-11-27). Despite the Arizona attorney general's request for a delay, the Cochise County
     Planning and Zoning Commission approved the Colossus 3 rezoning/land-use permit 7-2 on 2026-12-09, "the first step
-    in the process".
+    in the process". Four appeals were filed by the 2026-12-24 deadline, one arguing that only the Board of Supervisors
+    could approve the project; the county has 30 days to schedule hearings and had set no date by 2026-12-29 (KJZZ).
+    SpaceX also still needs a development agreement and state and federal approvals.
   url: https://www.spacex.com/updates
-  sources: [https://www.spacex.com/sites/cochise-county, https://fortune.com/2026/11/22/spacex-74-billion-ai-data-centers-texas-arizona-who-pays/, https://www.azfamily.com/2026/11/28/spacex-data-center-campus-cochise-county-named-colossus-3/, https://www.azfamily.com/2026/12/10/cochise-county-commission-votes-7-2-advance-50b-spacex-data-center-project/, https://www.kjzz.org/business/2026-12-10/spacexs-colossus-3-data-center-clears-1st-cochise-county-hurdle-despite-fierce-community-pushback]
+  sources: [https://www.spacex.com/sites/cochise-county, https://fortune.com/2026/11/22/spacex-74-billion-ai-data-centers-texas-arizona-who-pays/, https://www.azfamily.com/2026/11/28/spacex-data-center-campus-cochise-county-named-colossus-3/, https://www.azfamily.com/2026/12/10/cochise-county-commission-votes-7-2-advance-50b-spacex-data-center-project/, https://www.kjzz.org/business/2026-12-10/spacexs-colossus-3-data-center-clears-1st-cochise-county-hurdle-despite-fierce-community-pushback, https://www.kjzz.org/business/2026-12-29/cochise-county-will-hear-four-appeals-of-land-use-approval-for-space-x-colossus-3-data-center]
+
+- id: spacex-unnamed-customer-1-1b-month
+  date: 2026-09-10
+  company: other
+  counterparties: [SpaceX, unnamed customer]
+  title: Unnamed customer signs a SpaceX hosting deal worth about $1.11B a month
+  usdBillions: null
+  gigawatts: null
+  horizon: "from Dec 2026; term not stated"
+  status: contracted
+  supersededBy: null
+  note: >-
+    SpaceX CFO Bret Johnsen at a Goldman Sachs conference: "Earlier this month, we closed another hosting deal", worth
+    about $1.11B a month from 2026-12-01 (about $13.3B a year). He did not name the customer, and no term was reported, so
+    usdBillions is null. It may be part of anthropic-spacexai-120b, which covers agreements signed or amended May to October 2026 and reaches about $3.1B a month in December. Added 2026-12-31; earlier passes missed it.
+  url: https://driveteslacanada.ca/news/spacex-ai-compute-deal-13-billion-revenue/
+
+- id: spacex-nvidia-250b-2027-report
+  date: 2026-12-23
+  company: xai
+  counterparties: [Nvidia]
+  title: SpaceX is on track to buy about $250B of Nvidia chips in 2027 (press report, no order disclosed)
+  usdBillions: null
+  gigawatts: null
+  horizon: "2027"
+  status: announced
+  supersededBy: null
+  note: >-
+    The New York Times, through sources, as relayed by Anadolu: SpaceX is "on track to purchase around $250 billion worth
+    of Nvidia chips in 2027", over a third of Nvidia's projected sales that year. It is a reported projection, not an
+    order or a commitment by either company, so usdBillions is null. The Times also reported discounts, priority access
+    and faster delivery for SpaceX; Nvidia's CEO has said it charges fixed prices without preferential treatment. The NYT
+    article could not be opened.
+  url: https://tribune.com.pk/story/2647097/spacex-on-track-to-buy-250b-worth-of-nvidia-chips-in-2027-report
+  sources: [https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/]
 
 # ---------------------------------------------------------------- Meta
 - id: meta-prometheus-hyperion
@@ -1002,7 +1074,8 @@
     Bloomberg (via The Next Web): Meta is nearing a deal "worth tens of billions of dollars" to lease "about 375
     megawatts of Google's tensor processing units" from Crux AI, a Blackstone- and Alphabet-backed venture, 75% of the
     500 MW Crux aims to rent out next year; a separate Google Cloud deal of similar size is also close. "Terms on both
-    are still being negotiated." No company confirmed it, so usdBillions is null.
+    are still being negotiated." No company confirmed it, so usdBillions is null. No signing had been reported as of
+    2026-12-31.
   url: https://thenextweb.com/news/meta-google-tpu-crux-ai-blackstone-lease-bloomberg
 
 # ---------------------------------------------------------------- Microsoft
@@ -1176,10 +1249,12 @@
     A definitive agreement signed 2026-11-11 (8-K filed 2026-11-16): Amazon Data Services affiliates contribute 13
     newly built data centers (nine in northern Indiana, four in Mississippi) with "647 megawatts of aggregate
     information technology power capacity" to a JV, keeping 24.9%, at an "aggregate gross value of $5.0 billion" and a
-    7.0% cap rate, then lease them back triple-net, guaranteed by Amazon. Closing is pending; either side can walk away
-    after 2026-12-31. A sale-leaseback of existing capacity, so the $ is property value, not new spending. No closing
-    had been filed as of 2026-12-18.
+    7.0% cap rate, then lease them back triple-net, guaranteed by Amazon. It closed on 2026-12-18 (8-K filed
+    2026-12-21): BXDC put in $1.9 billion of IPO cash, the JVs borrowed $2.5 billion of non-recourse mortgages, and
+    Amazon's side received a $4.3 billion cash distribution. A sale-leaseback of existing capacity, so the $ is
+    property value, not new spending.
   url: https://www.sec.gov/Archives/edgar/data/2100161/000119312526461954/d115778d8k.htm
+  sources: [https://www.sec.gov/Archives/edgar/data/2100161/000119312526503991/d260172d8k.htm]
 
 - id: applied-digital-hyperscaler-5-4b
   date: 2026-11-23
@@ -1247,6 +1322,95 @@
   url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm
   sources: [https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf]
 
+- id: hut8-frontier-lab-7-2b
+  date: 2026-12-01
+  company: other
+  counterparties: [Hut 8, unnamed frontier AI developer]
+  title: Unnamed frontier AI developer signs an 18-year, $7.2B lease with Hut 8
+  usdBillions: 7.2
+  gigawatts: 0.2
+  horizon: "18 years; build-out targeted for Q2 2027"
+  status: contracted
+  supersededBy: null
+  note: >-
+    "Total contract value of $7.2 billion over an 18-year base lease term", or about $21.3B if both 10-year renewals are
+    used, with "a developer of frontier AI models". gigawatts is "approximately 200 MW of energized, interconnected
+    utility capacity"; no IT capacity, site or tenant name was given. Added 2026-12-31; the previous pass missed it.
+  url: https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_ex99-1.htm
+  sources: [https://www.sec.gov/Archives/edgar/data/1964789/000110465926133026/tm2630922d1_8k.htm]
+
+- id: oracle-broadcom-supplier-loan-15-7b
+  date: 2026-12-15
+  company: oracle
+  counterparties: [Broadcom, OpenAI]
+  title: Oracle arranges a supplier loan of up to $15.7B, reportedly from Broadcom for OpenAI's Jalapeño chips
+  usdBillions: null
+  gigawatts: null
+  horizon: "drawable through 2029-03-29; each draw repaid over five years"
+  status: contracted
+  supersededBy: null
+  note: >-
+    Oracle's 10-Q discloses "a secured delayed draw term loan credit agreement with a supplier that provides for aggregate
+    commitments of up to $15.7 billion", at a fixed 5.50%, usable only for "specified equipment purchases for approved
+    data center deployments"; nothing was drawn at 2026-11-30. The filing names neither the supplier nor the equipment.
+    The Information (2026-12-30, via CNBC) reported, through sources, that the lender is Broadcom and the purchase is
+    OpenAI's custom Jalapeño chips, which Oracle could lease to OpenAI. The $15.7B is a borrowing limit, not spending, and may overlap openai-oracle-300b, so usdBillions is null.
+  url: https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm
+  sources: [https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html, https://siliconangle.com/2026/12/30/oracle-reportedly-borrowing-up-to-15-7b-from-broadcom-to-buy-openai-chips/]
+
+- id: amazon-vistra-beaver-valley-1-9gw
+  date: 2026-12-21
+  company: amazon
+  counterparties: [Vistra, X-energy]
+  title: Amazon signs a 20-year deal for 1,872 MW from Vistra's Beaver Valley nuclear plant
+  usdBillions: null
+  gigawatts: null
+  horizon: "20 years from 2027-01-01; full volume by 2029-01-01"
+  status: contracted
+  supersededBy: null
+  note: >-
+    Vistra's 8-K: a 20-year agreement for "a total of 1,872 MW of carbon-free energy, capacity, and attributes" from the
+    existing Pennsylvania plant; no price was given. Amazon will also fund work to evaluate a possible 960 MW
+    X-energy small-reactor project there. This is power supply, not data-center capacity, so gigawatts is null, and the
+    filing does not say which facilities will use it.
+  url: https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm
+  sources: [https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_ex99-1.htm]
+
+- id: china-intel-crescent-island-2m
+  date: 2026-12-22
+  company: other
+  counterparties: [ByteDance, Alibaba, Tencent, Intel]
+  title: ByteDance, Alibaba, Tencent and others commit to over 2 million Intel Crescent Island AI chips (report)
+  usdBillions: null
+  gigawatts: null
+  horizon: "mass production from Q2 2027"
+  status: announced
+  supersededBy: null
+  note: >-
+    Reuters (via the Taipei Times), citing one person: Chinese customers "have committed to buy more than 2 million of
+    Intel's Crescent Island chips, potentially worth more than US$20 billion", "although no firm orders have been placed
+    yet" (two others said some cloud providers had already ordered), so usdBillions is null. Intel has told customers it
+    can supply more than 500,000 a year and targets 1 million. How the new US chip-export package would affect these sales is
+    unclear.
+  url: https://www.taipeitimes.com/News/biz/archives/2026/12/23/2003869932
+  sources: [https://thenextweb.com/news/intel-crescent-island-china-ai-chips-bytedance-alibaba-tencent-reuters]
+
+- id: new-era-ector-county-5-2b
+  date: 2026-12-23
+  company: other
+  counterparties: [New Era Energy & Digital, unnamed AI company]
+  title: Unnamed AI company signs a 15-year, 180 MW powered-land lease in Ector County, Texas (~$5.2B)
+  usdBillions: 5.2
+  gigawatts: 0.18
+  horizon: "15 years (25 with extensions); powered pads expected by Sep 2027"
+  status: contracted
+  supersededBy: null
+  note: >-
+    A "15-year triple-net powered land lease" for "180 MW of critical IT capacity" with "a leading AI company", worth
+    "approximately $5.2 billion of total contract value over the initial term", or about $10.2B with both five-year
+    extensions. The tenant, which was not named, supplies and runs its own modular compute.
+  url: https://www.sec.gov/Archives/edgar/data/2028336/000119312526507404/nuai-ex99_1.htm
+
 # ---------------------------------------------------------------- National and multilateral programs
 - id: france-109b-eur
   date: 2025-02-09
@@ -1278,7 +1442,7 @@
     fund of EUR 20 billion for AI gigafactories". This adds to the existing EUR 10B for AI Factories, which Euractiv
     argued was largely existing money. The EuroHPC tender to select gigafactory consortia slipped again: on
     2026-11-05 Lot 1's deadline moved to 2027-02-04 and all earlier submissions were voided, and on 2026-11-25 Lot 2's
-    deadline was set at 2026-12-30.
+    deadline was set at 2026-12-30. The tender page showed no further extension and no award on 2026-12-31.
   sources: [https://web.archive.org/web/20250307161653/https://www.euractiv.com/section/tech/news/debunked-commissions-e10-billion-for-public-ai-is-old-money-not-fully-public-and-not-for-ai/, https://eurohpc-ju.europa.eu/call-tenders-selection-artificial-intelligence-gigafactory-consortia-and-establishment-ai_en]
   url: https://ec.europa.eu/commission/presscorner/detail/en/ip_25_467
 
@@ -1345,3 +1509,36 @@
     gigawatts of capacity", part of its plan to invest US$100B by 2035 in AI-ready data centers across India. No
     IndiaAI Mission or other government GPU award was found in this window.
   url: https://www.freemalaysiatoday.com/category/business/2026/12/08/india-s-adani-to-invest-us-10-8bil-in-ai-data-centres
+
+- id: paducah-brookfield-nextera-100b
+  date: 2026-07-29
+  company: other
+  counterparties: [Brookfield, NextEra Energy, US Department of Energy]
+  title: Brookfield and NextEra picked to build a $100B, 1.8 GW AI campus on DOE land in Paducah, Kentucky
+  usdBillions: 100
+  gigawatts: 1.8
+  horizon: "construction complete in 2031"
+  status: announced
+  supersededBy: null
+  note: >-
+    DOE selected Brookfield to develop and run a 1.8 GW AI and high-performance-computing campus at its Paducah Site, and
+    NextEra to build 2 GW of gas generation and up to 2.6 GW of batteries: a "privately funded" investment of more than
+    $100B, on federal land. The 1.8 GW is utility capacity (over 1.2 GW of compute), subject to definitive agreements. No compute tenant was named, and the power agreement needs state approval. Added 2026-12-31;
+    earlier passes missed it.
+  url: https://www.energy.gov/node/4859686
+
+- id: israel-nebius-gpu-access
+  date: 2026-12-22
+  company: other
+  counterparties: [Israel, Nebius, Nvidia]
+  title: Israel signs a six-year, NIS 2.59B deal with Nebius for national AI computing power
+  usdBillions: 0.78
+  gigawatts: null
+  horizon: "six years; access from Nov 2027"
+  status: contracted
+  supersededBy: null
+  note: >-
+    The National AI Directorate and the Finance Ministry signed for access to Nvidia GPUs that Nebius buys, installs and
+    rents out, worth about NIS 2.59 billion (roughly $778 million). No GPU count was given for this deal. The national
+    plan targets capacity equivalent to 100,000 advanced GPUs over five years.
+  url: https://www.timesofisrael.com/israel-inks-nis-2-6-billion-deal-with-nebius-for-nvidia-ai-computing-power/

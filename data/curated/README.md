@@ -21,11 +21,23 @@ These are hand-maintained YAML files. The build script (`scripts/build-data.ts`)
   pretrain: true             # true = new base model (new pre-train); false = post-train of an existing base; null = unknown
   pretrainNote: "~1e27 FLOP new base on Stargate Abilene"   # optional, short
   scalingVector: recurrent-depth   # optional id from scaling-vectors.yaml (this model INTRODUCED it)
-  trainingFlop: 1.0e27       # optional (Epoch estimate)
+  trainingFlop: 1.0e27       # optional fallback; the build uses Epoch's own estimate whenever it has one
   params: "~8T (reported)"   # optional free text
   openWeights: false
   epochIds: [gpt-6-astra]    # every base "Model version" string used in Epoch CSVs, with the effort suffix (_high, _max…) stripped
   sources: [https://…]
+```
+
+## internal-names.yaml
+What a lab calls a model internally, shown beside its consumer name ("Claude Mythos 5.2  Model 3"). Several per model are fine; list the most useful first. Rows show internal designations, codenames and base-model names; `preview` and `disputed` names appear only in the model sheet and in search. A name also found under another model id is allowed, but the note must say how the two relate.
+```yaml
+- model: claude-mythos-5.2     # id in models.yaml
+  name: Model 3
+  kind: internal               # internal (the lab's own designation) | codename | pretrain (the base underneath) | preview (stealth test name)
+  status: confirmed            # confirmed = on the record from the lab | reported = credible press or leak | disputed = sources disagree on which model it is
+  note: "One sentence, keeping the source's qualifiers."
+  source: "Anthropic, AI R&D risk update"
+  url: https://…
 ```
 
 ## scaling-vectors.yaml
@@ -49,6 +61,7 @@ scores:
     benchmark: swe-bench-verified
     value: 80.9              # pct 0–100 | minutes | usd | points, per the benchmark's unit
     provenance: lab          # lab = the model's own lab reported it; independent = a third-party leaderboard or eval org
+                             # a competing lab's runs are neither: leave them out (AECI is the one exception; all its rows are `lab`, see scores/indices.yaml)
     tools: false             # true if optional tools (search / code execution) were used. Only meaningful for HLE, science,
                              # math and bio; ignored for swe/agentic benchmarks, which always run in a tool harness
     effort: high             # optional: none | minimal | low | medium | high | xhigh | max | unknown

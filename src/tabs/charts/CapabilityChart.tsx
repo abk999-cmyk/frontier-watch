@@ -3,6 +3,7 @@ import type { Benchmark, ScoresData } from '../../../shared/types.ts';
 import { BENCH_GROUP_ORDER } from '../../../shared/types.ts';
 import { ToggleFilter } from '../../components/filters/Filters.tsx';
 import { Button, ChartFrame, DataTableNE, EmptyState, LabMark, PageHeader, SegmentedControl, sourcesHref, Tag, type ChartView, type ColumnNE, type SegmentOption } from '../../components/ne/index.ts';
+import { AKA_KIND_LABEL, akaLabel, primaryAka } from '../../lib/aka.ts';
 import { GROUP_LABEL } from '../../lib/benchGroups.ts';
 import { load, useCore, useSummary, useTrends } from '../../lib/data.ts';
 import { frontier } from '../../lib/fit.ts';
@@ -458,8 +459,10 @@ export default function CapabilityChart() {
             const ci = p.lo != null && p.hi != null ? ` (${esc(fmtY(p.lo))}–${esc(fmtY(p.hi))})` : '';
             const status = frontKeys.has(p.key) ? 'Frontier: best of any lab on release' : labFrontKeys.has(p.key) ? `${LAB_META[p.g].label}'s best so far` : '';
             const who = p.g === 'other' ? p.org || 'Other lab' : LAB_META[p.g].label;
+            const aka = primaryAka(core.models.find((m) => m.id === p.modelId)?.aka);
             return (
               tipTitle(t, p.name, p.g) +
+              (aka ? tipNote(t, `${AKA_KIND_LABEL[aka.kind]}: ${akaLabel(aka)}`) : '') +
               tipLine(t, `${esc(dayMonthYear(p.date))} · ${esc(metricName)} ${tipStrong(t, fmtY(p.y))}${ci}`) +
               tipNote(t, [who, status, p.modelId ? 'click for details' : ''].filter(Boolean).join(' · '))
             );

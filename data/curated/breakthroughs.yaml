@@ -1,5 +1,5 @@
 # AI-driven math and science breakthroughs, 2016 → today. Format: data/curated/README.md (breakthroughs.yaml).
-# Curated 2026-09-24; updated 2026-12-18. Entries run in chronological order. Every date and number was checked against the linked
+# Curated 2026-09-24; updated 2026-12-31. Entries run in chronological order. Every date and number was checked against the linked
 # source or a primary source it cites.
 #
 # SCOPE
@@ -22,7 +22,7 @@
 #   formal-proof    the proof was checked in Lean
 #   peer-reviewed   published in a refereed journal or conference, including workshop review
 #   expert-endorsed independent experts, official graders or Epoch's problem verifiers accepted it, but it is not yet refereed
-#   claimed         the developers or authors reported it and nobody has independently checked it yet
+#   claimed         the developers or authors reported it and nobody has independently checked it yet, or the checked statements are unaudited
 #   disputed        substantive public objections to the claim or its framing are unresolved
 #
 # AUTONOMY
@@ -30,6 +30,7 @@
 #   collaborative   humans and AI iterated together, and both contributed core ideas
 #   autonomous      the AI produced the core result end-to-end from a problem statement. Humans may have chosen the
 #                   problem, run lab work or written it up.
+#   (omitted)       the source does not say how the work was done, or whether AI did it
 
 - id: melvin-quantum-experiments
   date: 2016-03-04
@@ -2661,7 +2662,7 @@
   autonomy: autonomous
   problem: Navier–Stokes existence and smoothness (Clay alternatives C and D)
   tags: [navier-stokes, millennium-prize, blow-up, lean]
-  summary: "A 166-page paper claims that a 3D Navier–Stokes flow starting at rest, with a smooth force and bounded energy, blows up in finite time (Fefferman's alternatives C and D), with a Lean formalisation. The model is unnamed: OpenAI says only that it is an internal model 'significantly more capable than GPT-6 Astra', trained since 28 August through 'large-scale reinforcement learning on top of a previously pretrained model'. About 10,000 agents worked 88 hours (1–5 September) and GPT-6 Astra did the Lean work in 17 hours. The 'Bel' codename comes from an unconfirmed late-August leak about a 10T+ parameter pretrain succeeding 'Doug' (reportedly Astra's base). Disputed: the unforced problem stays open, Alpöge and Buckmaster posted forced-Euler results hours earlier and raised credit and data-use complaints, and Clay said on 11 September that the problem has 'apparently been settled' without accepting a solution. Update 14 Nov 2026: Clay has posted nothing since and lists the problem as 'Active', with no acceptance, rejection or formal review announced. The Lean code passes the Lean Kernel Arena's independent kernels and Buzzard's Comparator check, but Bastounis, Circelli and Hansen (arXiv 2610.08144) and Buzzard point to places where the Lean diverges from the PDF, so the written proof is still unverified. Lei and Ren's human exposition (arXiv 2609.35406, 2611.06869) calls it a major advance. The credit dispute is unresolved: Buckmaster renewed it in an IAS talk and a guest post on Tao's blog in October. OpenAI still has not named the model or confirmed 'Bel', and says the same model found a Yang–Mills existence proof on 9 Sep (separate entry). Its 6 Oct release of 721 manuscripts (github.com/openai/math) does not include the Navier–Stokes paper. Update 29 Nov 2026: Clay still lists the problem as 'Active' and has posted nothing since 11 Sep. On 20 Nov Alpöge and Buckmaster claimed blow-up for the unforced equations on ℝ³ and 𝕋³, made with Claude (separate entry); if that holds, the forcing question behind this dispute matters much less. Update 18 Dec 2026: Clay's 4 Dec statement, mainly about RH, recalls its September Navier–Stokes statement and says only that 'it is a pleasure to monitor the evolution of that understanding'; the problem is still listed as active. Expert commentaries collected by Sylvia Serfaty (linked by Tao on 13 Dec) are positive: Vlad Vicol calls the paper very original and says a human author 'would be showered with accolades', and Matt Novack calls it 'an important contribution to the mathematical literature'. Newton, Gibbon and Sreenivasan read the construction through classical vortex dynamics (arXiv 2612.09131). No retraction, no refereeing news, and the credit dispute is unresolved."
+  summary: "A 166-page paper claims that a 3D Navier–Stokes flow starting at rest, with a smooth force and bounded energy, blows up in finite time (Fefferman's alternatives C and D), with a Lean formalisation. The model is unnamed: OpenAI says only that it is an internal model 'significantly more capable than GPT-6 Astra', trained since 28 August through 'large-scale reinforcement learning on top of a previously pretrained model'. About 10,000 agents worked 88 hours (1–5 September) and GPT-6 Astra did the Lean work in 17 hours. The 'Bel' codename comes from an unconfirmed late-August leak about a 10T+ parameter pretrain succeeding 'Doug' (reportedly Astra's base). Disputed: the unforced problem stays open, Alpöge and Buckmaster posted forced-Euler results hours earlier and raised credit and data-use complaints, and Clay said on 11 September that the problem has 'apparently been settled' without accepting a solution. Update 14 Nov 2026: Clay has posted nothing since and lists the problem as 'Active', with no acceptance, rejection or formal review announced. The Lean code passes the Lean Kernel Arena's independent kernels and Buzzard's Comparator check, but Bastounis, Circelli and Hansen (arXiv 2610.08144) and Buzzard point to places where the Lean diverges from the PDF, so the written proof is still unverified. Lei and Ren's human exposition (arXiv 2609.35406, 2611.06869) calls it a major advance. The credit dispute is unresolved: Buckmaster renewed it in an IAS talk and a guest post on Tao's blog in October. OpenAI still has not named the model or confirmed 'Bel', and says the same model found a Yang–Mills existence proof on 9 Sep (separate entry). Its 6 Oct release of 721 manuscripts (github.com/openai/math) does not include the Navier–Stokes paper. Update 29 Nov 2026: Clay still lists the problem as 'Active' and has posted nothing since 11 Sep. On 20 Nov Alpöge and Buckmaster claimed blow-up for the unforced equations on ℝ³ and 𝕋³, made with Claude (separate entry); if that holds, the forcing question behind this dispute matters much less. Update 18 Dec 2026: Clay's 4 Dec statement, mainly about RH, recalls its September Navier–Stokes statement and says only that 'it is a pleasure to monitor the evolution of that understanding'; the problem is still listed as active. Expert commentaries collected by Sylvia Serfaty (linked by Tao on 13 Dec) are positive: Vlad Vicol calls the paper very original and says a human author 'would be showered with accolades', and Matt Novack calls it 'an important contribution to the mathematical literature'. Newton, Gibbon and Sreenivasan read the construction through classical vortex dynamics (arXiv 2612.09131). No retraction, no refereeing news, and the credit dispute is unresolved. Update 31 Dec 2026: Lei and Ren have simplified OpenAI's construction and strengthened the result to forcing of Gevrey class (arXiv 2612.23519, 15 Dec, a preprint). Clay's 23 Dec update again says 'it is a pleasure to monitor the evolution of that understanding'; the problem is still listed as active."
   url: https://openai.com/index/navier-stokes-solution/
 
 - id: openai-unforced-euler-blowup
@@ -2781,11 +2782,11 @@
   modelId: gpt-6-astra
   org: OpenAI model (used by Matt Landreman, University of Maryland)
   significance: 2
-  verification: claimed
+  verification: peer-reviewed
   autonomy: collaborative
   problem: "Grad's conjecture (1967): smooth non-symmetric toroidal equilibria with non-constant pressure do not exist"
   tags: [mhd, plasma-physics, stellarators, counterexample]
-  summary: "Two families of explicit non-axisymmetric magnetohydrostatic equilibria (equivalently, steady Euler flows) with exact nested toroidal flux surfaces and smooth non-constant pressure, written in elementary functions: one with rotational transform ι = 2 and one with sheared ι. Landreman says they were discovered using GPT-6 Astra Pro and confirmed by hand; the paper is under journal review. A day earlier Gómez-Serrano, Liehr and Taylor posted a Lean-certified existence proof of Grad counterexamples with exact C_N symmetry (arXiv 2609.24739). They used AI for details and the Lean code but say it did not supply the mathematical content. Landreman's contribution is therefore the explicit families, which serve as benchmarks for stellarator codes."
+  summary: "Two families of explicit non-axisymmetric magnetohydrostatic equilibria (equivalently, steady Euler flows) with exact nested toroidal flux surfaces and smooth non-constant pressure, written in elementary functions: one with rotational transform ι = 2 and one with sheared ι. Landreman says they were discovered using GPT-6 Astra Pro and confirmed by hand. A day earlier Gómez-Serrano, Liehr and Taylor posted a Lean-certified existence proof of Grad counterexamples with exact C_N symmetry (arXiv 2609.24739). They used AI for details and the Lean code but say it did not supply the mathematical content. Landreman's contribution is therefore the explicit families, which serve as benchmarks for stellarator codes. Update 31 Dec 2026: the paper has been accepted by the Journal of Plasma Physics after peer review (arXiv v3, 20 Dec)."
   url: https://arxiv.org/abs/2609.26742
 
 - id: claude-art-enzyme-system
@@ -2959,7 +2960,7 @@
   verification: claimed
   autonomy: autonomous
   tags: [aggregate, lean, openai-math]
-  summary: "github.com/openai/math holds 721 manuscripts in 373 result families. OpenAI calls them raw research data from a fixed procedure, defers to mathematicians on credit, and lists two exceptions to the procedure (a zeta zero-free region and Hodge for CM abelian varieties). About 42% of headline results come with Lean proofs checked against Comparator statements. Claims beyond those with their own entries include: BSD in Selmer corank ≤ 1, the rational Hodge conjecture for CM abelian varieties, L = RL = BPL, a counterexample to Kaplansky's zero-divisor conjecture, Brennan's and Nagata's conjectures, Borsuk failing in dimension 9, the plane not being 5-colourable, unit distances O(n^(4/3−δ)), and claims touching 25 Erdős problems. On 7 Oct OpenAI withdrew three Hodge-related papers over a sign error and revised 14 others. Bloom notes plagiarism and priority complaints, and Buzzard (12 Nov) found that about 38 of 290 Lean bundles do not state the paper's main theorem. Most results have had no expert review; a $5M Simons Foundation contribution and community review repositories followed. Update 29 Nov 2026: OpenAI added 'VP and VNP are different' (23 Nov) and nine manuscripts in families 379 and 380 (24 Nov), covering tensor geometry, circuit lower bounds, ω = 9/4, sunflowers, strongly polynomial LP and the polynomial Hirsch conjecture (separate entries). history.md lists no new withdrawals since 7 Oct. Update 18 Dec 2026: OpenAI added family 381 (smooth 4D Poincaré conjecture disproved, 4 Dec), families 382–384 (Schanuel, abc and the extended Riemann hypothesis, 12 Dec) and family 385 (Beal, 14 Dec), each with its own entry. history.md still lists no withdrawals after 7 Oct."
+  summary: "github.com/openai/math holds 721 manuscripts in 373 result families. OpenAI calls them raw research data from a fixed procedure, defers to mathematicians on credit, and lists two exceptions to the procedure (a zeta zero-free region and Hodge for CM abelian varieties). About 42% of headline results come with Lean proofs checked against Comparator statements. Claims beyond those with their own entries include: BSD in Selmer corank ≤ 1, the rational Hodge conjecture for CM abelian varieties, L = RL = BPL, a counterexample to Kaplansky's zero-divisor conjecture, Brennan's and Nagata's conjectures, Borsuk failing in dimension 9, the plane not being 5-colourable, unit distances O(n^(4/3−δ)), and claims touching 25 Erdős problems. On 7 Oct OpenAI withdrew three Hodge-related papers over a sign error and revised 14 others. Bloom notes plagiarism and priority complaints, and Buzzard (12 Nov) found that about 38 of 290 Lean bundles do not state the paper's main theorem. Most results have had no expert review; a $5M Simons Foundation contribution and community review repositories followed. Update 29 Nov 2026: OpenAI added 'VP and VNP are different' (23 Nov) and nine manuscripts in families 379 and 380 (24 Nov), covering tensor geometry, circuit lower bounds, ω = 9/4, sunflowers, strongly polynomial LP and the polynomial Hirsch conjecture (separate entries). history.md lists no new withdrawals since 7 Oct. Update 18 Dec 2026: OpenAI added family 381 (smooth 4D Poincaré conjecture disproved, 4 Dec), families 382–384 (Schanuel, abc and the extended Riemann hypothesis, 12 Dec) and family 385 (Beal, 14 Dec), each with its own entry. history.md still lists no withdrawals after 7 Oct. Update 31 Dec 2026: families 386 and 387 (Birch and Swinnerton-Dyer, 19 and 27 Dec, separate entries) bring the catalogue to 764 manuscripts in 382 families, with about 42% of top-line results formalised. history.md lists no new withdrawals, only a one-sentence correction to a 19 Dec paper."
   url: https://github.com/openai/math
 
 - id: openai-quasi-riemann-hypothesis
@@ -3397,7 +3398,7 @@
   autonomy: collaborative
   problem: Yang–Mills existence (existence half of the Clay Millennium Problem; mass gap not addressed)
   tags: [yang-mills, quantum-field-theory, millennium-prize, lean, balaban]
-  summary: "Sussman and Alpöge had Claude push Bałaban's 1980s renormalisation programme through. On 9 Nov they posted a roughly 1,400-page YM4 manuscript, and on 20 Nov (21 Nov UTC) a Lean proof: at suitably chosen bare couplings the SU(2) Wilson lattice theory's centred plaquette energy has a nontrivial subsequential continuum limit on ℝ⁴ whose moments are averages of components satisfying the Osterwalder–Schrader axioms, with asymptotic freedom (g² log(1/a) → 3π²/11). The Lean covers only this one observable, the renormalised Lagrangian density. The repository says novel ideas should be attributed to Claude under Alpöge's guidance, while Alpöge writes that 'my contribution has just been herding', following Sussman's outlines. It was built independently of OpenAI's 26 Oct construction (separate entry); Quanta reports that, like OpenAI's, it controls short distances but not uniqueness over long distances, and neither gives a mass gap. The authors checked the Lean with several kernels themselves, and the README warns that the content 'has not been satisfactorily vetted'. Not refereed."
+  summary: "Sussman and Alpöge had Claude push Bałaban's 1980s renormalisation programme through. On 9 Nov they posted a roughly 1,400-page YM4 manuscript, and on 20 Nov (21 Nov UTC) a Lean proof: at suitably chosen bare couplings the SU(2) Wilson lattice theory's centred plaquette energy has a nontrivial subsequential continuum limit on ℝ⁴ whose moments are averages of components satisfying the Osterwalder–Schrader axioms, with asymptotic freedom (g² log(1/a) → 3π²/11). The Lean covers only this one observable, the renormalised Lagrangian density. The repository says novel ideas should be attributed to Claude under Alpöge's guidance, while Alpöge writes that 'my contribution has just been herding', following Sussman's outlines. It was built independently of OpenAI's 26 Oct construction (separate entry); Quanta reports that, like OpenAI's, it controls short distances but not uniqueness over long distances, and neither gives a mass gap. The authors checked the Lean with several kernels themselves, and the README warns that the content 'has not been satisfactorily vetted'. Not refereed. Update 31 Dec 2026: on 24 Dec the authors opened a new repository (github.com/ethanwsussman/QFT) with a shortened Lean version of about 100,000 lines that goes beyond SU(2) to a general class of simple gauge groups. The infinite-volume limit is still subsequential, and the README says the code was generated by LLMs under little supervision."
   url: https://github.com/ethanwsussman/Yang--Mills-LLM-experiment
 
 - id: wolk-rubin-dwarf-planet-candidate-claude
@@ -3477,7 +3478,7 @@
   autonomy: collaborative
   problem: Finite-time singularity for the unforced 3D incompressible Euler equations with smooth data
   tags: [euler, blow-up, fluid-pdes, lean, craik-criminale]
-  summary: "Smooth periodic data on 𝕋³ whose Euler solution blows up in finite time: the velocity stays bounded while vorticity at the origin diverges, and away from the origin the velocity has smooth limits at the singular time. The construction stacks localised Craik–Criminale waves across scales. Unlike OpenAI's September claim for ℝ³, this one is human-readable and comes with a Lean formalisation in one-to-one correspondence with the manuscript, with no sorry and only the three standard axioms. The AI statement says Anthropic models wrote the first force-free proof from the authors' forced-Euler and hypodissipative drafts, and that the authors then rewrote it with Claude and Codex, replacing parts with their own ideas. Tao calls it the most digested of the three results announced that day. Not refereed."
+  summary: "Smooth periodic data on 𝕋³ whose Euler solution blows up in finite time: the velocity stays bounded while vorticity at the origin diverges, and away from the origin the velocity has smooth limits at the singular time. The construction stacks localised Craik–Criminale waves across scales. Unlike OpenAI's September claim for ℝ³, this one is human-readable and comes with a Lean formalisation in one-to-one correspondence with the manuscript, with no sorry and only the three standard axioms. The AI statement says Anthropic models wrote the first force-free proof from the authors' forced-Euler and hypodissipative drafts, and that the authors then rewrote it with Claude and Codex, replacing parts with their own ideas. Tao calls it the most digested of the three results announced that day. Not refereed. Update 31 Dec 2026: a revised version (30 Dec) improves the exposition and adds a corollary on the blow-up rate; the authors say the proof of the main theorem is unchanged."
   url: https://arxiv.org/abs/2611.26772
 
 - id: alpoge-navier-stokes-unforced-blowup
@@ -3510,7 +3511,7 @@
   autonomy: collaborative
   problem: Riemann hypothesis (Clay Millennium Problem) and GRH for Dirichlet L-functions
   tags: [riemann-hypothesis, millennium-prize, grh, l-functions, lean, theta-lifts]
-  summary: "Alpöge released a Lean library of 175,187 files and 17.4M lines proving mathlib's own `RiemannHypothesis` plus a restatement of RH and three statements giving GRH for Dirichlet L-functions, and no prose proof at all ('I decided to only present Lean'). Verification is as strong as it gets for a formal proof: the Lean FRO and Mathlib Initiative certified it on 21 Nov; Sutherland's sandboxed rebuild reproduced the 61.6 GB export byte for byte, the five theorems use only propext, Classical.choice and Quot.sound, and Lean's own kernel plus nanoda, lean4lean, con-leche and con-ron all accept it, with the con-leche/con-ron `--compare` tools confirming the theorems match mathlib's statement; Rubinstein and Arledge ran their own checks. Combining it with an independent Robin-criterion formalisation yields Robin's and Lagarias's inequalities with no mention of zeta. On 25 Nov Sernau and colleagues at Anthropic posted a far shorter Lean proof of the same theorems (300K readable / 76K compact lines), also checked. The mathematics is undigested: the argument imitates Stepanov's function-field method over ℤ, using chains of about √X iterated theta lifts between unitary groups, and the Lean imports some 177K lines of literature results absent from mathlib. Maynard told Nature it would be a historic milestone and that he suspects it is correct, Sutherland called it an historic moment after compiling it himself, and Tao notes it appears to use the full power of the Langlands program and arithmetic geometry; a GRH Polymath project to extract a human proof (rh-polymath.zulipchat.com) was launched on 24 Nov by Anurag Sahay, Will Sawin and Lior Silberman in a guest post on Tao's blog. Granville told Nature the released document is 'garbled' and ties the timing to the drop in Anthropic's valuation after its IPO, which Alpöge denies in the note. The same Nature report notes an all-human GRH manuscript by Masullo, posted the same day by Vakil. Credit split: Alpöge set up the problem and guided it, and says Claude 'far outpaced me near the finish line'; development ran 6 Oct to 16 Nov. Separate from, and much stronger than, his August 2/3-of-zeros result and OpenAI's quasi-RH (Re s > 7/8); the extended and grand Riemann hypotheses stay open, as does simplicity of the zeros. No referee report, no Clay decision, and no human-readable proof yet. Update 18 Dec 2026: Clay's 4 Dec statement calls Alpöge's announcement 'a moment of enormous historic significance' but expects the road to rigorous human understanding to be arduous; there is no prize decision and the problem is still listed as active. No error has been found in the Lean: Zhou, Terzopoulos and Wu rebuilt the proof as 113 theorems and found 32 issues in names and documentation, none a logical error (arXiv 2612.13303), and Bajpai and Rheinbach re-checked it with their QED_LEAF release gate (arXiv 2612.17783). The GRH Polymath is still working towards human statements and proofs of the key intermediate theorems and has no human-readable proof yet; partial expositions include Banks (arXiv 2612.09198) and Holtz (arXiv 2612.03144, which leaves the key arithmetic bound underived). Extensions followed quickly: Axiom Math posted ERH for totally real and CM fields on 29 Nov (relative to three published theorems), and Alpöge with an anonymous colleague (7 and 12 Dec) and OpenAI (12 Dec) both claim ERH for every number field in Lean (separate entries). On 15 Dec the IAS Advisory Group on Mathematics and AI asked Anthropic for readable proofs and more transparency about how such results are announced."
+  summary: "Alpöge released a Lean library of 175,187 files and 17.4M lines proving mathlib's own `RiemannHypothesis` plus a restatement of RH and three statements giving GRH for Dirichlet L-functions, and no prose proof at all ('I decided to only present Lean'). Verification is as strong as it gets for a formal proof: the Lean FRO and Mathlib Initiative certified it on 21 Nov; Sutherland's sandboxed rebuild reproduced the 61.6 GB export byte for byte, the five theorems use only propext, Classical.choice and Quot.sound, and Lean's own kernel plus nanoda, lean4lean, con-leche and con-ron all accept it, with the con-leche/con-ron `--compare` tools confirming the theorems match mathlib's statement; Rubinstein and Arledge ran their own checks. Combining it with an independent Robin-criterion formalisation yields Robin's and Lagarias's inequalities with no mention of zeta. On 25 Nov Sernau and colleagues at Anthropic posted a far shorter Lean proof of the same theorems (300K readable / 76K compact lines), also checked. The mathematics is undigested: the argument imitates Stepanov's function-field method over ℤ, using chains of about √X iterated theta lifts between unitary groups, and the Lean imports some 177K lines of literature results absent from mathlib. Maynard told Nature it would be a historic milestone and that he suspects it is correct, Sutherland called it an historic moment after compiling it himself, and Tao notes it appears to use the full power of the Langlands program and arithmetic geometry; a GRH Polymath project to extract a human proof (rh-polymath.zulipchat.com) was launched on 24 Nov by Anurag Sahay, Will Sawin and Lior Silberman in a guest post on Tao's blog. Granville told Nature the released document is 'garbled' and ties the timing to the drop in Anthropic's valuation after its IPO, which Alpöge denies in the note. The same Nature report notes an all-human GRH manuscript by Masullo, posted the same day by Vakil. Credit split: Alpöge set up the problem and guided it, and says Claude 'far outpaced me near the finish line'; development ran 6 Oct to 16 Nov. Separate from, and much stronger than, his August 2/3-of-zeros result and OpenAI's quasi-RH (Re s > 7/8); the extended and grand Riemann hypotheses stay open, as does simplicity of the zeros. No referee report, no Clay decision, and no human-readable proof yet. Update 18 Dec 2026: Clay's 4 Dec statement calls Alpöge's announcement 'a moment of enormous historic significance' but expects the road to rigorous human understanding to be arduous; there is no prize decision and the problem is still listed as active. No error has been found in the Lean: Zhou, Terzopoulos and Wu rebuilt the proof as 113 theorems and found 32 issues in names and documentation, none a logical error (arXiv 2612.13303), and Bajpai and Rheinbach re-checked it with their QED_LEAF release gate (arXiv 2612.17783). The GRH Polymath is still working towards human statements and proofs of the key intermediate theorems and has no human-readable proof yet; partial expositions include Banks (arXiv 2612.09198) and Holtz (arXiv 2612.03144, which leaves the key arithmetic bound underived). Extensions followed quickly: Axiom Math posted ERH for totally real and CM fields on 29 Nov (relative to three published theorems), and Alpöge with an anonymous colleague (7 and 12 Dec) and OpenAI (12 Dec) both claim ERH for every number field in Lean (separate entries). On 15 Dec the IAS Advisory Group on Mathematics and AI asked Anthropic for readable proofs and more transparency about how such results are announced. Update 31 Dec 2026: Clay's 23 Dec statement repeats its wording on this result and gives no prize decision. Baiying Liu (arXiv 2611.38136) and Robert Martinez (738 pages) have posted what they call complete written proofs based on the Lean code; both are unrefereed preprints. Rubinstein's study guides, last revised on 9 and 11 Dec, still take key steps from the Lean development. Liu has also posted two papers with alternative proofs of the stronger extended Riemann hypothesis (arXiv 2612.21460 and 2612.28560), the first partly inspired by Alpöge's construction; neither has been independently reviewed."
   url: https://alpo.ge/remark.pdf
 
 - id: hoza-nl-equals-ul-astra
@@ -3641,7 +3642,7 @@
   autonomy: autonomous
   problem: The exponent ω of square matrix multiplication
   tags: [matrix-multiplication, lower-bounds, lean, openai-math]
-  summary: "Seven weeks after claiming ω ≤ 9/4 (6 Oct), OpenAI claims the matching lower bound, so ω = 9/4 over every field: formal arithmetic circuits need at least ⌈n^(9/4)/2⌉ nonscalar multiplication or division gates, and the asymptotic rank of the multiplication tensor equals n^(9/4). This is the first proof that ω > 2, long thought the likely truth. The Lean development proves the exponent 9/4 for division-free circuits over every field, plus the dual exponent α = 1/2 and a rectangular formula; the explicit gate count is not formalised. Aaronson calls the lower bound a major shock. Not refereed, and no human exposition yet. Update 18 Dec 2026: Daniel Weis drew an n(log n)^α Boolean circuit lower bound for element distinctness out of a theorem in the paper, which Fortnow highlights in his year in review, and Liu and Zhou, with ChatGPT 6.2 Astra, used spectral points from OpenAI's companion 24 Nov preprint 'Euclidean geometry in the asymptotic spectrum of tensors' to prove exponential stabilizer-rank lower bounds (arXiv 2612.02236). Still no human exposition of the lower bound and no reported gap."
+  summary: "Seven weeks after claiming ω ≤ 9/4 (6 Oct), OpenAI claims the matching lower bound, so ω = 9/4 over every field: formal arithmetic circuits need at least ⌈n^(9/4)/2⌉ nonscalar multiplication or division gates, and the asymptotic rank of the multiplication tensor equals n^(9/4). This is the first proof that ω > 2, long thought the likely truth. The Lean development proves the exponent 9/4 for division-free circuits over every field, plus the dual exponent α = 1/2 and a rectangular formula; the explicit gate count is not formalised. Aaronson calls the lower bound a major shock. Not refereed, and no human exposition yet. Update 18 Dec 2026: Daniel Weis drew an n(log n)^α Boolean circuit lower bound for element distinctness out of a theorem in the paper, which Fortnow highlights in his year in review, and Liu and Zhou, with ChatGPT 6.2 Astra, used spectral points from OpenAI's companion 24 Nov preprint 'Euclidean geometry in the asymptotic spectrum of tensors' to prove exponential stabilizer-rank lower bounds (arXiv 2612.02236). Still no human exposition of the lower bound and no reported gap. Update 31 Dec 2026: Bryant and Tupper recast key concepts of the underlying theory in terms of spectral diversities and give a formula for ω in those terms (arXiv 2612.34058, 21 Dec). That explains part of the framework; no full human exposition of the lower bound was found."
   url: https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026
 
 - id: openai-fft-logarithmic-exponent
@@ -3752,7 +3753,7 @@
   autonomy: autonomous
   problem: Rigorous (unconditional) running time of integer factorisation
   tags: [factoring, number-field-sieve, algorithms, cogentic, gemini]
-  summary: "A paper with no human authors gives a zero-error Las Vegas algorithm that completely factors every N in worst-case expected time L_N[1/3, 105], with every constant effective and no unproven hypotheses. The best rigorous bound had been L_N[1/2, 1] (Lenstra and Pomerance, 1992); the number field sieve reaches exponent 1/3 only heuristically, with constant about 1.92, so this is a theoretical advance with no practical effect. The footnote says the paper was 'entirely obtained by Cogentic', with Gemini 4 as base model and no human interaction beyond the initial prompt. The same 25 Nov batch claims unconditional deterministic subexponential factoring, a bound that breaks the square-root barrier for the log-rank conjecture, and edge reconstruction for graphs of linear density; an 18 Nov paper claims near-quadratic sample compression for all VC classes. Google's README says Cogentic also produced a complete Mathlib-only Lean 4 formalisation of the whole proof, to be released in a companion submission; it is not public yet, and there is no independent check."
+  summary: "A paper with no human authors gives a zero-error Las Vegas algorithm that completely factors every N in worst-case expected time L_N[1/3, 105], with every constant effective and no unproven hypotheses. The best rigorous bound had been L_N[1/2, 1] (Lenstra and Pomerance, 1992); the number field sieve reaches exponent 1/3 only heuristically, with constant about 1.92, so this is a theoretical advance with no practical effect. The footnote says the paper was 'entirely obtained by Cogentic', with Gemini 4 as base model and no human interaction beyond the initial prompt. The same 25 Nov batch claims unconditional deterministic subexponential factoring, a bound that breaks the square-root barrier for the log-rank conjecture, and edge reconstruction for graphs of linear density; an 18 Nov paper claims near-quadratic sample compression for all VC classes. Google's README says Cogentic also produced a complete Mathlib-only Lean 4 formalisation of the whole proof, to be released in a companion submission; it is not public yet, and there is no independent check. Update 31 Dec 2026: Google's 18 Dec blog post says its Cogentic results 'are either verified by human experts or formally machine-checked end-to-end in Lean 4', without saying which applies to this one. It also lists, from the same 25 Nov batch, a polynomial-time algorithm for 1/5-approximate Nash equilibria in two-player games, where the best guarantee had been about 0.31. Song and Zhang have since improved the log-rank bound to roughly the cube root of the rank, using GPT-6 Astra (Hexagon 2612.01226, 11 Dec)."
   url: https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf
 
 - id: claude-module-lattice-quantum-algorithms
@@ -3784,7 +3785,7 @@
   autonomy: autonomous
   problem: Invariant subspace problem for separable Hilbert space
   tags: [operator-theory, invariant-subspace, functional-analysis, lean]
-  summary: "Constructs a contraction on ℓ² whose only closed invariant subspaces are {0} and ℓ², so not every bounded operator on a separable infinite-dimensional complex Hilbert space has a nontrivial closed invariant subspace. Enflo and Read had found Banach-space counterexamples in the 1970s and 1980s; the Hilbert-space case was the classical open form. The operator is a norm limit of extended nilpotent operators on nested finite-dimensional spaces. The README says an internal Claude research model found the result and wrote both the paper and the Lean proof, and that Anthropic researchers confirmed the argument; Comparator and the independent nanoda kernel check the proof. Tao called it 'surprisingly elementary' but added 'I'm still digging through the proof' (Quanta, 11 Dec); checking is Anthropic's own CI, and no third party has rerun it, read it on video on 7 Dec and posted a 35-page 'motivated explanation' (arXiv 2612.21477). Humans have already extended it: Badea to quasinilpotent, quasidiagonal operators on real and complex Hilbert space (arXiv 2612.11974), and Mathur and Gupta to reflexive L^p spaces (arXiv 2612.12033). Not refereed."
+  summary: "Constructs a contraction on ℓ² whose only closed invariant subspaces are {0} and ℓ², so not every bounded operator on a separable infinite-dimensional complex Hilbert space has a nontrivial closed invariant subspace. Enflo and Read had found Banach-space counterexamples in the 1970s and 1980s; the Hilbert-space case was the classical open form. The operator is a norm limit of extended nilpotent operators on nested finite-dimensional spaces. The README says an internal Claude research model found the result and wrote both the paper and the Lean proof, and that Anthropic researchers confirmed the argument; Comparator and the independent nanoda kernel check the proof. Tao called it 'surprisingly elementary' but added 'I'm still digging through the proof' (Quanta, 11 Dec); he read the proof on video on 7 Dec and posted a 35-page 'motivated explanation' (arXiv 2612.21477). The Lean check is Anthropic's own; as of 18 Dec no third party had rerun it. Humans have already extended it: Badea to quasinilpotent, quasidiagonal operators on real and complex Hilbert space (arXiv 2612.11974), and Mathur and Gupta to reflexive L^p spaces (arXiv 2612.12033). Not refereed. Update 31 Dec 2026: Badea and O'Loughlin, crediting earlier negative answers by others, give explicit counterexamples to Halmos's T² problem (arXiv 2612.37462, 22 Dec; Sendall answered it on 7 Dec, Kmita and Lizama on 12 Dec) and to the inverse question (arXiv 2612.39388, 23 Dec). The first paper includes a full proof that its operators have no nontrivial closed invariant subspace, so it is also a separately written negative answer to the original problem. The authors used language models in the work, and neither paper is refereed."
   url: https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces
 
 - id: cohen-lenstra-5-torsion-gemini
@@ -3816,8 +3817,37 @@
   autonomy: autonomous
   problem: Smooth Poincaré conjecture in dimension four
   tags: [four-manifolds, exotic-spheres, poincare-conjecture, gauge-theory, lean, openai-math]
-  summary: "Six OpenAI manuscripts build exotic 4-spheres, smooth manifolds homeomorphic but not diffeomorphic to S⁴, by two routes, Khovanov homology and nonabelian monopoles. They also claim infinitely many exotic 4-spheres, one with Yamabe invariant exactly −8√2π, and a smoothly knotted 2-sphere with infinite cyclic knot group. Freedman settled the topological case in 1981; the smooth case was among the central open problems of 4-manifold topology. The Lean proof covers only the main statement, that the smooth conjecture fails in dimension 4, and argues differently from the papers, with torus fillings and a monopole count. OpenAI also formalised Freedman's 1981 topological theorem; of that, Kim Morrison (Lean FRO) told Quanta: 'If I'd have to pick something that I expected to be hardest to formalize in all existing maths, it might have been this.' On 7 Dec a group of topologists posted Lean code from Alpöge, made with an internal Claude, that disproves the conjecture by a different monopole construction (gauge group SU(2)×SU(2)×U(1)×U(1) rather than OpenAI's SU(2)⁴), adding that they 'do not claim to understand these documents yet'. Akbulut, Akhmedov and Yildiz already build on the Claude construction (arXiv 2612.24357). Not refereed."
+  summary: "Six OpenAI manuscripts build exotic 4-spheres, smooth manifolds homeomorphic but not diffeomorphic to S⁴, by two routes, Khovanov homology and nonabelian monopoles. They also claim infinitely many exotic 4-spheres, one with Yamabe invariant exactly −8√2π, and a smoothly knotted 2-sphere with infinite cyclic knot group. Freedman settled the topological case in 1981; the smooth case was among the central open problems of 4-manifold topology. The Lean proof covers only the main statement, that the smooth conjecture fails in dimension 4, and argues differently from the papers, with torus fillings and a monopole count. OpenAI also formalised Freedman's 1981 topological theorem; of that, Kim Morrison (Lean FRO) told Quanta: 'If I'd have to pick something that I expected to be hardest to formalize in all existing maths, it might have been this.' On 7 Dec a group of topologists posted Lean code from Alpöge, made with an internal Claude, that disproves the conjecture by a different monopole construction (gauge group SU(2)×SU(2)×U(1)×U(1) rather than OpenAI's SU(2)⁴), adding that they 'do not claim to understand these documents yet'. Akbulut, Akhmedov and Yildiz already build on the Claude construction (arXiv 2612.24357). Not refereed. Update 31 Dec 2026: Faber and Murphy have built an 83-vertex triangulation of the exotic sphere in OpenAI's Lean proof (arXiv 2612.25448), and Zhenghan Wang argues that OpenAI's exotic spheres come from surgery on a single torus in S⁴, like Alpöge and Claude's (arXiv 2612.44730). The claim of infinitely many exotic 4-spheres is still not formalised."
   url: https://github.com/openai/math/blob/main/lean/docs/381.md
+
+- id: openai-anthropic-cryptography-weaknesses
+  date: 2026-12-05
+  title: "OpenAI and Anthropic say researchers testing unreleased models found weaknesses in deployed cryptography"
+  domain: math
+  field: cryptanalysis
+  system: Unreleased OpenAI and Anthropic models (not named)
+  model: Unreleased OpenAI and Anthropic models
+  org: OpenAI and Anthropic (separately)
+  significance: 3
+  verification: claimed
+  tags: [cryptanalysis, post-quantum-cryptography, disclosure]
+  summary: "In a joint statement on 5 Dec the two labs said that, while testing unreleased models, their researchers had separately found weaknesses in 'some of the cryptography that protects the internet'. The labs say the weaknesses are mathematical, have always existed, are not an immediate threat to the public and do not affect NIST's post-quantum standards. They name no algorithm, model or method and are withholding the findings, which they reported to the US government; its 2 Dec call to speed up the move to post-quantum cryptography refers to them. The New York Times, as cited by The Decoder, reports a weakness in elliptic-curve cryptography; the labs have not said which schemes are affected. The Decoder, citing the Financial Times, reports that RSA-2048 has not been affected so far. No outside check has been published, and the statement does not say how much of the work the models did, so the grade is provisional and no autonomy is given. The labs say the findings are unrelated to Anthropic's 30 Nov lattice papers, and Zhang's public elliptic-curve result of 15 Dec is a different piece of work (separate entries)."
+  url: https://openai.com/index/joint-statement-recent-advances-cryptography
+
+- id: anonymous-resolution-of-singularities-lean
+  date: 2026-12-06
+  title: "Anonymous Lean proof of resolution of singularities in positive and mixed characteristic; AI use presumed, not confirmed"
+  domain: math
+  field: algebraic geometry
+  system: Not disclosed (Quanta counts it among AI results; the sender has not said how it was made)
+  model: Not disclosed
+  org: Anonymous sender, posted by Bhargav Bhatt and János Kollár
+  significance: 4
+  verification: formal-proof
+  problem: Resolution of singularities in positive and mixed characteristic
+  tags: [algebraic-geometry, singularities, lean, anonymous]
+  summary: "Bhatt and Kollár posted about 4.5 million lines of Lean from a sender whose name they agreed to withhold. The code proves that varieties over a perfect field of positive characteristic can be resolved in any dimension, with related results over the integers and on semistable reduction. Hironaka settled characteristic zero in 1964; the general positive-characteristic case had stayed open. The positive-characteristic theorem proves the statement in Google DeepMind's Formal Conjectures, according to a public mirror kept by Birkbeck and Brasca. A blog that followed the Lean Zulip thread reports that Brasca's Comparator run of 8 Dec was accepted by three kernels, while two others declined, which a Lean developer put down to outdated versions; Brasca reported that a re-run passed that evening. AI authorship is not established: Quanta (11 Dec) includes the result in its account of what AI models resolved in December, and Lean users found hundreds of files matching code in Anthropic's public November RH release, but neither shows who or what wrote the rest. On 20 Dec Patrick Scruggs argued from import order and line lengths that it derives from Anthropic's internal Lean codebase, which is unconfirmed. No autonomy is given. Bhatt and Kollár claim no mathematical contribution, and the nine explanatory PDFs were written by an LLM and are not vouched for. Not refereed."
+  url: https://github.com/CBirkbeck/resolutionOfSingularities
 
 - id: alpoge-abc-number-theory-claude
   date: 2026-12-07
@@ -3832,7 +3862,7 @@
   autonomy: collaborative
   problem: abc conjecture, effective Mordell, Szpiro, Vojta and related Diophantine conjectures
   tags: [abc-conjecture, diophantine-geometry, mordell, vojta, skolem-problem, lean]
-  summary: "On 7 Dec Alpöge announced on X that he and an anonymous colleague, heavily using Claude, had proved a series of major number-theory conjectures, many resting on a new definition, and released 41 Lean statements without proofs. They include abc over the rationals and over number fields, Szpiro, effective Roth, effective Mordell and Faltings, Vojta, Bombieri–Lang, Zilber–Pink, Serre's uniformity question, the extended Riemann hypothesis and decidability of the Skolem problem. The proofs arrived on 12 Dec as 14 archives with every identifier replaced by a code. Andrew Sutherland (MIT) built a readable edition and reports that all 41 statements are proved and that all 448 checks pass (five kernels, two comparison checkers and lake comparator), using only Lean's three standard axioms; he adds that whether the statements say what is intended 'is a separate question, not settled here'. There is no natural-language proof. On 15 Dec the Advisory Group on Mathematics and Artificial Intelligence (AGMAI, IAS-hosted and independent of any lab) said these announcements 'do not meet the basic standards of scientific communication' and asked for unobfuscated code and readable proofs; it claims no proof is wrong. Lean bridges carry abc over ℚ and ERH to the google-deepmind/formal-conjectures statements, addressing faithfulness for those two. OpenAI posted its own abc and extended-RH proofs on 12 Dec (separate entry), and Jian and He posted a GPT-6.3 Astra proof that the Skolem problem is decidable on 13 Dec (arXiv 2612.20482)."
+  summary: "On 7 Dec Alpöge announced on X that he and an anonymous colleague, heavily using Claude, had proved a series of major number-theory conjectures, many resting on a new definition, and released 41 Lean statements without proofs. They include abc over the rationals and over number fields, Szpiro, effective Roth, effective Mordell and Faltings, Vojta, Bombieri–Lang, Zilber–Pink, Serre's uniformity question, the extended Riemann hypothesis and decidability of the Skolem problem. The proofs arrived on 12 Dec as 14 archives with every identifier replaced by a code. Andrew Sutherland (MIT) built a readable edition and reports that all 41 statements are proved and that all 448 checks pass (five kernels, two comparison checkers and lake comparator), using only Lean's three standard axioms; he adds that whether the statements say what is intended 'is a separate question, not settled here'. There is no natural-language proof. On 15 Dec the Advisory Group on Mathematics and Artificial Intelligence (AGMAI, IAS-hosted and independent of any lab) said these announcements 'do not meet the basic standards of scientific communication' and asked for unobfuscated code and readable proofs; it claims no proof is wrong. Lean bridges carry abc over ℚ and ERH to the google-deepmind/formal-conjectures statements, addressing faithfulness for those two. OpenAI posted its own abc and extended-RH proofs on 12 Dec (separate entry), and Jian and He posted a GPT-6.3 Astra proof that the Skolem problem is decidable on 13 Dec (arXiv 2612.20482). Update 31 Dec 2026: on 18 Dec Luke Sernau released a shorter, readable rewrite made with Claude, about 559,000 lines. Sutherland's checks of its 287 theorems all pass, and 40 of the original statements are shown in Lean to follow from them; Rubinstein has posted an AI-written outline of the 41 proofs based on it. Criticism of the release has grown: in Quanta, Daniel Litt called Anthropic's actions 'anti-scientific behavior', and an open letter by Álvaro Lozano-Robledo calling for a boycott of Alpöge had 547 signatures by 24 Dec. The complaints concern the renamed code, the missing explanations and, in the letter, uncredited earlier work, not a known error in the proofs."
   url: https://math.mit.edu/~drew/alpoge-anon-claude/
 
 - id: hair-sahai-svp-hardness-astra
@@ -3868,6 +3898,20 @@
   summary: "Koblischke, an astrophysics PhD student who studies galaxies, asked Fable 5.2 to 'find Planet 9' in public data, or at least a dwarf-planet candidate brighter than H_V = 4.5. In just under five hours the model wrote its own shift-and-stack software, focused on starlight subtraction in a crowded northern stretch of the Milky Way, tried up to 25,000 motion paths per patch of sky, and found an object in December 2019 TESS images, then recovered it in TESS 2022–23, ZTF and 2010–14 Pan-STARRS data. At Mario Jurić's suggestion a Subaru image from 3 Dec 2019 was checked and showed it at the predicted position. Estimated diameter 700 km (albedo 0.11) to about 910 km (0.08), roughly 20th by size among known dwarf planets and candidates. An MIT team led by Te Han found the same object independently as 'TESS TNO-2' in a TESS search not driven by AI, submitted to arXiv on 13 Nov (2611.18452), four days after Koblischke's prompt; pooling their data improved the orbit about fourfold and he joined their paper. Measurements went to the Minor Planet Center; no designation is reported yet."
   url: https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data
 
+- id: alphafold-kinome
+  date: 2026-12-10
+  title: "AlphaFold Kinome predicts which kinases act on which protein sites, with new yeast targets backed by live-cell tests"
+  domain: science
+  field: cell signalling (kinase–substrate prediction)
+  system: AlphaFold Kinome (built on AlphaFold 3)
+  org: Google DeepMind, with the Francis Crick Institute (Nurse lab) and EMBL-EBI
+  significance: 2
+  verification: claimed
+  autonomy: tool
+  tags: [kinases, phosphorylation, alphafold, cell-signalling]
+  summary: "The model places a kinase, its full-length target protein and cofactors together in 3D and ranks which kinases phosphorylate a given site. DeepMind says that for more than 95% of known phosphorylation sites the responsible kinase is still unknown. On unseen human sites, ranked against 372 active serine and threonine kinases, a known kinase typically appears in the top 12 predictions, against the top 33 for wet-lab peptide screens. With no yeast training data, the true kinase had a median rank of 4 among fission yeast's 109 active kinases. Paul Nurse's lab switched off the yeast kinase Ark1 in living cells, and newly predicted targets lost their phosphate tags within minutes. More than 150 million predictions for six species are in the AlphaFold Database, free for non-commercial research. The figures are DeepMind's own, accuracy varies widely between sites, and the model flags the ones it does not trust."
+  url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+
 - id: jacobson-conjecture-counterexample-fable
   date: 2026-12-11
   title: "Claude Fable 5.2 finds a counterexample to Jacobson's conjecture for noetherian rings"
@@ -3898,7 +3942,7 @@
   autonomy: autonomous
   problem: abc conjecture; extended Riemann hypothesis for Dedekind zeta functions
   tags: [abc-conjecture, riemann-hypothesis, vojta, zilber-pink, lean, openai-math]
-  summary: "Twelve manuscripts posted on 12 Dec (dated 11 Dec) grow the tensor geometry of OpenAI's 24 Nov complexity papers into 'arithmetic tensor geometry'. Family 383 proves abc with an explicit bound and a computable optimal constant, abc over every number field, Vojta's truncated height inequality in bounded degree, strong Bombieri–Lang and computable bounds for Zilber–Pink on mixed Shimura varieties. Family 384 proves the extended Riemann hypothesis for the Dedekind zeta function of every number field, which includes RH and GRH for Dirichlet L-functions, and places the zeros of finite-order Hecke and Artin L-functions on the critical line. These headline statements are all proved in Lean against Comparator statements. history.md cites Alpöge's 7 Dec announcement of Claude-made Lean statements on several of the same problems; his proofs were privately shared with Sutherland the same day (separate entry). This gives a second, independent Lean proof of RH after Alpöge's of 20 Nov. Alpöge's 41 statements also include ERH, and Axiom Math had posted the totally real and CM cases on 29 Nov, relative to three published theorems. Fortnow expects researchers to 'really pore over' the tensor theory. Not refereed."
+  summary: "Twelve manuscripts posted on 12 Dec (dated 11 Dec) grow the tensor geometry of OpenAI's 24 Nov complexity papers into 'arithmetic tensor geometry'. Family 383 proves abc with an explicit bound and a computable optimal constant, abc over every number field, Vojta's truncated height inequality in bounded degree, strong Bombieri–Lang and computable bounds for Zilber–Pink on mixed Shimura varieties. Family 384 proves the extended Riemann hypothesis for the Dedekind zeta function of every number field, which includes RH and GRH for Dirichlet L-functions, and places the zeros of finite-order Hecke and Artin L-functions on the critical line. These headline statements are all proved in Lean against Comparator statements. history.md cites Alpöge's 7 Dec announcement of Claude-made Lean statements on several of the same problems; his proofs were privately shared with Sutherland the same day (separate entry). This gives a second, independent Lean proof of RH after Alpöge's of 20 Nov. Alpöge's 41 statements also include ERH, and Axiom Math had posted the totally real and CM cases on 29 Nov, relative to three published theorems. Fortnow expects researchers to 'really pore over' the tensor theory. Not refereed. Update 31 Dec 2026: Sutherland's checks of the abc, Vojta, Zilber–Pink and ERH statements all pass, the ERH ones again in a 24 Dec re-run on fresh machines. Outside papers have started to study the theory: Eto compares OpenAI's and Alpöge's versions (arXiv 2612.39031), Bryant and Tupper recast key concepts of its November precursor in terms of diversities (arXiv 2612.34058), and Liu gives alternative proofs of ERH that use it (arXiv 2612.21460 and 2612.28560). OpenAI's Birch and Swinnerton-Dyer papers of 19 Dec build on the same theory (separate entry)."
   url: https://github.com/openai/math/blob/main/history.md
 
 - id: openai-schanuel-conjecture
@@ -3917,6 +3961,56 @@
   summary: "Eight manuscripts in family 382 prove Schanuel's conjecture over ℂ and its p-adic analogue on the disc of convergence. Consequences proved in Lean include the algebraic independence of e and π, the four exponentials conjecture (complex and p-adic), algebraic independence of logarithms of algebraic numbers, Leopoldt's conjecture and the Gross–Kuz'min formula for every number field, the joint algebraic independence of π, ζ(3), ζ(5), …, the Hoffman basis and Zagier's dimension formula for multiple zeta values, and irrationality exponent 2 for irrational curve periods. Before this even the transcendence of e + π was open. A paper also claims the Mumford–Tate conjecture for abelian varieties, but that, the general tensor bounds and decidability of the real exponential field are not formalised. Sutherland's checks pass, but the whole-closure fresh replay ran out of memory after 24 h with no verdict. Not refereed, and no human exposition yet."
   url: https://github.com/openai/math/blob/main/lean/docs/382.md
 
+- id: gilbert-pollak-steiner-ratio-codex
+  date: 2026-12-13
+  title: "Gilbert–Pollak Steiner ratio conjecture (1968) proved in at least five manuscripts within days, three crediting OpenAI models, with Lean proofs"
+  domain: math
+  field: discrete geometry
+  system: OpenAI Codex after exploratory work with ChatGPT (Bardamov); GPT-6.3 Astra (Zeng)
+  model: OpenAI Codex (version not stated); GPT-6.3 Astra for the second proof
+  org: OpenAI models (used by Ilia Bardamov and, separately, Ji Zeng of the Rényi Institute)
+  significance: 3
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Gilbert–Pollak conjecture on the Steiner ratio of the Euclidean plane
+  tags: [steiner-trees, discrete-geometry, network-design, lean]
+  summary: "For any finite set of points in the plane, the shortest network joining them with extra junctions allowed is at least √3/2 times as long as the shortest tree that uses only the points. Gilbert and Pollak conjectured this in 1968. A proof announced by Du and Hwang in 1990 was later found to have gaps, and recent computer-assisted lower bounds had reached about 0.856. Bardamov's 13 Dec paper says OpenAI's Codex found the proof 'after exploratory work with ChatGPT' and also formalised it in Lean, including the original statement and its sharpness. The same day Zeng posted a different proof on Hexagon, found by GPT-6.3 Astra and labelled as not understood by a human; the rewritten version (arXiv 2612.29841, 18 Dec) is mostly in Zeng's own words, with some simplifications. Jialin He had posted a proof on GitHub on 12 Dec, disclosing AI help only with the manuscript. An AI-assisted project released a paper and Lean proof on 13 Dec, and Adam Henriksson followed on 15 Dec with GPT-6.3 Astra and Lean. Zeng's GitHub also has a Lean proof. The Lean checks are the authors' own, and none of the papers is refereed."
+  url: https://arxiv.org/abs/2612.20640
+
+- id: random-ksat-threshold-astra
+  date: 2026-12-13
+  title: "Random k-SAT threshold determined for every k ≥ 3, matching the physics prediction, with largely AI-written proofs checked in Lean"
+  domain: math
+  field: probability and theoretical computer science (random constraint satisfaction)
+  system: GPT-6.2 and GPT-6.3 Astra (first write-up, verification programs, Lean for k ≥ 5) with Claude (exposition and five sections)
+  model: GPT-6.2 Astra and GPT-6.3 Astra, with Claude (version not stated)
+  modelId: gpt-6.3-astra
+  org: OpenAI and Anthropic models (used by Dimitris Achlioptas and Fedor Vorobyev)
+  significance: 3
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Random k-SAT satisfiability threshold
+  tags: [k-sat, phase-transitions, survey-propagation, statistical-physics, lean]
+  summary: "Proves that for every k ≥ 3 the density at which random k-SAT formulas stop being satisfiable equals the value predicted by survey propagation (Mézard, Parisi and Zecchina), and gives a fast way to compute its digits; for 3-SAT it is 4.26678…. Ding, Sly and Sun had proved the prediction for all sufficiently large k. This autumn Carenini, and separately OpenAI, showed that a limiting threshold exists for every k ≥ 3, and the authors' own November paper gave the matching upper bound. The acknowledgments say Astra 6.2 and 6.3 produced a first write-up including the mathematical arguments, except in five sections whose self-contained arguments Claude contributed, and that the authors have checked the paper. The Lean 4 verification covers the main theorem for all k ≥ 3. It is the authors' own, and the 97-page paper is not refereed."
+  url: https://arxiv.org/abs/2612.21251
+
+- id: planar-fpp-kpz-astra
+  date: 2026-12-13
+  title: "GPT-6.3 Astra derives KPZ fluctuations and the scaling limit of planar first-passage percolation, formalised in Lean"
+  domain: math
+  field: probability (random growth, KPZ universality)
+  system: GPT-6.3 Astra for the mathematics; OpenAI Codex and Claude agents for the Lean
+  model: GPT-6.3 Astra
+  modelId: gpt-6.3-astra
+  org: OpenAI model (directed by Scott Armstrong)
+  significance: 4
+  verification: formal-proof
+  autonomy: autonomous
+  problem: KPZ fluctuation exponent and limit-shape curvature in planar first-passage percolation
+  tags: [first-passage-percolation, kpz, directed-landscape, lean]
+  summary: "Give each edge of the square lattice an independent random crossing time. For a broad class of weight distributions, the papers show that fastest travel times over distance n fluctuate on the scale n^(1/3), that the limit shape has a twice-differentiable boundary with positive curvature, and that the rescaled times converge to the directed landscape, the limit expected from KPZ universality. Kalai calls n^(1/3) the predicted exponent and a substantial strengthening of the variance bound of Benjamini, Kalai and Schramm. The repository says Astra 6.3 obtained the mathematics in one session on 12–13 Dec; AI agents then wrote about 508,000 lines of Lean under Armstrong, who approved every theorem statement. Public builds recheck the code, and 16 of the 41 theorems, including the main ones, also pass Comparator with two further kernels. The README calls the papers 'proposed proofs' and says no part has been refereed by human mathematicians. Dated by the papers, public on 13 Dec; the scaling-limit theorem was checked in Lean on 19 Dec."
+  url: https://github.com/scottnarmstrong/FPP-fluctuations
+
 - id: openai-beal-conjecture
   date: 2026-12-14
   title: "OpenAI model proves Beal's conjecture, with a new Lean proof of Fermat's Last Theorem"
@@ -3930,8 +4024,42 @@
   autonomy: autonomous
   problem: Beal's conjecture; Erdős–Mollin–Walsh conjecture
   tags: [beal-conjecture, fermat, powerful-numbers, lean, openai-math]
-  summary: "Four manuscripts extend arithmetic tensor geometry to sums of perfect powers. They prove that if x^i + y^j = z^k in positive integers with i, j, k ≥ 3 then x, y and z share a prime factor, which with equal exponents gives a new proof of Fermat's Last Theorem. They also settle the Erdős–Mollin–Walsh conjecture that no three consecutive integers are all powerful, and treat the positive Nagell–Ljunggren and signed Catalan equations over ℚ. Lean proves Beal and Fermat by a route that differs from the paper; the other papers' main results are not formalised. OpenAI's abc result two days earlier already implied at most finitely many counterexamples to Beal, which lowers the surprise. Not refereed."
+  summary: "Four manuscripts extend arithmetic tensor geometry to sums of perfect powers. They prove that if x^i + y^j = z^k in positive integers with i, j, k ≥ 3 then x, y and z share a prime factor, which with equal exponents gives a new proof of Fermat's Last Theorem. They also settle the Erdős–Mollin–Walsh conjecture that no three consecutive integers are all powerful, and treat the positive Nagell–Ljunggren and signed Catalan equations over ℚ. Lean proves Beal and Fermat by a route that differs from the paper; the other papers' main results are not formalised. OpenAI's abc result two days earlier already implied at most finitely many counterexamples to Beal, which lowers the surprise. Not refereed. Update 31 Dec 2026: Sutherland's independent checks of both Lean statements all pass, and the Beal statement matches the one in Formal Conjectures. As with the other releases, the checks do not settle whether the statements say what the papers claim."
   url: https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf
+
+- id: vaught-conjecture-counterexample-astra
+  date: 2026-12-14
+  title: "Vaught's conjecture in model theory disproved with help from GPT-6.3 Astra; a short version is checked in Lean"
+  domain: math
+  field: mathematical logic (model theory)
+  system: GPT-6.3 Astra (transfer to first-order logic); GPT, Claude and Gemini models for the short proof
+  model: GPT-6.3 Astra, with Claude (up to Fable 5.2) and Gemini Neon on the short proof
+  modelId: gpt-6.3-astra
+  org: Conant, Freitag, Harrison-Trainor and Terry (later with Baldwin); Ackerman, Freer and Knight
+  significance: 4
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Vaught's conjecture on the number of countable models of a first-order theory
+  tags: [model-theory, vaught-conjecture, countable-models, lean]
+  summary: "Vaught conjectured that a complete first-order theory in a countable language never has an in-between, uncountable but less than continuum, number of countable models. In October Ackerman, Freer and Knight disproved the infinitary version, using a framework Knight had devised years earlier and AI agents for the Lean work and some of the new ideas. On 13 Dec Harrison-Trainor used ChatGPT to show that such a counterexample transfers to first-order logic, after two days of attempts by the group. They posted ChatGPT's argument with a Lean formalisation on 14 Dec, and on 18 Dec a manuscript rewritten from scratch, with some details filled in by AI, that they mark as understood in full. Meanwhile Ackerman, Freer and Knight, building on both steps, had posted a nine-page proof, mostly written by GPT-6.3 Astra under their direction, giving a decidable theory of graphs with exactly ℵ₁ countable models and no perfect set of them. Comparator checked its Lean version with four kernels. Not refereed."
+  url: https://hexagonmath.org/2612.01919
+
+- id: three-body-pspace-hard-astra
+  date: 2026-12-14
+  title: "Three-body problem proved PSPACE-hard, with a proof found using GPT-6.2 Astra and checked in Lean"
+  domain: math
+  field: computational complexity (dynamical systems)
+  system: GPT-6.2 Astra for the result and the Lean proof; GPT-6.2 Astra and Claude Fable 5.2 for the written proofs
+  model: GPT-6.2 Astra
+  modelId: gpt-6.2-astra
+  org: OpenAI model (used by Ilan Doron-Arad and Elchanan Mossel, MIT)
+  significance: 2
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Computational complexity of the Newtonian three-body problem
+  tags: [three-body-problem, pspace, dynamical-systems, lean]
+  summary: "Predicting three bodies under Newtonian gravity is as hard as any problem solvable with polynomial memory. Under widely held assumptions, no efficient algorithm can therefore approximate the distances between them in general, even within an exponentially large factor. The result holds for rational inputs, planar collision-free motion and a fixed prediction time. The construction encodes logic in the gravitational deflections of two bodies orbiting a heavier third, so it is a worst-case statement about specially built starting conditions. The authors developed it 'through repeated interactions with OpenAI's GPT-6.2 Astra', with many attempts that at first gave much weaker results, and used the same model for the Lean proof, which they ran through Lean's kernel and Nanoda. Aaronson and Kalai both noted the paper on their blogs. First posted 14 Dec, revised 30 Dec; not refereed."
+  url: https://arxiv.org/abs/2612.22767
 
 - id: zhang-elliptic-curve-dlog-astra
   date: 2026-12-15
@@ -3947,8 +4075,25 @@
   autonomy: autonomous
   problem: Discrete logarithm problem on elliptic curves over finite fields
   tags: [discrete-logarithm, elliptic-curves, cryptanalysis, lean]
-  summary: "Between GPT-6.3 Astra's 11 Dec launch and 15 Dec, when he says OpenAI banned his account, Zhang used it for three discrete-log results: a deterministic L[1/2, 2√6] algorithm for general finite fields that avoids smoothness entirely (13 Dec), a deterministic polynomial-time algorithm for binary fields F_(2^n), where quasi-polynomial time was known (14 Dec), and a deterministic algorithm for discrete logarithms on every elliptic curve over every finite field in time L_q[1/2, √12] (15–16 Dec). Generic square-root methods such as Pollard rho had been the benchmark for general curves, so if correct the last result would undercut the asymptotic security assumption behind elliptic-curve cryptography, though at L[1/2] it is not by itself a practical break of current key sizes. Zhang says his main contribution was insisting on avoiding smoothness-based methods. A Lean proof certifies an L_q[1/2, c] bound for an unspecified c, and an outside contributor's pull request merged on 17 Dec claims to formalise the √12 single-tape theorem; the README says the elliptic-curve and binary-field papers are 'primarily AI-generated' and await independent review. It came ten days after OpenAI and Anthropic said unreleased models had found weaknesses in deployed cryptography. On a 256-bit curve Zhang's own estimate is ~2^151 operations, against ~2^128 for Pollard rho."
+  summary: "Between GPT-6.3 Astra's 11 Dec launch and 15 Dec, when he says OpenAI banned his account, Zhang used it for three discrete-log results: a deterministic L[1/2, 2√6] algorithm for general finite fields that avoids smoothness entirely (13 Dec), a deterministic polynomial-time algorithm for binary fields F_(2^n), where quasi-polynomial time was known (14 Dec), and a deterministic algorithm for discrete logarithms on every elliptic curve over every finite field in time L_q[1/2, √12] (15–16 Dec). Generic square-root methods such as Pollard rho had been the benchmark for general curves, so if correct the last result would undercut the asymptotic security assumption behind elliptic-curve cryptography, though at L[1/2] it is not by itself a practical break of current key sizes. Zhang says his main contribution was insisting on avoiding smoothness-based methods. A Lean proof certifies an L_q[1/2, c] bound for an unspecified c, and an outside contributor's pull request merged on 17 Dec claims to formalise the √12 single-tape theorem; the README says the elliptic-curve and binary-field papers are 'primarily AI-generated' and await independent review. It came ten days after OpenAI and Anthropic said researchers testing unreleased models had found weaknesses in deployed cryptography. On a 256-bit curve Zhang's own estimate is ~2^151 operations, against ~2^128 for Pollard rho. Update 31 Dec 2026: no human check of the whole argument has been reported. Eike Kiltz claims a better constant, L_q[1/2, 2], in a paper that says most parts have not been checked and understood by a human, and postquantum.com counted 18 follow-up manuscripts by 20 Dec; by their authors' own estimates none beats Pollard's rho on any curve in use. This was not the first public subexponential claim: a Bochum and Max Planck group including Kiltz had posted a weaker one, at first conditional, in October (now ePrint 2026/3187). The repository still says the √12 bound awaits full formal verification, and Zhang has taken down the accompanying essay 'to prevent public panic'."
   url: https://github.com/kzoacn/math
+
+- id: percolation-one-arm-decay-astra
+  date: 2026-12-15
+  title: "One-arm probability of critical percolation shown to decay polynomially in every dimension from three up, with GPT-6.2 Astra"
+  domain: math
+  field: probability (percolation)
+  system: GPT-6.2 Astra, in conversation with the author
+  model: GPT-6.2 Astra
+  modelId: gpt-6.2-astra
+  org: OpenAI model (used by Yu Feng)
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  problem: Polynomial decay of the one-arm probability at criticality in dimensions 3 to 10
+  tags: [percolation, critical-phenomena, noise-sensitivity]
+  summary: "For critical bond percolation on ℤᵈ with d ≥ 3, the chance that the origin is connected to distance n is at most C·n^(−α) for some α > 0. Such a bound was known only for d = 2 and d ≥ 11; this year's AI proof that there is no infinite cluster at criticality (separate entry) gave no rate. The new ingredient is an inequality valid on every finite graph, whose proof 'was developed in conversations between the author and ChatGPT 6.2 Astra'; Feng reports having checked all the proofs. Kalai calls the paper remarkable and derives noise sensitivity of crossing events from it. A preprint by Daniil Demin, posted on Zenodo two days earlier, claims the same decay by a similar strategy. Precise critical exponents remain open in intermediate dimensions. No Lean proof, and not refereed."
+  url: https://arxiv.org/abs/2612.24674
 
 - id: norin-hadwiger-3t-colouring-astra
   date: 2026-12-16
@@ -4013,7 +4158,7 @@
   verification: claimed
   autonomy: collaborative
   tags: [aggregate, genomics, protein-structure, agents, hypothesis-generation]
-  summary: "Agents read about 601 billion bases from 533,564 genomes and contigs, compared 2.6 trillion pairs among 2.27 million protein structures with the agent-built VIA-align, and re-examined the FLSHclust database. They recorded about 2.3 million unique leads, flagged about 331,000 for further review and posted about 60,000 for humans; scientists engaged with about 2,000 and kept 270 as conjectures, published at conjectures.claude.com. Anthropic's lab reports preliminary support for four (separate entries), three of which came from older models than Model 7. The preprint says human scientists helped guide many of the campaigns. Untested highlights include a candidate 23rd amino acid (homocysteate read at GAA codons in soil Solirubrobacterales, backed by public metaproteomes), mRNAs assembled from guide RNAs, 1–2-nt exons in ciliates, a large shark olfactory-receptor family and a possible Wolbachia base editor. About 75% of the conjectures were found after the switch to Model 7, which raised top-rated leads per output token about tenfold; in controlled runs the rate rose about 50-fold across six models. Anthropic offers up to $100M in grants for outside tests. In Nature, James Evans (Chicago) sees possible 'treasure points along the scientific frontier' but warns models find false connections, and Molly Crockett (Princeton) says 'The hard part is not coming up with the ideas'. Not peer reviewed."
+  summary: "Agents read about 601 billion bases from 533,564 genomes and contigs, compared 2.6 trillion pairs among 2.27 million protein structures with the agent-built VIA-align, and re-examined the FLSHclust database. They recorded about 2.3 million unique leads, flagged about 331,000 for further review and posted about 60,000 for humans; scientists engaged with about 2,000 and kept 270 as conjectures, published at conjectures.claude.com. Anthropic's lab reports preliminary support for four (separate entries), three of which came from older models than Model 7. The preprint says human scientists helped guide many of the campaigns. Untested highlights include a candidate 23rd amino acid (homocysteate read at GAA codons in soil Solirubrobacterales, backed by public metaproteomes), mRNAs assembled from guide RNAs, 1–2-nt exons in ciliates, a large shark olfactory-receptor family and a possible Wolbachia base editor. About 75% of the conjectures were found after the switch to Model 7, which raised top-rated leads per output token about tenfold; in controlled runs the rate rose about 50-fold across six models. Anthropic offers up to $100M in grants for outside tests. In Nature, James Evans (Chicago) sees possible 'treasure points along the scientific frontier' but warns models find false connections, and Molly Crockett (Princeton) says 'The hard part is not coming up with the ideas'. Not peer reviewed. Update 31 Dec 2026: no outside laboratory confirmation or refutation was found. Wang, Tang and Hou (Harvard and Stanford) have posted a critique of Conjecture #163, arguing that YgiC works inside the cell while YgiB ends up on the outer membrane, and that YgiC is very unlikely to build the proposed alternating spermidine–diacid chain on YgiB with its single active site. It is an argument from known biochemistry, not an experiment, and concerns one conjecture of the 270."
   url: https://www.anthropic.com/conjectures
 
 - id: fridge-rna-guided-nucleases-claude
@@ -4075,3 +4220,164 @@
   tags: [inteins, transposons, gene-drive, claude-conjectures]
   summary: "Inteins, protein segments that splice themselves out of a host protein, had not been described in animal genomes. Agents found them in the DNA polymerases of genome-resident Polinton transposons in at least ten animal phyla, from sea slugs to brittle stars, where they interrupt the enzyme's active site and can number over a hundred per genome. All five placed between SNAP-tag and GFP gave the spliced product, while mutants lacking the catalytic asparagine gave none. Like microbial homing inteins they carry predicted endonucleases and appear to move between Polinton copies, which the paper suggests may make them a new type of natural gene drive in animals. Preliminary cell-free evidence from Anthropic's own lab; not peer reviewed."
   url: https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena
+
+- id: frontier-de-sitter-m-theory-gpt-ada
+  date: 2026-12-18
+  title: "Physicists use GPT-Ada to build an explicit accelerating-universe (de Sitter) model in M-theory"
+  domain: science
+  field: theoretical physics (string and M-theory cosmology)
+  system: GPT-Ada, with further work by other OpenAI models including Astra
+  model: GPT-Ada (named in OpenAI's 21 Dec post; the paper says 'a frontier OpenAI model')
+  modelId: gpt-ada
+  org: G. Bruno De Luca (CNRS), Eva Silverstein (OpenAI and Stanford) and Gonzalo Torroba (Bariloche)
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  problem: Controlled de Sitter vacua in M-theory
+  tags: [string-theory, de-sitter, cosmology, gpt-ada]
+  summary: "Asked for a controlled de Sitter vacuum starting from the authors' earlier mechanism, the model returned a construction that also drew on other groups' work, and later runs simplified it. The result is a metastable minimum with a positive cosmological constant of about 7×10⁻³⁵ in four-dimensional Planck units; OpenAI calls it the simplest model yet of stable accelerated expansion in M-theory. The authors supplied strategies for the stability argument and verified the main stabilisation mechanism. Stability is shown under stated assumptions about local source matching and effective field theory, not proved outright. They write that many of the ingredients were familiar but had not been put together in this way. It is a step towards, not a model of, our own universe's expansion. One author works at OpenAI; not refereed."
+  url: https://arxiv.org/abs/2612.30255
+
+- id: openai-bsd-rank-conjecture
+  date: 2026-12-19
+  title: "OpenAI model proves the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over ℚ, as posed by Clay"
+  domain: math
+  field: number theory (elliptic curves)
+  system: Unnamed internal OpenAI model (family 386)
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 5
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Birch and Swinnerton-Dyer conjecture (Clay Millennium Problem)
+  tags: [birch-swinnerton-dyer, millennium-prize, elliptic-curves, tate-shafarevich, lean, openai-math]
+  summary: "Four manuscripts prove that for every elliptic curve over ℚ the rank equals the order of vanishing of its L-function at 1, the relationship the Clay problem asks about. They also prove that Tate–Shafarevich groups of abelian varieties over number fields are finite, the Riemann hypothesis for elliptic curves over ℚ, and the full BSD formula over global function fields. The proof uses the arithmetic tensor geometry of OpenAI's 12 Dec papers. This release left the leading coefficient over ℚ undetermined in general; a second release claims it (separate entry). The main paper has 896 pages and the Lean proof nearly 2.1 million lines. Sutherland (MIT) checked OpenAI's five Lean challenges and a sixth extracted from the proof on isolated machines: all 48 checks passed on 20 Dec and again on 24 Dec. The extensions to higher symmetric powers and to the Tate conjecture in all dimensions are not formalised. Samit Dasgupta (Duke) told Quanta that the technique is 'theory-building at the highest level' but also 'I certainly do not claim to understand' it. On 23 Dec Clay called the release 'an event of comparable importance' to the Riemann hypothesis announcement and expects the road to rigorous human understanding to be arduous; it has announced no prize decision and still lists the problem as active. OpenAI corrected one sentence of the finiteness paper on 25 Dec, with the theorem unchanged. Not refereed."
+  url: https://github.com/openai/math/blob/main/lean/docs/386.md
+
+- id: gpt-ada-riscv-cpu-core
+  date: 2026-12-21
+  title: "GPT-Ada designs a RISC-V CPU core from a written specification; OpenAI estimates 5.0× the reference core's throughput"
+  domain: science
+  field: chip design (RTL)
+  system: GPT-Ada at maximum reasoning effort, with EDA tools
+  model: GPT-Ada
+  modelId: gpt-ada
+  org: OpenAI
+  significance: 1
+  verification: claimed
+  autonomy: autonomous
+  tags: [chip-design, risc-v, rtl, gpt-ada]
+  summary: "Given a written specification and a fixed limit on chip area, GPT-Ada chose the microarchitecture and wrote the RTL code for a 64-bit RV64GC core meant to outperform an out-of-order reference core. OpenAI says that at maximum effort 90% of its designs met all three criteria and beat the reference on every held-out workload, and that passing designs averaged 5.0× the reference's estimated throughput, against 2.1× for GPT-6.3 Astra and 1.6× for GPT-6.2 Astra. The 5.0× is OpenAI's own estimate, instructions per clock cycle in simulation times an estimated maximum clock speed; no chip was made. OpenAI does not name the reference core, so the ratio cannot be checked against a public design. In simulation a core boots Linux and passes a memory test. This is a lab evaluation of engineering skill on a familiar kind of design, not a new design principle."
+  url: https://openai.com/index/voyager/
+
+- id: craig-chiral-lattice-gpt-ada
+  date: 2026-12-21
+  title: "GPT-Ada helps put chiral gauge theories on a spatial lattice, a step towards real-time Standard Model simulation"
+  domain: science
+  field: theoretical physics (lattice gauge theory)
+  system: GPT-Ada for the proof of principle, with OpenAI models for the practical version
+  model: GPT-Ada
+  modelId: gpt-ada
+  org: Nathaniel Craig (UC Santa Barbara and OpenAI)
+  significance: 2
+  verification: claimed
+  autonomy: collaborative
+  problem: Nonperturbative Hamiltonian lattice formulation of chiral gauge theories
+  tags: [lattice-gauge-theory, standard-model, chiral-fermions, gpt-ada]
+  summary: "The weak force treats left- and right-handed particles differently, and simple ways of putting such a theory on a grid bring in unwanted mirror partners. The paper gives a formulation on a three-dimensional spatial lattice with continuous time, in which interactions with a pairing field give the mirror particles a gap while preserving the gauge symmetry, for three generations of SU(5) matter; the same interaction admits the Standard Model gauge group. It offers two versions: a rigorous proof of principle, and one that in the abstract's words 'suggests realistic prospects for simulation'. The disclosure says the results 'were obtained with the extensive assistance of GPT-Ada' and that the AI-derived results were validated by analytic and numerical work; OpenAI says GPT-Ada produced the proof of principle. The supplement was primarily AI-written. Published by OpenAI, with which Craig is affiliated; no outside check, and not refereed."
+  url: https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf
+
+- id: anthropic-crypto-notes-claude
+  date: 2026-12-22
+  title: "Anthropic posts about 200 Claude-written papers on cryptography and complexity, led by public-key encryption from Goldreich's function"
+  domain: math
+  field: cryptography and computational complexity (multiple)
+  system: Claude (version not stated), credited as sole author
+  model: Claude (version not stated)
+  org: Anthropic
+  significance: 3
+  verification: formal-proof
+  autonomy: autonomous
+  tags: [aggregate, cryptography, circuit-lower-bounds, public-key-encryption, lean]
+  summary: "The crypto-notes repository, whose README calls the contents 'rough notes and working ideas', includes 204 numbered papers on encryption and complexity bylined 'By Claude'. The lead paper shows that if Goldreich's function, a simple candidate one-way function with no trapdoor, is hard for circuits to invert, then public-key encryption exists; the scheme is far too large to run. Others give a problem in P that needs more than n(log n)^c gates (a bound of the same form had already been drawn from OpenAI's matrix-multiplication work), a four-page proof of the Aaronson–Ambainis conjecture (also proved by Turturean), and undecidability of recognising the 4-sphere. One bounds the diameter of a polyhedron by n^O(√log d); Kalai describes this as Claude's claim and a substantial asymptotic improvement on the 1992 quasi-polynomial bound. The index says its four featured complexity results are proved in Lean and the other complexity notes 'in full or for the most part'. Those checks are Anthropic's own, the human contribution is not described, and there is no independent review of the set. The grade reflects the lead results, not the average note."
+  url: https://github.com/anthropics/crypto-notes/tree/main/notes/000017-index-of-encryption-and-complexity-notes
+
+- id: quantum-topology-lean-library-claude
+  date: 2026-12-23
+  title: "Claude agents build a 77-million-line Lean library of quantum topology, including the cobordism hypothesis"
+  domain: math
+  field: quantum topology (formalisation)
+  system: Claude Opus 5.5, Claude Opus 5.6 and Claude Fable 5.2 agents, overseen by David Jordan
+  model: Claude Opus 5.5, Claude Opus 5.6 and Claude Fable 5.2
+  org: "David Jordan, with Shayne Longpre, Tianyi Peng and others at Anthropic"
+  significance: 2
+  verification: formal-proof
+  autonomy: collaborative
+  tags: [formalization, quantum-topology, cobordism-hypothesis, geometric-langlands, lean]
+  summary: "This formalises known mathematics rather than seeking new theorems; agents were told not to attempt open conjectures. The README counts 421 landmark items, 380 of them fully proved, including geometric Langlands in characteristic zero 'in a formulation of our own'; Jordan's post adds the cobordism hypothesis, whose 2009 proof sketch by Lurie had disclosed gaps. All results rest on Lean's three standard axioms, but whether the definitions mean what their sources mean was judged mostly by AI: mathematicians audited parts of the library and none has refereed the proofs. The post also reports that the project's tools flagged 3,916 theorems and definitions with suspected critical or major errors in 11 other AI-generated Lean libraries, among them OpenAI's October release and the Lean proofs of the Riemann hypothesis and Hironaka's resolution of singularities. Those flags concern what the statements say, not whether the proofs run, and no human had confirmed them."
+  url: https://www.anthropic.com/research/tools-for-a-golden-library
+
+- id: hair-sahai-pke-gapsvp-astra
+  date: 2026-12-24
+  title: "GPT-6.3 Astra bases public-key encryption on an NP-complete lattice problem, assuming subexponential worst-case hardness"
+  domain: math
+  field: cryptography (lattice problems)
+  system: ChatGPT 6.3 Astra (Max, persistent mode) in Codex, with harness components from UCLA's Moonshot effort
+  model: GPT-6.3 Astra
+  modelId: gpt-6.3-astra
+  org: OpenAI model (used by Isaac Hair and Amit Sahai)
+  significance: 3
+  verification: claimed
+  autonomy: collaborative
+  problem: Public-key encryption from the worst-case hardness of an NP-hard problem
+  tags: [public-key-encryption, lattices, svp, worst-case-hardness]
+  summary: "Shows that Regev's encryption scheme with an exponential modulus is secure if no classical randomised algorithm solves n^(1/2−ε)-GapSVP in roughly 2^(n^(1/2+ε)) time, up to logarithmic factors in the exponent. The authors' 8 Dec preprint (separate entry) claims that this lattice problem is NP-hard. The assumption is much stronger than P ≠ NP: the security reduction takes subexponential time, and the paper says a polynomial-time reduction at an NP-hard factor remains open. The work began as an attempt to improve on Anthropic's lattice paper. The abstract says the main results were discovered by Astra 'in response to a long series of conversations with the authors', who add that 'all breakthrough ideas that enabled this result were entirely produced by ChatGPT 6.3 Astra' and that nearly all of the text is written by AI. A preliminary draft that also depends on the unreviewed 8 Dec result; no Lean proof and no independent check yet."
+  url: https://arxiv.org/abs/2612.40922
+
+- id: openai-strong-bsd-abelian-varieties
+  date: 2026-12-27
+  title: "OpenAI model proves the full Birch and Swinnerton-Dyer formula for abelian varieties over every number field"
+  domain: math
+  field: number theory (abelian varieties, L-functions)
+  system: Unnamed internal OpenAI model (family 387)
+  model: Unnamed internal OpenAI model
+  org: OpenAI
+  significance: 5
+  verification: formal-proof
+  autonomy: autonomous
+  problem: Strong Birch and Swinnerton-Dyer conjecture
+  tags: [birch-swinnerton-dyer, abelian-varieties, l-functions, sato-tate, lean, openai-math]
+  summary: "Eight manuscripts dated 25 Dec go beyond the rank result of 19 Dec (separate entry) and beyond what the Clay problem asks. For every abelian variety over a number field, they prove that the L-function's order of vanishing at 1 is the Mordell–Weil rank and that its leading coefficient there is the value Birch and Swinnerton-Dyer predicted. Four of the papers build a new theory called synthetic arithmetic cohomology. Lean also covers Sato–Tate equidistribution for abelian varieties over number fields and the realisation of every finite abelian p-group as the p-part of a Tate–Shafarevich group over ℚ; for Artin twists it covers the order of vanishing but not the leading coefficient. Sutherland's 88 checks of the eleven Lean challenges had all passed by 29 Dec, nine of the eleven with two patches from the authors applied, because Lean's own kernel ran out of memory on the published version. Sutherland adds that whether the statements say what the papers claim is a separate question. The papers are days old and not refereed, and no expert assessment of the argument was found."
+  url: https://github.com/openai/math/blob/main/lean/docs/387.md
+
+- id: anonymous-langlands-gln-lean
+  date: 2026-12-29
+  title: "Anonymous 18-million-line Lean library claims Langlands reciprocity for GL(n) and the grand Riemann hypothesis"
+  domain: math
+  field: number theory (Langlands program)
+  system: Not disclosed (Scientific American says the poster used AI; the repository does not say)
+  model: Not disclosed
+  org: Anonymous (GitHub account 'constantterm')
+  significance: 5
+  verification: claimed
+  problem: Langlands reciprocity for GL(n) over number fields; grand Riemann hypothesis
+  tags: [langlands, riemann-hypothesis, automorphic-forms, lean, anonymous]
+  summary: "A GitHub repository with a very short README and no paper claims Langlands reciprocity for GL(n) over number fields, the Ramanujan and Selberg conjectures, the grand Riemann hypothesis and more, in 129,496 Lean files. Sutherland (MIT) is checking it: by 30 Dec six of eight checks had passed, two gave no verdict because the 99.7 GB export is too large for one checker, and nothing was rejected. It is graded 'claimed' all the same, because the main statements rest on 37,779 lines of the author's own definitions, and Sutherland says the checks do not answer whether they say what their names suggest. No expert audit of those definitions was found. Authorship is unknown. Scientific American describes the poster as someone 'who employed artificial intelligence' and finds the README's style reminiscent of Levent Alpöge. The Decoder found a code comment naming Alpöge but calls it 'hardly proof of authorship', Jack McCarthy reports about 4,400 files matching Alpöge's already public December release after renaming, and Alpöge has not claimed the work. Because the method is undisclosed, no autonomy is given. Hector Pasten (Pontifical Catholic University of Chile) called reciprocity a tool 'that previously we could only dream of'."
+  url: https://github.com/constantterm/gln
+
+- id: dot-depth-hierarchy-decidable-astra
+  date: 2026-12-29
+  title: "Every level of the dot-depth hierarchy shown decidable, with most of the research done by GPT-6.3 Astra agents"
+  domain: math
+  field: automata theory (regular languages)
+  system: OpenAI Codex agents running GPT-6.3 Astra
+  model: GPT-6.3 Astra
+  modelId: gpt-6.3-astra
+  org: OpenAI model (used by Hao Wu, ISTA, and Liangran Zhao, Peking University)
+  significance: 3
+  verification: formal-proof
+  autonomy: collaborative
+  problem: Decidability of membership at each level of the dot-depth hierarchy
+  tags: [automata, regular-languages, decidability, lean]
+  summary: "Gives one algorithm that takes a finite automaton and a number h and decides whether the automaton's language lies at level h of the dot-depth hierarchy, a classification of star-free regular languages from the 1970s. The authors say the general question had been open for more than fifty years; a 2025 preprint claiming a closely related result was withdrawn. Codex agents running GPT-6.3 Astra 'carried out most of the mathematical research' and wrote most of the Lean and the manuscript, for which the authors take responsibility. The uniform algorithm is formalised in Lean 4, and the fixed-level theorem matches an outside problem list's formal statement. A second version with a reworked proof followed on GitHub on 30 Dec, and the authors are still revising the text to make it easier to follow. The Lean check is their own, with no independent review yet."
+  url: https://arxiv.org/abs/2612.46894

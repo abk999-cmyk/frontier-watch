@@ -15,6 +15,10 @@
 #     an extension of test-time-reasoning and long-horizon-agentic-coding.
 #   - Anthropic's internal Model 7 as the first model to cross its RSP "Automated R&D in key domains" threshold: an
 #     extension of self-improvement.
+# Re-checked 2026-12-31 against the 2026-12-18 → 2026-12-31 releases: none introduced a new axis. Considered and left out:
+#   - GPT-Ada's chip design and kernel optimization (OpenAI: its agents raised GPT-6.3 Astra's Codex throughput by over 30%): an
+#     extension of self-improvement.
+#   - Grok 4.8 / Grok 5 as a looped model: known only from Musk's posts, in closed beta, and later than GLM-5.4 (recurrent-depth).
 
 - id: test-time-reasoning
   name: RL-trained test-time reasoning
@@ -51,7 +55,7 @@
   introducedBy: gpt-4.5
   date: 2025-02-27
   summary: >-
-    GPT-4.5 was OpenAI's largest pretraining run (about 3.8e26 FLOP by Epoch's estimate), yet its gains were modest
+    GPT-4.5 was OpenAI's largest pretraining run (about 2.5e26 FLOP by Epoch's current estimate), yet its gains were modest
     for the cost. OpenAI called it its last non-chain-of-thought model and pulled it from the API in July 2025. GPT-5
     then used less pretraining compute, which moved the frontier toward RL and inference-time scaling.
   url: https://epoch.ai/gradient-updates/why-gpt5-used-less-training-compute-than-gpt45-but-gpt6-probably-wont

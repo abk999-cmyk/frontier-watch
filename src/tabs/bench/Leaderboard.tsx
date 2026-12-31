@@ -1,11 +1,13 @@
 import { Suspense, useCallback, useEffect, useMemo, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import type { LeaderboardData, Unit } from '../../../shared/types.ts';
 import { ActiveFilters, type ActivePill } from '../../components/filters/Filters.tsx';
+import { Aka } from '../../components/ne/Aka.tsx';
 import { Button, Tag } from '../../components/ne/Button.tsx';
 import { EmptyState } from '../../components/ne/EmptyState.tsx';
 import { LabMark } from '../../components/ne/LabMark.tsx';
 import { SourceLine } from '../../components/ne/Page.tsx';
 import { InfoTip } from '../../components/ui/misc.tsx';
+import { akaLabel, primaryAka } from '../../lib/aka.ts';
 import { useCore, useScores } from '../../lib/data.ts';
 import { dayMonth, dayMonthYear, fmtValue, monthYear } from '../../lib/format.ts';
 import { openModel, sourcesHref } from '../../lib/ui-state.ts';
@@ -229,6 +231,7 @@ export function ModelName({ r, asOf, hasScores }: { r: LbRow; asOf: string; hasS
       <span className="flex min-w-0 flex-col gap-0.5">
         <button type="button" onClick={() => openModel(r.id)} className="text-left font-medium text-ink">
           {r.name}
+          <Aka list={r.aka} className="ml-2" />
         </button>
         <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[12px] leading-4 text-ink-3">
           <span className="min-w-0 overflow-hidden text-ellipsis">
@@ -331,6 +334,7 @@ function PhoneRanking({
           <ol className="m-0 list-none p-0">
             {ranked.slice(0, shown).map(({ r, c }, k) => {
               const t = Math.max(0, Math.min(1, (c.v - lo) / (hi - lo || 1)));
+              const aka = primaryAka(r.aka);
               return (
                 <li key={r.id}>
                   <button type="button" onClick={() => openModel(r.id)} className="grid min-h-[54px] w-full grid-cols-[22px_minmax(0,1fr)_84px_56px] items-center gap-2 border-b border-line-soft py-1.5 text-left active:bg-[var(--hover)]">
@@ -338,7 +342,18 @@ function PhoneRanking({
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate text-[15px] font-medium leading-5 text-ink">{r.name}</span>
                       <span className="truncate text-[12px] leading-4 text-ink-3">
-                        <LabMark group={r.labGroup} /> {labLine(r)} · {relDate(r, asOf)}
+                        {/* The name column is ~150px here, so an internal name replaces the lab word on the
+                            meta line (the mark and the model's name already say which lab it is). */}
+                        <LabMark group={r.labGroup} />{' '}
+                        {aka ? (
+                          <>
+                            <span className="sr-only">, also known as </span>
+                            {akaLabel(aka)}
+                          </>
+                        ) : (
+                          labLine(r)
+                        )}{' '}
+                        · {relDate(r, asOf)}
                       </span>
                     </span>
                     <span aria-hidden className="relative h-5">

@@ -30,6 +30,19 @@ const FRONTIER_FROM = '2024-01-01';
  *  source (December's breakthroughs) can't crowd out the countdown or a release. */
 const CHANGE_CAPS: Record<ChangeEvent['kind'], number> = { release: 3, breakthrough: 2, countdown: 1, asi: 1, forecast: 1 };
 
+/**
+ * The breakthroughs worth the home page: the most significant of the last 30 days (3 or higher),
+ * independently checked results before bare claims, then newest. Dozens arrive a month, so "the two
+ * newest" would hide a landmark behind whatever was posted last.
+ */
+export function topBreakthroughs<T extends Pick<Breakthroughish, 'date' | 'significance' | 'verification'>>(all: readonly T[], asOf: string, n: number): T[] {
+  const from = new Date(Date.parse(asOf) - 30 * 864e5).toISOString().slice(0, 10);
+  const major = all.filter((b) => b.significance >= 3 && b.date <= asOf);
+  const recent = major.filter((b) => b.date >= from);
+  const bare = (b: T) => Number(b.verification === 'claimed' || b.verification === 'disputed');
+  return (recent.length ? [...recent].sort((a, b) => b.significance - a.significance || bare(a) - bare(b) || b.date.localeCompare(a.date)) : [...major].sort((a, b) => b.date.localeCompare(a.date))).slice(0, n);
+}
+
 /** One decimal, half away from zero on the decimal digits (178.85 → 178.9), as the app displays it. */
 const r1 = round1;
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -62,6 +75,7 @@ export interface Breakthroughish {
   date: string;
   title: string;
   significance: number;
+  verification?: string | null;
   field?: string | null;
   org?: string | null;
   system?: string | null;
@@ -144,7 +158,7 @@ export function buildOverview(i: OverviewInput): OverviewData {
     const series: EciStep[] = [...(prior ? [[FRONTIER_FROM, r1(prior.eci), prior.name] as EciStep] : []), ...inWindow.map((p): EciStep => [p.date, r1(p.eci), p.name])];
     if (series.length) frontierByLab[g] = series;
     const best = steps.at(-1)!;
-    leaders.push({ labGroup: g, name: best.name, modelId: best.modelId, eci: r1(best.eci), date: best.date, open: best.open });
+    leaders.push({ labGroup: g, name: best.name, ...akaOf(best.modelId ? modelById.get(best.modelId) : undefined), modelId: best.modelId, eci: r1(best.eci), date: best.date, open: best.open });
   }
   leaders.sort((a, b) => b.eci - a.eci);
 
@@ -171,8 +185,7 @@ export function buildOverview(i: OverviewInput): OverviewData {
     const names = l.ids.map((x) => itemById.get(x.id)?.keyword ?? `#${x.id}`);
     changes.push({ date: l.date, precision: monthPrecision(l.date), kind: 'asi', title: clip(l.title, 120), summary: `ASI checklist: ${names.join(', ')}.`, url: l.links[0]?.url, labGroup: guessLab(l.title) });
   }
-  for (const b of i.breakthroughs) {
-    if (!(b.significance >= 3)) continue;
+  for (const b of topBreakthroughs(i.breakthroughs, asOf, CHANGE_CAPS.breakthrough)) {
     const lab = (b.modelId && modelById.get(b.modelId)?.labGroup) || guessLab(`${b.org ?? ''} ${b.system ?? ''} ${b.model ?? ''}`);
     changes.push({ date: b.date, precision: 'day', kind: 'breakthrough', title: clip(b.title, 120), summary: b.field ? clip(`${b.field.charAt(0).toUpperCase()}${b.field.slice(1)}.`) : undefined, url: b.url, labGroup: lab });
   }
@@ -278,6 +291,9 @@ export const HEADLINE: { id: string; name?: string; detail: string; tools?: bool
   { id: 'gpqa-diamond', name: 'GPQA Diamond', detail: 'saturated' },
 ];
 
+/** Internal names without their evidence, omitted when there are none. */
+const akaOf = (m: Model | undefined) => (m?.aka?.length ? { aka: m.aka.map(({ name, kind, status }) => ({ name, kind, status })) } : {});
+
 export function buildLeaderboard(
   generatedAt: string,
   models: Model[],
@@ -315,6 +331,7 @@ export function buildLeaderboard(
     models: rows.map((m) => ({
       id: m.id,
       name: m.name,
+      ...akaOf(m),
       lab: m.lab,
       labGroup: m.labGroup,
       released: m.released,

@@ -11,9 +11,23 @@ export const BENCH_GROUP_ORDER: BenchGroup[] = ['hle', 'swe', 'agentic', 'scienc
 export type Unit = 'pct' | 'minutes' | 'usd' | 'points' | 'index';
 export type Provenance = 'independent' | 'lab';
 
+/** A lab's own name for a model, shown quietly beside its consumer name (data/curated/internal-names.yaml). */
+export interface InternalName {
+  name: string;
+  /** internal = the lab's designation ("Model 7"); codename; pretrain = the base model underneath; preview = stealth test name. */
+  kind: 'internal' | 'codename' | 'pretrain' | 'preview';
+  /** confirmed = on the record from the lab; reported = credible press or leak; disputed = sources disagree on which model it is. */
+  status: 'confirmed' | 'reported' | 'disputed';
+  note?: string;
+  source?: string;
+  url: string;
+}
+
 export interface Model {
   id: string;
   name: string;
+  /** Internal names, most useful first. */
+  aka?: InternalName[];
   lab: LabId;
   labGroup: LabGroup;
   released: string;
@@ -263,8 +277,8 @@ export interface OverviewData {
   /** Best-so-far ECI per lab as a step series (first point carries the pre-window best forward). */
   frontierByLab: Partial<Record<LabGroup, EciStep[]>>;
   /** Current best ECI model per lab, highest first. */
-  leaders: { labGroup: LabGroup; name: string; modelId?: string; eci: number; date: string; open: boolean }[];
-  /** Latest dated events, newest first: up to 3 releases, 2 breakthroughs (significance ≥ 3), and the
+  leaders: { labGroup: LabGroup; name: string; aka?: Pick<InternalName, 'name' | 'kind' | 'status'>[]; modelId?: string; eci: number; date: string; open: boolean }[];
+  /** Latest dated events, newest first: up to 3 releases, the 2 most significant breakthroughs of the last 30 days, and the
    *  latest countdown move, ASI-evidence entry and AI 2027 change (8 in all). */
   changes: ChangeEvent[];
   /** Upcoming and overdue forecast dates. */
@@ -302,6 +316,8 @@ export interface LeaderboardData {
   models: {
     id: string;
     name: string;
+    /** Internal names without their evidence (the model sheet has that), most useful first. */
+    aka?: Pick<InternalName, 'name' | 'kind' | 'status'>[];
     lab: LabId;
     labGroup: LabGroup;
     released: string;

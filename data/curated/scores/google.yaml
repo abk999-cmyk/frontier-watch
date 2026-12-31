@@ -55,6 +55,18 @@
 #   run is "incomplete after repeated blank API responses". Hydrogen and Helium still have no ARC-AGI-3 entry.
 # - gap: no new Gemini rows since 2026-11-29 on tbench.ai TB 4.1 (Helium not yet submitted), Harbor Hub TB 4.0 / TB-Science,
 #   Scale SWE-Bench Pro V1/V2, MCP Atlas or Toolathlon-Verified (last updated 2026-08-30).
+# 2026-12-31 update (leaderboards; Anthropic's Opus 5.6 & Sonnet 5.6 system card):
+# - No new general-purpose Gemini model since Helium (2026-12-18) per Google's December recap (blog.google, 2026-12-29). The
+#   Helium, Neon, Hydrogen, Carbon and Argon model-card tables are unchanged on tracked ids.
+# - conflict: Terminal-Bench 4.1 for Helium is 60.0 (Google), 60.61 (tbench.ai) and 62.1 (Artificial Analysis, mini-swe-agent);
+#   TB-Science 61.0 (Google) vs 62.4 (AA). Neon TB-Science 70.5 (Google) vs 71.9 (AA). All kept.
+# - conflict: AA's page now shows Carbon TB-Science at 65.7 vs the 64.8 Google quoted from AA on 2026-11-10; earlier value kept.
+# - conflict: HLE-Diamond on Scale Labs (high effort) runs below AA: Neon 65.3 vs 71.3, Carbon 63.2 vs 69.1, Hydrogen 53.2 vs
+#   58.8. Scale's rows were never recorded here before; added with the leaderboard's own row dates.
+# - Not recorded: the Opus 5.6 card's Anthropic-run scores for Neon (OSWorld 2.1 offline) and Argon (three life-science evals).
+#   A competing lab's runs are neither lab-reported nor independent.
+# - gap: no new Gemini rows on Scale SWE-Bench Pro V1/V2, MCP Atlas, Toolathlon-Verified, Harbor Hub TB 4.0 / TB-Science or
+#   ARC-AGI-3 (Hydrogen and Helium still absent there).
 
 newBenchmarks:
   - { id: tau2-bench, name: "τ²-bench (average)", short: "τ²-bench", group: agentic, unit: pct, ceiling: 100, released: 2025-06-09, url: https://arxiv.org/abs/2506.07982, description: "Dual-control conversational agent benchmark; single number averaged across domains (Retail, Airline, Telecom) as labs report it." }
@@ -2689,3 +2701,116 @@ scores:
     date: 2026-12-13
     source: "ARC Prize leaderboard (ARC-AGI-3)"
     url: https://arcprize.org/leaderboard
+
+  # ── 2026-12-31 update: independent leaderboards ──────────────────
+  - model: gemini-helium
+    benchmark: terminal-bench-4.1
+    value: 60.61
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "tbench.ai TB 4.1 leaderboard, 66 tasks x 5 trials, Antigravity CLI agent, ±3.39; submission added 2026-12-20"
+    date: 2026-12-20
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: gemini-helium
+    benchmark: terminal-bench-4.1
+    value: 62.1
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench 4.1 leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminalbench-4-1
+  - model: gemini-helium
+    benchmark: terminal-bench-science
+    value: 62.4
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench-Science leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminal-bench-science
+  - model: gemini-4-neon
+    benchmark: terminal-bench-science
+    value: 71.9
+    provenance: independent
+    tools: true
+    effort: xhigh
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench-Science leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminal-bench-science
+  - model: gemini-4-carbon
+    benchmark: terminal-bench-4.1
+    value: 66.7
+    provenance: independent
+    tools: true
+    effort: high
+    setting: "run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench 4.1 leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminalbench-4-1
+  - model: gemini-4-carbon
+    benchmark: hle-diamond
+    value: 69.1
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "no tools; run by Artificial Analysis, each question once, GPT-5.6 Luna grader; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis HLE-Diamond leaderboard"
+    url: https://artificialanalysis.ai/evaluations/hle-diamond
+  - model: gemini-4-neon
+    benchmark: hle-diamond
+    value: 65.3
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Gemini 4 Neon high'; Full tab (all 1,000 questions), closed-book; ±2.89; row added 2026-11-24"
+    date: 2026-11-24
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: gemini-4-carbon
+    benchmark: hle-diamond
+    value: 63.2
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Gemini 4 Carbon high'; Full tab (all 1,000 questions), closed-book; ±2.93; row added 2026-11-24"
+    date: 2026-11-24
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: gemini-4-hydrogen
+    benchmark: hle-diamond
+    value: 53.2
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Gemini 4 Hydrogen high'; Full tab (all 1,000 questions), closed-book; ±3.07; row added 2026-11-24"
+    date: 2026-11-24
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: gemini-4-argon
+    benchmark: hle-diamond
+    value: 53.2
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Gemini 4 Argon high'; Full tab (all 1,000 questions), closed-book; ±3.07; row added 2026-10-16"
+    date: 2026-10-16
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: gemini-3.8-flash
+    benchmark: hle-diamond
+    value: 34.2
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Gemini 3.8 Flash high'; Full tab (all 1,000 questions), closed-book; ±3.00; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+

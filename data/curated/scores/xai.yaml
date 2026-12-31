@@ -16,6 +16,11 @@
 #   newer model; Grok 4.8 remains unlaunched (a teased Dec 9 date passed without a release). Re-checked tbench.ai
 #   (TB 4.1/4.0), the Terminal-Bench-Science 0.1 board (Harbor Hub, updated 2026-12-08), ARC Prize (ARC-AGI-3),
 #   Toolathlon-Verified, Scale SWE-Bench Pro (original and V2 Full/HARD) and MCP Atlas: no new or changed Grok rows.
+# - Updated 2026-12-31: no Grok model was released between 2026-12-18 and 2026-12-31. The news page (x.ai/news, now
+#   redirecting to spacexsi.com/news) and the API models page (docs.x.ai, now docs.grok.com) both still show Grok 4.7 as
+#   the latest model, and the API release notes' newest entry is 2026-12-14. Re-checked tbench.ai TB 4.1, TB 4.0 (Harbor
+#   Hub, updated 2026-12-18), TB-Science (Harbor Hub, updated 2026-12-08), ARC Prize (ARC-AGI-3), Toolathlon-Verified,
+#   Scale SWE-Bench Pro (original and V2 Full/HARD) and MCP Atlas: no new or changed Grok rows.
 
 newBenchmarks:
   - { id: wmdp-bio, name: "WMDP-Bio", short: "WMDP-Bio", group: bio, unit: pct, ceiling: 100, released: 2024-03-05, url: https://www.wmdp.ai, description: "Weapons of Mass Destruction Proxy, biosecurity subset: hazardous-knowledge multiple-choice questions (1,273)." }

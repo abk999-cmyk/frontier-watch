@@ -274,7 +274,7 @@ function yamlFiles(dir: string): string[] {
 
 const SECTION_BY_FILE: [RegExp, Section][] = [
   [/^(scores\/|benchmarks\.yaml|scaling-vectors\.yaml)/, 'Benchmarks'],
-  [/^models\.yaml/, 'Registry'],
+  [/^(models|internal-names)\.yaml/, 'Registry'],
   [/^(breakthroughs|capex|spending-commitments|lev)\.yaml/, 'Charts Lab'],
   [/^ai20(27|40)/, 'Timelines'],
   [/^alan/, 'Countdown'],
@@ -387,6 +387,7 @@ function describe(w: Where, url: string): Pick<Hit, 'context' | 'title' | 'title
     const name = str(o.name) || str(o.id);
     return { context: withNote(`${name} (${org(o.lab)}, released ${str(o.released)})`), title: modelSourceTitle(name, url), titlePri: 60 };
   }
+  if (rel === 'internal-names.yaml') return { context: withNote(`Internal name: ${str(o.name)} (${modelName.get(str(o.model)) ?? str(o.model)}, ${str(o.status)})`) };
   if (rel === 'benchmarks.yaml') return { context: withNote(`${label(o)} benchmark page`), title: primary ? label(o) : undefined, titlePri: 70, hint: 'leaderboard' };
   if (rel === 'scaling-vectors.yaml') return { context: withNote(`Scaling vector: ${label(o)} (${str(o.date)})`) };
   if (rel === 'breakthroughs.yaml' || rel === 'spending-commitments.yaml') {

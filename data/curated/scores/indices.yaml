@@ -1,5 +1,5 @@
 # Capability indices and independent leaderboards that are not fetched from Epoch. Format: data/curated/README.md.
-# Researched 2026-12-18. The benchmarks themselves are declared in benchmarks.yaml (group: index / agentic).
+# Researched 2026-12-18, updated 2026-12-31. The benchmarks themselves are declared in benchmarks.yaml (group: index / agentic).
 #
 # aeci: Anthropic Epoch Capabilities Index, Anthropic's fork of Epoch's ECI (IRT over Epoch's public data plus
 #   hundreds of internal benchmark versions; scaled like ECI, Claude 3.5 Sonnet = 130). Values are the 4 Dec 2026 fit,
@@ -11,12 +11,21 @@
 #   own runs, so they are not like-for-like with Claude rows and are not independent results.
 #   Not recorded (different fits, not comparable): Opus 5.5 System Card table (18 Sep fit), Fable 5.2 & Mythos 5.2
 #   System Card table (6 Nov fit), AI R&D Risk Update Dec 2026 chart (no labelled values), METR's assessment chart
-#   (no labelled values; only "Model 4 178.6").
+#   (no labelled values; only "Model 4 178.6"). Rechecked 2026-12-31: the Opus 5.6 & Sonnet 5.6 System Card (Dec 21) has a newer
+#   fit in Figure 8.2.A, but it is an image without value labels, and the 4 Dec post's data has no Opus 5.6 or Sonnet 5.6
+#   point. So the 4 Dec fit stays, and those two models have no AECI row. The card only says that Opus 5.6 (METR's "Model 6")
+#   is less capable than Model 7 and that Sonnet 5.6 is "very similar" to Opus 5.5.
 # mci, metr-50-th2: METR Q4 2026 capability update (2026-11-20); values from the JSON behind Figures 12 and 10.
-#   METR rows not in the registry: Claude 3 Opus, GPT-4 Turbo, GPT-5.1-Codex-Max.
+#   METR rows not in the registry: Claude 3 Opus, GPT-4 Turbo, GPT-5.1-Codex-Max. Rechecked 2026-12-31: METR has published no
+#   newer values; the Opus 5.6 card quotes METR's MCI chart, also without value labels.
 # aa-progress-index: Artificial Analysis Progress Index v1, read from the model list embedded in
-#   artificialanalysis.ai/evaluations/artificial-analysis-progress-index on 2026-12-18 (one entry per release, at its
-#   highest-scoring effort). The index is refit as results arrive, so values can drift slightly.
+#   artificialanalysis.ai/evaluations/artificial-analysis-progress-index on 2026-12-31 (one entry per release, at its
+#   highest-scoring effort). The index is refit as results arrive, so values drift slightly: refresh all rows together.
+# frontiercode-2: Cognition's official FrontierCode 2.0 leaderboard, "best reasoning mode" table, read 2026-12-31. Cognition rescored
+#   every model on 2026-11-11 (new cheating scanner), so a row's date is the later of that day and the day the board's changelog
+#   added the row or changed its harness. Two changelog entries predate the model's public release (GPT-6.2 Astra and Sol, listed
+#   Nov 9; Opus 5.6 and Sonnet 5.6, listed Dec 20); those use the release date. The higher "pass rate" column is in `setting`.
+#   Not in the registry: Haiku 5.5, SWE-x, Muse, Inkling, GLM 5.3 Flash, Mistral, Beam.
 newBenchmarks: []
 scores:
   - model: claude-3.5-sonnet
@@ -598,51 +607,51 @@ scores:
     url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
   - model: gpt-4
     benchmark: aa-progress-index
-    value: 141.7
+    value: 141.8
     provenance: independent
-    setting: "AA entry 'GPT-4' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-4' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-4o
     benchmark: aa-progress-index
-    value: 165.1
+    value: 165.2
     provenance: independent
-    setting: "AA entry 'GPT-4o (May '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-4o (May '24)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: o1-preview
     benchmark: aa-progress-index
     value: 226.3
     provenance: independent
-    setting: "AA entry 'o1-preview' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'o1-preview' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: o1
     benchmark: aa-progress-index
     value: 227.9
     provenance: independent
-    setting: "AA entry 'o1' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'o1' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: o3-mini
     benchmark: aa-progress-index
-    value: 220
+    value: 220.0
     provenance: independent
     effort: high
-    setting: "AA entry 'o3-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'o3-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: o3
     benchmark: aa-progress-index
-    value: 257.9
+    value: 257.8
     provenance: independent
-    setting: "AA entry 'o3' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'o3' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: o4-mini
@@ -650,17 +659,17 @@ scores:
     value: 247.6
     provenance: independent
     effort: high
-    setting: "AA entry 'o4-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'o4-mini (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5
     benchmark: aa-progress-index
-    value: 271.2
+    value: 271.1
     provenance: independent
     effort: high
-    setting: "AA entry 'GPT-5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.1
@@ -668,207 +677,207 @@ scores:
     value: 274.9
     provenance: independent
     effort: high
-    setting: "AA entry 'GPT-5.1 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.1 (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.2
     benchmark: aa-progress-index
-    value: 294.5
+    value: 294.4
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'GPT-5.2 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.2 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.3-codex
     benchmark: aa-progress-index
-    value: 300.7
+    value: 300.8
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'GPT-5.3 Codex (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.3 Codex (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.4
     benchmark: aa-progress-index
-    value: 309.1
+    value: 309.2
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'GPT-5.4 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.4 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.5
     benchmark: aa-progress-index
-    value: 320
+    value: 320.0
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'GPT-5.5 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.5 (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.6-luna
     benchmark: aa-progress-index
-    value: 311.2
+    value: 311.1
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-5.6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.6-terra
     benchmark: aa-progress-index
-    value: 323.9
+    value: 323.8
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-5.6 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.6 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-5.6-sol
     benchmark: aa-progress-index
-    value: 331.7
+    value: 331.6
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-5.6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-5.6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6-astra
     benchmark: aa-progress-index
-    value: 351.7
+    value: 351.4
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6-sol
     benchmark: aa-progress-index
-    value: 336.9
+    value: 336.7
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6-luna
     benchmark: aa-progress-index
-    value: 316.3
+    value: 316.5
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6 Luna (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6.1-sol
     benchmark: aa-progress-index
-    value: 350.3
+    value: 349.9
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6.1 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6.1 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6.1-terra
     benchmark: aa-progress-index
-    value: 346.3
+    value: 346.2
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6.1 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6.1 Terra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6.2-astra
     benchmark: aa-progress-index
-    value: 363.4
+    value: 362.6
     provenance: independent
-    effort: xhigh
-    setting: "AA entry 'GPT-6.2 Astra (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    effort: max
+    setting: "AA entry 'GPT-6.2 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6.2-sol
     benchmark: aa-progress-index
-    value: 355.0
+    value: 354.7
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6.2 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6.2 Sol (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gpt-6.3-astra
     benchmark: aa-progress-index
-    value: 368.5
+    value: 368.9
     provenance: independent
     effort: max
-    setting: "AA entry 'GPT-6.3 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GPT-6.3 Astra (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-3.5-sonnet
     benchmark: aa-progress-index
-    value: 160.8
+    value: 160.9
     provenance: independent
-    setting: "AA entry 'Claude 3.5 Sonnet (June '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 3.5 Sonnet (June '24)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-3.5-sonnet-oct
     benchmark: aa-progress-index
-    value: 170.2
+    value: 170.3
     provenance: independent
-    setting: "AA entry 'Claude 3.5 Sonnet (Oct '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 3.5 Sonnet (Oct '24)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-3.7-sonnet
     benchmark: aa-progress-index
-    value: 206.7
+    value: 206.8
     provenance: independent
-    setting: "AA entry 'Claude 3.7 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 3.7 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-sonnet-4
     benchmark: aa-progress-index
     value: 237.6
     provenance: independent
-    setting: "AA entry 'Claude 4 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 4 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4
     benchmark: aa-progress-index
     value: 233.9
     provenance: independent
-    setting: "AA entry 'Claude 4 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 4 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4.1
     benchmark: aa-progress-index
-    value: 242.1
+    value: 242.0
     provenance: independent
-    setting: "AA entry 'Claude 4.1 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 4.1 Opus (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-sonnet-4.5
     benchmark: aa-progress-index
-    value: 261.7
+    value: 261.6
     provenance: independent
-    setting: "AA entry 'Claude 4.5 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude 4.5 Sonnet (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4.5
     benchmark: aa-progress-index
-    value: 283.6
+    value: 283.5
     provenance: independent
-    setting: "AA entry 'Claude Opus 4.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 4.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4.6
@@ -876,8 +885,8 @@ scores:
     value: 295.1
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Opus 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-sonnet-4.6
@@ -885,26 +894,26 @@ scores:
     value: 291.8
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Sonnet 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Sonnet 4.6 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4.7
     benchmark: aa-progress-index
-    value: 311.2
+    value: 311.3
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Opus 4.7 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 4.7 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-4.8
     benchmark: aa-progress-index
-    value: 317.2
+    value: 317.3
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Opus 4.8 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 4.8 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-fable-5
@@ -912,17 +921,17 @@ scores:
     value: 330.1
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Fable 5 (Max, Opus 4.8 Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Fable 5 (Max, Opus 4.8 Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-sonnet-5
     benchmark: aa-progress-index
-    value: 310.5
+    value: 310.6
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Sonnet 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Sonnet 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-5
@@ -930,8 +939,8 @@ scores:
     value: 334.8
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Opus 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 5 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-fable-5.1
@@ -939,76 +948,94 @@ scores:
     value: 343.0
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Fable 5.1 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Fable 5.1 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-opus-5.5
     benchmark: aa-progress-index
-    value: 353.6
+    value: 354.0
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'Claude Opus 5.5 (Xhigh, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Opus 5.5 (Xhigh, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-sonnet-5.5
     benchmark: aa-progress-index
-    value: 350.6
+    value: 350.9
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Sonnet 5.5 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Sonnet 5.5 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: claude-fable-5.2
     benchmark: aa-progress-index
-    value: 366.3
+    value: 367.0
     provenance: independent
     effort: max
-    setting: "AA entry 'Claude Fable 5.2 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Claude Fable 5.2 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-5.6
+    benchmark: aa-progress-index
+    value: 369.9
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Opus 5.6 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-sonnet-5.6
+    benchmark: aa-progress-index
+    value: 359.9
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Claude Sonnet 5.6 (Max, Default Fallback)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-2.5-pro
     benchmark: aa-progress-index
     value: 245.0
     provenance: independent
-    setting: "AA entry 'Gemini 2.5 Pro' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 2.5 Pro' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-2.5-flash
     benchmark: aa-progress-index
     value: 226.3
     provenance: independent
-    setting: "AA entry 'Gemini 2.5 Flash (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 2.5 Flash (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3-pro
     benchmark: aa-progress-index
-    value: 290.0
+    value: 289.9
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 3 Pro Preview (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3 Pro Preview (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3-flash
     benchmark: aa-progress-index
     value: 289.3
     provenance: independent
-    setting: "AA entry 'Gemini 3 Flash Preview (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3 Flash Preview (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.1-pro
     benchmark: aa-progress-index
-    value: 298.7
+    value: 298.9
     provenance: independent
-    setting: "AA entry 'Gemini 3.1 Pro Preview' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.1 Pro Preview' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.5-flash
@@ -1016,16 +1043,16 @@ scores:
     value: 304.4
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 3.5 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.5 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.5-flash-lite
     benchmark: aa-progress-index
     value: 272.9
     provenance: independent
-    setting: "AA entry 'Gemini 3.5 Flash-Lite' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.5 Flash-Lite' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.6-flash
@@ -1033,8 +1060,8 @@ scores:
     value: 304.5
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 3.6 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.6 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.7-flash
@@ -1042,103 +1069,112 @@ scores:
     value: 316.7
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 3.7 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.7 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-3.8-flash
     benchmark: aa-progress-index
-    value: 321.4
+    value: 321.5
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 3.8 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 3.8 Flash (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-4-argon
     benchmark: aa-progress-index
-    value: 344.9
+    value: 344.7
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 4 Argon (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 4 Argon (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-4-carbon
     benchmark: aa-progress-index
-    value: 354.0
+    value: 353.8
     provenance: independent
     effort: high
-    setting: "AA entry 'Gemini 4 Carbon (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 4 Carbon (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-4-hydrogen
     benchmark: aa-progress-index
-    value: 347.1
+    value: 348.5
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'Gemini 4 Hydrogen (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 4 Hydrogen (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: gemini-4-neon
     benchmark: aa-progress-index
-    value: 359.4
+    value: 359.5
     provenance: independent
     effort: xhigh
-    setting: "AA entry 'Gemini 4 Neon (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Gemini 4 Neon (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: gemini-helium
+    benchmark: aa-progress-index
+    value: 353.4
+    provenance: independent
+    effort: xhigh
+    setting: "AA entry 'Gemini Helium (Xhigh)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-3
     benchmark: aa-progress-index
     value: 195.2
     provenance: independent
-    setting: "AA entry 'Grok 3' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 3' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4
     benchmark: aa-progress-index
     value: 261.9
     provenance: independent
-    setting: "AA entry 'Grok 4' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4-fast
     benchmark: aa-progress-index
     value: 248.6
     provenance: independent
-    setting: "AA entry 'Grok 4 Fast (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4 Fast (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4.20
     benchmark: aa-progress-index
     value: 276.1
     provenance: independent
-    setting: "AA entry 'Grok 4.20 0309 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4.20 0309 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4.3
     benchmark: aa-progress-index
-    value: 276.9
+    value: 276.8
     provenance: independent
     effort: medium
-    setting: "AA entry 'Grok 4.3 (Medium)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4.3 (Medium)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4.5
     benchmark: aa-progress-index
-    value: 311.3
+    value: 311.2
     provenance: independent
     effort: high
-    setting: "AA entry 'Grok 4.5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4.5 (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4.6
@@ -1146,33 +1182,33 @@ scores:
     value: 320.6
     provenance: independent
     effort: high
-    setting: "AA entry 'Grok 4.6 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4.6 (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: grok-4.7
     benchmark: aa-progress-index
-    value: 320.5
+    value: 321.5
     provenance: independent
     effort: high
-    setting: "AA entry 'Grok 4.7 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Grok 4.7 (High)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v3
     benchmark: aa-progress-index
-    value: 177.9
+    value: 178.0
     provenance: independent
-    setting: "AA entry 'DeepSeek V3 (Dec '24)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek V3 (Dec '24)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-r1
     benchmark: aa-progress-index
     value: 209.0
     provenance: independent
-    setting: "AA entry 'DeepSeek R1 (Jan '25)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek R1 (Jan '25)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v4-pro
@@ -1180,8 +1216,8 @@ scores:
     value: 291.6
     provenance: independent
     effort: max
-    setting: "AA entry 'DeepSeek V4 Pro 0424 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek V4 Pro 0424 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v4-pro
@@ -1189,133 +1225,395 @@ scores:
     value: 309.1
     provenance: independent
     effort: max
-    setting: "AA entry 'DeepSeek V4 Pro 0813 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek V4 Pro 0813 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v4.1-flash
     benchmark: aa-progress-index
-    value: 318.0
+    value: 318.1
     provenance: independent
     effort: max
-    setting: "AA entry 'DeepSeek V4.1 Flash (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek V4.1 Flash (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v4.1-flash
     benchmark: aa-progress-index
-    value: 321.1
+    value: 321.5
     provenance: independent
     effort: max
-    setting: "AA entry 'DeepSeek V4.1 Flash 1017 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'DeepSeek V4.1 Flash 1017 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: deepseek-v4.1-flash
     benchmark: aa-progress-index
-    value: 330.2
+    value: 335.6
     provenance: independent
-    effort: high
-    setting: "checkpoint: 1214; AA entry 'DeepSeek V4.1 Flash 1214 (High)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    effort: max
+    setting: "checkpoint: 1214; AA entry 'DeepSeek V4.1 Flash 1214 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: qwen3
     benchmark: aa-progress-index
     value: 209.4
     provenance: independent
-    setting: "AA entry 'Qwen3 235B A22B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Qwen3 235B A22B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: qwen3.5
     benchmark: aa-progress-index
     value: 271.5
     provenance: independent
-    setting: "AA entry 'Qwen3.5 397B A17B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Qwen3.5 397B A17B (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: qwen3.8-max
     benchmark: aa-progress-index
-    value: 319.1
+    value: 319.0
     provenance: independent
-    setting: "AA entry 'Qwen3.8 Max' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Qwen3.8 Max' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: qwen3.8-max
     benchmark: aa-progress-index
     value: 321.9
     provenance: independent
-    setting: "AA entry 'Qwen3.8 Max (0902)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Qwen3.8 Max (0902)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: qwen4-max
     benchmark: aa-progress-index
-    value: 334.2
+    value: 332.9
     provenance: independent
-    setting: "AA entry 'Qwen4 Max' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Qwen4 Max' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: kimi-k2
     benchmark: aa-progress-index
     value: 212.0
     provenance: independent
-    setting: "AA entry 'Kimi K2' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Kimi K2' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: kimi-k2.5
     benchmark: aa-progress-index
     value: 269.7
     provenance: independent
-    setting: "AA entry 'Kimi K2.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Kimi K2.5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: kimi-k3
     benchmark: aa-progress-index
-    value: 319.9
+    value: 319.8
     provenance: independent
     effort: max
-    setting: "AA entry 'Kimi K3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'Kimi K3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: kimi-k3.1-pro
     benchmark: aa-progress-index
-    value: 337.2
+    value: 336.1
     provenance: independent
-    setting: "AA entry 'Kimi K3.1 Pro' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    effort: max
+    setting: "AA entry 'Kimi K3.1 Pro (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Progress Index v1"
+    url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: kimi-k3.2-flash
+    benchmark: aa-progress-index
+    value: 336.0
+    provenance: independent
+    effort: max
+    setting: "AA entry 'Kimi K3.2 Flash (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: glm-5
     benchmark: aa-progress-index
     value: 280.0
     provenance: independent
-    setting: "AA entry 'GLM-5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GLM-5 (Reasoning)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: glm-5.3
     benchmark: aa-progress-index
-    value: 319.8
+    value: 320.0
     provenance: independent
     effort: max
-    setting: "AA entry 'GLM-5.3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GLM-5.3 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
   - model: glm-5.4
     benchmark: aa-progress-index
-    value: 329.1
+    value: 328.9
     provenance: independent
     effort: max
-    setting: "AA entry 'GLM-5.4 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-18"
-    date: 2026-12-18
+    setting: "AA entry 'GLM-5.4 (Max)' (its highest-scoring effort); live IRT fit read 2026-12-31"
+    date: 2026-12-31
     source: "Artificial Analysis Progress Index v1"
     url: https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index
+  - model: claude-opus-5.6
+    benchmark: frontiercode-2
+    value: 57.6
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Opus 5.6', its best effort level; run by Cognition in Claude Code; pass rate 62.3%"
+    date: 2026-12-21
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-sonnet-5.6
+    benchmark: frontiercode-2
+    value: 52.1
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Sonnet 5.6', its best effort level; run by Cognition in Claude Code; pass rate 56.5%"
+    date: 2026-12-21
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-fable-5.2
+    benchmark: frontiercode-2
+    value: 50.2
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Fable 5.2', its best effort level; run by Cognition in Claude Code; pass rate 54.7%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-opus-5.5
+    benchmark: frontiercode-2
+    value: 47.3
+    provenance: independent
+    effort: max
+    setting: "row 'Opus 5.5', its best effort level; run by Cognition in Claude Code; pass rate 51.8%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gemini-4-neon
+    benchmark: frontiercode-2
+    value: 46.2
+    provenance: independent
+    effort: high
+    setting: "row 'Gemini 4 Neon', its best effort level; run by Cognition in Antigravity CLI; pass rate 50.8%"
+    date: 2026-11-18
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6.2-astra
+    benchmark: frontiercode-2
+    value: 44.2
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6.2 Astra', its best effort level; run by Cognition in Codex; pass rate 48.2%"
+    date: 2026-11-17
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6.3-astra
+    benchmark: frontiercode-2
+    value: 44.1
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6.3 Astra', its best effort level; run by Cognition in Codex; pass rate 48.4%"
+    date: 2026-12-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6-astra
+    benchmark: frontiercode-2
+    value: 44.0
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6 Astra', its best effort level; run by Cognition in Codex; pass rate 47.6%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6.2-sol
+    benchmark: frontiercode-2
+    value: 43.8
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6.2 Sol', its best effort level; run by Cognition in Codex; pass rate 48.2%"
+    date: 2026-11-17
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gemini-4-carbon
+    benchmark: frontiercode-2
+    value: 42.6
+    provenance: independent
+    effort: high
+    setting: "row 'Gemini 4 Carbon', its best effort level; run by Cognition in Antigravity CLI; pass rate 46.9%"
+    date: 2026-11-12
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-sonnet-5.5
+    benchmark: frontiercode-2
+    value: 42.2
+    provenance: independent
+    effort: max
+    setting: "row 'Sonnet 5.5', its best effort level; run by Cognition in Claude Code; pass rate 46.4%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6.1-sol
+    benchmark: frontiercode-2
+    value: 39.6
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6.1 Sol', its best effort level; run by Cognition in Codex; pass rate 43.0%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gemini-4-hydrogen
+    benchmark: frontiercode-2
+    value: 38.9
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Gemini 4 Hydrogen', its best effort level; run by Cognition in Antigravity CLI; pass rate 43.2%"
+    date: 2026-11-12
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gemini-helium
+    benchmark: frontiercode-2
+    value: 37.0
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Gemini Helium', its best effort level; run by Cognition in Antigravity CLI; pass rate 40.9%"
+    date: 2026-12-18
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6-sol
+    benchmark: frontiercode-2
+    value: 34.9
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6 Sol', its best effort level; run by Cognition in Codex; pass rate 38.3%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-fable-5.1
+    benchmark: frontiercode-2
+    value: 34.0
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Fable 5.1', its best effort level; run by Cognition in Claude Code; pass rate 37.6%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: deepseek-v4.1-flash
+    benchmark: frontiercode-2
+    value: 30.0
+    provenance: independent
+    effort: max
+    setting: "checkpoint: 1214; row 'DeepSeek V4.1 Flash 1214', its best effort level; run by Cognition in Devin CLI; pass rate 33.7%"
+    date: 2026-12-19
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: grok-4.7
+    benchmark: frontiercode-2
+    value: 28.9
+    provenance: independent
+    effort: xhigh
+    setting: "row 'Grok 4.7', its best effort level; run by Cognition in Grok Build; pass rate 32.3%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-5.6-sol
+    benchmark: frontiercode-2
+    value: 28.9
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-5.6 Sol', its best effort level; run by Cognition in Codex; pass rate 32.3%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-opus-5
+    benchmark: frontiercode-2
+    value: 28.1
+    provenance: independent
+    effort: high
+    setting: "row 'Opus 5', its best effort level; run by Cognition in Claude Code; pass rate 31.4%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gemini-4-argon
+    benchmark: frontiercode-2
+    value: 27.6
+    provenance: independent
+    effort: high
+    setting: "row 'Gemini 4 Argon', its best effort level; run by Cognition in Devin CLI; pass rate 30.6%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-5.5
+    benchmark: frontiercode-2
+    value: 23.6
+    provenance: independent
+    effort: xhigh
+    setting: "row 'GPT-5.5', its best effort level; run by Cognition in Codex; pass rate 26.4%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: gpt-6-luna
+    benchmark: frontiercode-2
+    value: 22.7
+    provenance: independent
+    effort: max
+    setting: "row 'GPT-6 Luna', its best effort level; run by Cognition in Codex; pass rate 25.1%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: deepseek-v4.1-flash
+    benchmark: frontiercode-2
+    value: 20.2
+    provenance: independent
+    effort: max
+    setting: "checkpoint: 1017; row 'DeepSeek V4.1 Flash 1017', its best effort level; run by Cognition in Devin CLI; pass rate 23.0%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: glm-5.3
+    benchmark: frontiercode-2
+    value: 20.2
+    provenance: independent
+    effort: max
+    setting: "row 'GLM 5.3', its best effort level; run by Cognition in Devin CLI; pass rate 22.7%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: kimi-k3.1-pro
+    benchmark: frontiercode-2
+    value: 19.9
+    provenance: independent
+    effort: max
+    setting: "row 'Kimi K3.1 Pro', its best effort level; run by Cognition in Devin CLI; pass rate 22.0%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: kimi-k3
+    benchmark: frontiercode-2
+    value: 18.9
+    provenance: independent
+    effort: high
+    setting: "row 'Kimi K3', its best effort level; run by Cognition in Devin CLI; pass rate 21.1%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode
+  - model: claude-opus-4.8
+    benchmark: frontiercode-2
+    value: 15.3
+    provenance: independent
+    effort: max
+    setting: "row 'Opus 4.8', its best effort level; run by Cognition in Claude Code; pass rate 17.1%"
+    date: 2026-11-11
+    source: "Cognition FrontierCode 2.0 leaderboard"
+    url: https://cognition.com/frontiercode

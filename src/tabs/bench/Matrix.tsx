@@ -1,6 +1,8 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Model, ScalingVector } from '../../../shared/types.ts';
+import { Aka } from '../../components/ne/Aka.tsx';
 import { LabMark } from '../../components/ne/LabMark.tsx';
+import { akaTitle } from '../../lib/aka.ts';
 import { dayMonthYear, fmtBench, monthYear } from '../../lib/format.ts';
 import type { ScoreIndex } from '../../lib/scores.ts';
 import { openModel } from '../../lib/ui-state.ts';
@@ -318,14 +320,17 @@ const MatrixRow = memo(function MatrixRow({
         <button
           type="button"
           onClick={() => openModel(m.id)}
-          title={`${m.name}\n${meta}${vec ? `\nScaling vector: ${vec.name}` : ''}`}
+          title={`${m.name}\n${m.aka?.length ? `${akaTitle(m.aka)}\n` : ''}${meta}${vec ? `\nScaling vector: ${vec.name}` : ''}`}
           className={`flex w-full items-center gap-2 pr-3 text-left ${inset} ${density === 'compact' ? 'py-1' : 'py-1.5 pointer-coarse:min-h-11'}`}
         >
           <LabMark group={m.labGroup} className="text-[13px]" />
           {/* Phones: the slim name column wraps the name onto two lines (comfortable rows) instead
               of cutting it off ("GPT-6.3 Ast…"); the date line goes (the year rows carry the year). */}
           <span className="min-w-0 flex-1">
-            <span className={`block text-[14px] ${narrow && density === 'comfortable' ? 'line-clamp-2 leading-[18px] [overflow-wrap:anywhere]' : 'truncate leading-5'} ${m.tier === 'variant' ? 'text-ink-2' : 'font-medium text-ink'}`}>{m.name}</span>
+            <span className={`block text-[14px] ${narrow && density === 'comfortable' ? 'line-clamp-2 leading-[18px] [overflow-wrap:anywhere]' : 'truncate leading-5'} ${m.tier === 'variant' ? 'text-ink-2' : 'font-medium text-ink'}`}>
+              {m.name}
+              <Aka list={m.aka} className="ml-1.5" />
+            </span>
             {density === 'comfortable' && !narrow && <span className="block truncate text-[12px] leading-4 text-ink-3">{meta}</span>}
           </span>
         </button>
@@ -379,7 +384,10 @@ function CellTooltip({ cols, cells, idx, models }: { cols: Column[]; cells: Map<
         {col.sub ? ` · ${col.sub}` : ''}
       </div>
       <div className="mt-0.5 flex items-baseline justify-between gap-3">
-        <span className="font-semibold text-ink">{model.name}</span>
+        <span className="font-semibold text-ink">
+          {model.name}
+          <Aka list={model.aka} className="ml-1.5" />
+        </span>
         <span className="t-body font-semibold text-ink tnum">{fmtBench(cell.value, col.bench)}</span>
       </div>
       {cell.sota && <div className="text-ink-2">★ New state of the art at release</div>}

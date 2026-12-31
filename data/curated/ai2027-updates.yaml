@@ -45,6 +45,14 @@
 # post gives P(SAR by Apr 2027) of 20% on Eli's views and 37% on Daniel's. Kokotajlo commented on LessWrong
 # (2026-12-06) that his timelines "have shortened again", without a new date. No new FutureSearch or
 # Jurkovic medians.
+# Checked 2026-12-31 (blog.aifutures.org archive, aifuturesmodel.com, LessWrong posts and comments by the authors;
+# X not searchable): still no new AC/SAR/TED-AI/ASI median after Nov 10, so no entry was added. The one new AI
+# Futures post, Kokotajlo's "Brake before reaching the cliff" (Dec 23), gives no median: "We at AI Futures think
+# it'll probably happen in 2027, though it could easily be 2028 or 2029 too", where "it" is AIs doing the whole AI
+# R&D process. It cites METR's Dec 22 Anthropic assessments; no author has posted a forecast reaction to GPT-Ada,
+# Claude Opus 5.6 or Model 8. Lifland asked for feedback on a policy explorer (Dec 30, aipolicyexplorer.com), which
+# shows model runs, not medians. Jurkovic (LessWrong comment, Dec 26) gave pacing odds, not dates: 70% that voluntary
+# pacing delays ASI by more than 6 months, ~50% for California-mandated pacing in 2027. No new FutureSearch medians.
 
 # ───────────── Daniel Kokotajlo ─────────────
 - forecaster: Daniel Kokotajlo

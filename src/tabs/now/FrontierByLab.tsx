@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import type { LabGroup, OverviewData } from '../../../shared/types.ts';
 import { EChart } from '../../charts/EChart.tsx';
-import { ChartFrame, DataTableNE, EmptyState, LabMark, sourcesHref, type ColumnNE } from '../../components/ne/index.ts';
+import { Aka, ChartFrame, DataTableNE, EmptyState, LabMark, sourcesHref, type ColumnNE } from '../../components/ne/index.ts';
 import { dayMonthYear, fixed1 } from '../../lib/format.ts';
 import { leadChanges, leadWindow } from '../../lib/frontierStats.ts';
 import { LAB_GROUPS, LAB_META, LAB_PATH } from '../../lib/labs.ts';
@@ -192,7 +192,10 @@ function Leaders({ o }: { o: OverviewData }) {
         <span className="flex items-center gap-2.5">
           <LabMark group={r.labGroup} />
           <span className="flex min-w-0 flex-col">
-            <span>{r.name}</span>
+            <span>
+              {r.name}
+              <Aka list={r.aka} className="ml-1.5" />
+            </span>
             <span className="text-[12px] font-normal leading-4 text-ink-3">
               {LAB_META[r.labGroup].label}
               {r.open ? ' · open weights' : ''}

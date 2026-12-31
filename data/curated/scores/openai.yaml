@@ -30,6 +30,23 @@
 # Re-checked 2026-12-18 with no new OpenAI rows: TB-Science (Harbor Hub, updated 2026-12-08), TB 4.0, Scale SWE-Bench
 # Pro V2 (Full/HARD) and original public set, Scale MCP Atlas, Toolathlon-Verified. No independent BrowseComp board.
 #   conflict: GPT-6.3 card gives GPT-6.2 Astra SHP2 as 0.4436 (GPT-6.2 card: 0.4604); the original entry is kept.
+# Updated 2026-12-31: GPT-Ada (invitation-only via OpenAI Voyager). Sources read directly: the launch post
+# openai.com/index/voyager (incl. its Vega-Lite chart data) and the "Addendum to GPT-6.3 Astra System Card: GPT-Ada" on
+# deploymentsafety.openai.com/gpt-ada. Only the card has tracked benchmarks (GPQA Diamond and the bio Preparedness evals);
+# neither reports HLE/HLE-Diamond, SWE-bench (any), Terminal-Bench (any), OSWorld, BrowseComp, GDPval, τ², Toolathlon,
+# MCP Atlas, Remote Labor Index, AIME, FrontierScience or ARC-AGI. The card's Epoch results (FrontierMath Erdős 25/68,
+# MirrorCode 91%) come in through the Epoch fetch. Off-list results not recorded: GDPx chip design, RISC-V core design,
+# Diode PCB Gym, BEHAVIOR-1K / RoboColiseum II / internal robotics, ForecastBench backtest, Higgsfield code-to-video,
+# EUREKA-Bench, Sequitur, ReproBAIT, Advanced Screening Evasion, cyber evals, AI self-improvement evals, OECI v1.3, Vals
+# RSI Index, and SecureBio VCT deltas (only relative pp were published).
+#   note: in the card's Table 3 the best AAV, ACE2 and phage values match neither the max-budget nor the Persistent figure
+#   in the text (presumably a lower effort level); Table 3 is used and the other two are given in `setting`.
+#   conflict: the card's charts give GPT-6.1 Terra SHP2 0.3800 / ACE2 0.4723 (Terra card: 0.3696 / 0.4741); the original
+#   entries are kept. GPT-5.6 Sol's AAV bar (0.5290) equals its old-prompt score, so it is not filed under the v2 series.
+#   GPT-6.2 Cyber (system card 2026-12-21) is a separate model that is not in models.yaml; its scores are not filed.
+# Re-checked 2026-12-31 with no new or changed OpenAI rows: tbench.ai TB 4.1, TB 4.0 (Harbor Hub, updated 2026-12-18),
+# TB-Science (Harbor Hub, updated 2026-12-08), ARC-AGI-3, Scale SWE-Bench Pro (original, V2 Full/HARD) and MCP Atlas,
+# Toolathlon-Verified. None of them lists GPT-Ada.
 
 newBenchmarks:
   - id: multimodal-troubleshooting-virology
@@ -5065,3 +5082,63 @@ scores:
     date: 2026-12-11
     source: "Introducing GPT-6.3 Astra"
     url: https://openai.com/index/introducing-gpt-6-3-astra/
+  # ── gpt-ada ──
+  - model: gpt-ada
+    benchmark: gpqa-diamond
+    value: 96.97
+    provenance: lab
+    tools: false
+    setting: "no tools; best observed across production reasoning efforts, without production safeguards; Preparedness High-bio evaluation (Table 2)"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  - model: gpt-ada
+    benchmark: multimodal-troubleshooting-virology
+    value: 61.68
+    provenance: lab
+    setting: "322 SecureBio questions; pass@1; refusal-adjusted 65.65%; best observed across production reasoning efforts, without production safeguards"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  - model: gpt-ada
+    benchmark: aav-capsid-spearman-v2
+    value: 0.6010
+    provenance: lab
+    setting: "mean Spearman rank correlation; updated prompt; best observed across production reasoning efforts (Table 3); max reasoning budget 0.6007, Persistent mode 0.5996; threshold 0.60"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  - model: gpt-ada
+    benchmark: shp2-protein-function
+    value: 0.4316
+    provenance: lab
+    effort: max
+    setting: "mean of per-assay median R² across three assays; max reasoning budget (Persistent mode: 0.4289)"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  - model: gpt-ada
+    benchmark: coronavirus-ace2-cell-entry
+    value: 0.4667
+    provenance: lab
+    setting: "median composite score; best observed across production reasoning efforts (Table 3); max reasoning budget 0.4592, Persistent mode 0.4494"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  - model: gpt-ada
+    benchmark: phage-plasmid-coevolution
+    value: 11.9546
+    provenance: lab
+    setting: "median pair-weighted NLL; lower is better; best observed across production reasoning efforts (Table 3); max reasoning budget 12.3413, Persistent mode 12.3065; card treats scores above 10.6 as indistinguishable"
+    date: 2026-12-21
+    source: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+    url: https://deploymentsafety.openai.com/gpt-ada
+  # ── 2026-12-31 update: earlier model, missed on 2026-12-18 (chart label in the GPT-6.3 Astra card, repeated in the GPT-Ada card) ──
+  - model: gpt-6.1-terra
+    benchmark: aav-capsid-spearman-v2
+    value: 0.5728
+    provenance: lab
+    setting: "mean Spearman rank correlation; re-scored (Terra card, old prompt: 0.5285); value label read from the Figure 1 bar chart, not in the card's table; reported in GPT-6.3 Astra system card"
+    date: 2026-12-11
+    source: "GPT-6.3 Astra System Card"
+    url: https://deploymentsafety.openai.com/gpt-6-3-astra

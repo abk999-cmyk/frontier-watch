@@ -8,6 +8,11 @@
 # GLM-5.4 Epoch ids added; Grok 4.8, DeepSeek V4.1 Flash 1214 and Gemini 4 Argon's deprecation re-checked. Considered and left
 # out: Gemini 4 Krypton/Cobalt (test-code leaks, not announced), Gemini Titanium (cyber-only), Qwen4-35B-A3B (small), and
 # non-scope labs (Amazon Ergo, Mistral 5 Flash/Nano Preview, Meta Muse Ember 1.1, Tencent Hy4, Thinking Machines, ByteDance).
+# Updated 2026-12-31: releases from 2026-12-18 to 2026-12-31 added (GPT-Ada, Claude Opus 5.6 and Sonnet 5.6, Kimi K3.2 Flash);
+# GLM-5.4 weights now public; Gemini Helium and DeepSeek V4.1 Flash 1214 Epoch names added; Anthropic Model 7, Grok 4.8/Grok 5 and
+# Gemini 4 Krypton/Cobalt re-checked. Considered and left out: Anthropic's internal Model 8 (see anthropic-model-7), the Grok 5
+# closed beta (see grok-4.7), GPT-6.2 Cyber and Gemini Helium Cyber Permissive (cyber-only), and non-scope labs (Meta Muse
+# Glimmer 1.5, Mistral 5 Flash/Nano, Tencent Hy4.1 Flash, INTELLECT-4).
 
 # ── OpenAI ──────────────────────────────────────────────
 - id: gpt-4
@@ -101,7 +106,7 @@
   pretrain: true
   pretrainNote: "OpenAI's largest pretrain to date (\"a step forward in scaling up pre-training\"); billed as its last non-chain-of-thought model"
   scalingVector: pretraining-limits
-  trainingFlop: 3.8e+26
+  trainingFlop: 2.5e+26
   openWeights: false
   epochIds: ["gpt-4.5-preview-2025-02-27"]
   eciNames: ["GPT-4.5"]
@@ -362,7 +367,7 @@
   status: released
   pretrain: true
   pretrainNote: "New base: OpenAI's first pretraining run on >100,000 GPUs at the Stargate site in Abilene, Texas (Aidan Clark to Fortune)"
-  trainingFlop: 1.0e+27
+  trainingFlop: 9.4e+26
   openWeights: false
   # Announced 2026-09-03 with a rollout to a limited set of organizations; public (ChatGPT Pro/Business) from 2026-09-04.
   # Epoch encodes GPT-6 Astra Pro as an effort (gpt-6-astra_promax), which strips to this base.
@@ -484,13 +489,34 @@
   openWeights: false
   # Released 2026-12-11 in ChatGPT and Codex (Plus, Pro, Business, Edu, Enterprise) and the API, with a new persistent mode
   # (hours- to day-long runs) in Codex and the Responses API. API prices unchanged from GPT-6.2 Astra; Epoch has no compute estimate.
-  # No GPT-6.3 Sol, Terra or Pro: none on OpenAI's model list or system-card hub as of 2026-12-18, and Epoch lists no promax setting.
+  # No GPT-6.3 Sol, Terra or Pro: none on OpenAI's model list or system-card hub as of 2026-12-31, and Epoch lists no promax setting.
   epochIds: ["gpt-6.3-astra"]
   eciNames: ["GPT-6.3 Astra"]
   sources:
     - https://openai.com/index/introducing-gpt-6-3-astra/
     - https://deploymentsafety.openai.com/gpt-6-3-astra
     - https://developers.openai.com/api/docs/models/gpt-6.3-astra
+
+- id: gpt-ada
+  name: GPT-Ada
+  lab: openai
+  released: 2026-12-21
+  tier: flagship
+  status: restricted
+  pretrain: null
+  pretrainNote: "Undisclosed: OpenAI's system card (an addendum to GPT-6.3 Astra's) names no base model; Microsoft, which hosts the preview, calls it \"a bigger model\" without saying bigger than what"
+  openWeights: false
+  # Restricted: an invitation-only preview since 2026-12-21 "for a select group of trusted enterprises" (system card), the first
+  # model in OpenAI's Voyager program; used in Codex, the API and partner platforms (private preview in Microsoft Foundry).
+  # Partners quoted at launch: AMD, Shopify, Higgsfield, Epic Games, Diode Computers. No price or general-release date published.
+  # It existed internally by 2026-11-22: the system card dates an initial cyber red-teaming campaign on it to November 22-24.
+  # Epoch lists its knowledge cutoff, parameters and training compute as unknown.
+  epochIds: ["gpt-ada"]
+  eciNames: ["GPT-Ada"]
+  sources:
+    - https://openai.com/index/voyager/
+    - https://deploymentsafety.openai.com/gpt-ada
+    - https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/
 
 # ── Anthropic ───────────────────────────────────────────
 - id: claude-3.5-sonnet
@@ -874,11 +900,56 @@
   # after "several weeks" of staged internal deployment (Alan Thompson's log infers internal use by 2026-11-19; unverified).
   # Anthropic: the first model to cross its RSP "Automated R&D in key domains" threshold on its own, and "substantially more
   # capable than Claude Fable 5.2". Internal Models 5 and 6 are not added (never individually assessed). No Epoch entry.
+  # Re-checked 2026-12-31: still internal, not shipped under a public name. The Opus 5.6 system card (2026-12-21) calls Model 7
+  # "an internal model more capable than either Opus 5.6 or Sonnet 5.6", and says "Model 6" was an early version of Opus 5.6.
+  # Model 8 (training finished 2026-12-03, disclosed 2026-12-21; internal only) is not added: like Models 5 and 6 it was not
+  # individually assessed in a risk update, no scores for it were found, and in "most early evaluations, it was no more capable
+  # overall than Model 7". It was slightly better at ML research and substantially better at writing kernels, and Anthropic says
+  # later tests gave more evidence that it advances the frontier in some areas of AI research
+  # (https://www.anthropic.com/news/piloting-a-speed-limit).
   epochIds: []
   sources:
     - https://www.anthropic.com/news/risk-report-updates
     - https://www.anthropic.com/dec-2026-aird-risk-update
     - https://www.anthropic.com/dec-2026-alignment-risk-update
+
+- id: claude-opus-5.6
+  name: Claude Opus 5.6
+  lab: anthropic
+  released: 2026-12-21
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "System card: an upgrade to Opus 5.5; its pretraining data was filtered against misalignment and the cutoff moved to October 2026 (Opus 5.5: June 2026), but a new base is not stated; undisclosed"
+  openWeights: false
+  # An early version was the internal "Model 6" of Anthropic's December 2026 risk updates; the internal Model 7 is more capable.
+  # Not Anthropic's next frontier pretraining run, which was delayed to January 2027 (smaller pretraining runs were not paused).
+  # General release was held back until its biology safeguards improved: it is the first released Claude model that Anthropic
+  # judges to have crossed its CB-2 threshold.
+  epochIds: ["claude-opus-5-6"]
+  eciNames: ["Claude Opus 5.6"]
+  sources:
+    - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    - https://platform.claude.com/docs/en/models/opus-5-6/overview
+
+- id: claude-sonnet-5.6
+  name: Claude Sonnet 5.6
+  lab: anthropic
+  released: 2026-12-21
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "System card: an upgrade to Sonnet 5.5; its pretraining data was filtered against misalignment and the cutoff moved to October 2026 (Sonnet 5.5: June 2026), but a new base is not stated; undisclosed"
+  openWeights: false
+  # Shares a system card with Opus 5.6; whether the two share a base is undisclosed. Not mentioned in Anthropic's December 2026
+  # risk updates, so it has no "Model N" name.
+  epochIds: ["claude-sonnet-5-6"]
+  eciNames: ["Claude Sonnet 5.6"]
+  sources:
+    - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+    - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    - https://platform.claude.com/docs/en/models/sonnet-5-6/overview
 
 # ── Google ──────────────────────────────────────────────
 - id: gemini-2.5-pro
@@ -1150,11 +1221,13 @@
   pretrainNote: "Model card: \"Gemini Helium is adapted from Gemini 4 Hydrogen\" (fast tier, succeeding Hydrogen; March 2026 cutoff)"
   openWeights: false
   # GA 2026-12-18 as gemini-helium in the Gemini API, AI Studio, Antigravity, Gemini for business, the Gemini app and AI Mode;
-  # Google's name drops the "4". No Epoch entry yet.
+  # Google's name drops the "4".
   # Not added: Gemini Titanium (2026-12-16), a cyber-defense model for Fairwind Beacon partners only (domain-specialized, like
   # GPT-6 Cyber); and Gemini 4 Krypton/Cobalt ("Gemini 4 Next"), Pro-tier names seen in Google test code on 2026-12-05 but never
-  # announced by Google (Alan Thompson's AGI countdown cites them).
-  epochIds: []
+  # announced by Google (Alan Thompson's AGI countdown cites them). Re-checked 2026-12-31: the Gemini API changelog lists no new
+  # Gemini model after Helium.
+  epochIds: ["gemini-helium"]
+  eciNames: ["Gemini Helium"]
   sources:
     - https://deepmind.google/models/model-cards/gemini-helium/
     - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
@@ -1224,7 +1297,7 @@
   status: released
   pretrain: true
   pretrainNote: "New pretrain on Colossus with ~10x Grok 2's compute (xAI: \"we scaled next-token prediction pretraining to unprecedented levels\")"
-  trainingFlop: 3.5e+26
+  trainingFlop: 2.3e+26
   params: "~3T (per Musk: Grok 3 and 4 are based on a 3T model)"
   openWeights: false
   epochIds: ["grok-3-beta", "grok-3"]
@@ -1243,7 +1316,7 @@
   pretrain: false
   pretrainNote: "Grok 3 base + RL \"at pretraining scale\" on Colossus (Musk: Grok 3 and 4 share a 3T base)"
   scalingVector: rl-at-pretraining-scale
-  trainingFlop: 5.0e+26
+  trainingFlop: 3.0e+26
   params: "~3T (per Musk)"
   openWeights: false
   epochIds: ["grok-4-0709"]
@@ -1382,6 +1455,11 @@
   # beta variants and "another week or two of polish before general release" (Musk, 2026-11-17); the xAI API still lists grok-4.7.
   # Re-checked 2026-12-18: still no general release. The API models page lists grok-4.7 as latest and the API release notes
   # (latest entry 2026-12-14) add no new model. No Grok 5 announcement found.
+  # Re-checked 2026-12-31: still no general release, and the API docs still list grok-4.7 as latest. Musk said Grok 4.8 would be a
+  # 1.8T looped model (2026-12-24), in beta only "within SpaceX, Tesla and trusted partners" (12-28). On 12-30 he wrote that it
+  # "makes sense to call" the new Grok model Grok 5, with a beta open to "a select number of users" and no release date. Whether
+  # Grok 5 is Grok 4.8 renamed is press inference. Not added until xAI releases it
+  # (https://teslanorth.com/2026/12/30/grok-5-beta-select-users-musk/).
   epochIds: ["grok-4.7"]
   eciNames: ["Grok 4.7"]
   sources:
@@ -1416,7 +1494,7 @@
   pretrain: false
   pretrainNote: "README: \"R1-Zero & R1 are trained based on DeepSeek-V3-Base\" (large-scale RL post-training)"
   scalingVector: open-rl-verifiable-rewards
-  trainingFlop: 3.5e+24
+  trainingFlop: 3.3e+24
   params: "671B total / 37B active (official)"
   openWeights: true
   # The R1-0528 snapshot is mapped; distills, deepseek-r1-0528-qwen3-8b and the deepseek-reasoner alias (V3.2) are not.
@@ -1459,10 +1537,10 @@
   openWeights: true
   # Released 2026-09-10 (DeepSeek's date; MIT weights on Hugging Face). Epoch dates it 2026-09-09. It became DeepSeek's flagship
   # when V4-Pro traffic was routed to it; the 1017 upgrade (2026-10-17, own weights repo) is mapped here.
-  # The 1214 upgrade (DeepSeek-V4.1-Flash-1214, 2026-12-14, own weights repo; agentic and computer-use gains) is the same model;
-  # Epoch has no entry for it yet, so no id is mapped. No V4.2 or V5 as of 2026-12-18.
-  epochIds: ["deepseek-v4.1-flash", "deepseek-v4.1-flash-1017"]
-  eciNames: ["DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017"]
+  # The 1214 upgrade (DeepSeek-V4.1-Flash-1214, 2026-12-14, own weights repo; agentic and computer-use gains) is the same model
+  # and is mapped here too. No V4.2 or V5 as of 2026-12-31.
+  epochIds: ["deepseek-v4.1-flash", "deepseek-v4.1-flash-1017", "deepseek-v4.1-flash-1214"]
+  eciNames: ["DeepSeek V4.1 Flash", "DeepSeek V4.1 Flash 1017", "DeepSeek V4.1 Flash 1214"]
   sources:
     - https://api-docs.deepseek.com/news/news260910
     - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
@@ -1537,7 +1615,7 @@
   openWeights: false
   # First public 2026-11-11 as Qwen4-Max-Preview, sold only through Alibaba Cloud's Token Plan subscription. GA with a
   # pay-as-you-go API as qwen4-max on 2026-11-16 (Epoch's date); the preview was retired 2026-11-25 and now routes to qwen4-max.
-  # Max stays closed; Alibaba says smaller open-weight Qwen4 models come "soon" (none on Hugging Face as of 2026-11-29).
+  # Max stays closed. The only open-weight Qwen4 model as of 2026-12-31 is the small Qwen4-35B-A3B (2026-12-04, not added).
   epochIds: ["qwen4-max"]
   eciNames: ["Qwen4-Max"]
   sources:
@@ -1595,7 +1673,7 @@
   params: "2.8T total / 104B active (official)"
   openWeights: true
   # Available on Kimi.ai and the API 2026-07-16 (registry previously said 07-15); weights released 2026-07-27.
-  epochIds: ["kimi-k3"]
+  epochIds: ["kimi-k3", "kimi-k3-together"]
   eciNames: ["Kimi K3"]
   sources:
     - https://www.kimi.com/blog/kimi-k3
@@ -1619,6 +1697,25 @@
   sources:
     - https://www.kimi.ai/blog/kimi-k3-1-pro
     - https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+
+- id: kimi-k3.2-flash
+  name: Kimi K3.2 Flash
+  lab: moonshot
+  released: 2026-12-22
+  tier: flagship
+  status: released
+  pretrain: null
+  pretrainNote: "Undisclosed: Moonshot calls it its \"first attempt to build a smaller model\" and gives no size, architecture or base"
+  openWeights: false
+  # Moonshot's first Flash model, not its flagship: it says K3.1 Pro "is still stronger on more demanding tasks". There is no
+  # Kimi K3.2 or K3.2 Pro, so it has no parent to be a variant of and is listed like the Gemini Flash models.
+  # Launched 2026-12-22 in the Kimi apps, with API access following later in December (OpenRouter lists it from 2026-12-25).
+  # openWeights: weights promised "in the coming weeks"; no Hugging Face repo as of 2026-12-31. Epoch has no ECI score for it yet.
+  epochIds: ["kimi-k3.2-flash"]
+  sources:
+    - https://www.kimi.ai/blog/kimi-k3-2-flash
+    - https://platform.kimi.ai/docs/models
+    - https://platform.kimi.ai/docs/platform-changelog
 
 - id: glm-5
   name: GLM-5
@@ -1667,14 +1764,15 @@
   pretrain: false
   pretrainNote: "Z.ai: \"we adapted an already pre-trained base model into a Loop Transformer through continued training\" (28 GLM-5 base layers run twice)"
   scalingVector: recurrent-depth
-  params: "~750B, with 28 layers looped twice (official)"
-  openWeights: false
-  # Released 2026-11-23 to GLM Coding Plan subscribers (also ZCode and Z.ai Chat). Z.ai said the Model API would open after a
-  # security assessment and open weights after safety hardening; by 2026-12-18 its docs list a Model API (glm-5.4), but there are
-  # still no weights on Hugging Face. Epoch dates it 2026-11-23 (API access).
+  params: "744B total / 40B active, with 28 layers looped twice (official)"
+  openWeights: true
+  # Released 2026-11-23 to GLM Coding Plan subscribers (also ZCode and Z.ai Chat); the Model API (glm-5.4) followed in early December.
+  # openWeights: published on Hugging Face 2026-12-23 under a custom license (model-as-a-service operators with over $1B revenue in
+  # 12 months must pass a Z.AI security review before commercial use). Epoch dates it 2026-11-23 and still lists it as API access.
   epochIds: ["glm-5.4"]
   eciNames: ["GLM-5.4"]
   sources:
+    - https://github.com/zai-org/GLM-5
     - https://docs.z.ai/guides/llm/glm-5.4
     - https://z.ai/blog/glm-5.4
-    - https://www.testingcatalog.com/z-ai-launches-glm-5-4-its-first-loop-transformer-model/
+    - https://huggingface.co/zai-org/GLM-5.4

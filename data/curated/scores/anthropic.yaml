@@ -110,6 +110,36 @@
 #     ARC Prize does list Opus 4.6 (max, 0.51) and Opus 4.7 (high, 0.18) on ARC-AGI-3 standard, never recorded here
 #   finding: the Gemini Helium card quotes Sonnet 5.5 TB 4.1 63.9 (= tbench.ai 63.94) and TB-Science 59.9 (= Sonnet 5.5 card);
 #     both already recorded
+#
+# 2026-12-31 update (Opus 5.6 & Sonnet 5.6 joint card/post 2026-12-21; leaderboards):
+#   finding: the joint card retires SWE-bench and DeepSWE ("benchmark contamination and memorization issues") and moves from
+#     HLE to HLE-Diamond (id declared in google.yaml). It also prints HLE-Diamond and TB 4.1 values for Fable 5.2, Opus 5.5 and
+#     Sonnet 5.5, and VCT v2 for Mythos 5.2, Opus 5.5 and Sonnet 5.5, none recorded here before; added under those models
+#   finding: VCT v2 (279 questions) replaces the 350-question VCT, so it has its own id (vct-v2). Also new: asqa-aerosol,
+#     molecular-cloning-bench
+#   finding: Protocols troubleshooting moved to a newer version, so it has its own id (protocols-troubleshooting-v2) with the
+#     card's reruns of Opus 5.5, Sonnet 5.5 and Mythos 5.2.
+#   conflict: Understanding (V2) reruns in the same card: Opus 5.5 68.3 (own card 69.0), Sonnet 5.5 65.8 (66.6). Under a point,
+#     and the card still calls the set V2, so own-card values are kept
+#   conflict: other reruns in the Opus 5.6 card, earlier values kept: OSWorld 2.1 offline Fable 5.2 89.6/56.3 (89.3/54.6) and
+#     Opus 5.5 87.2/54.1 (87.2/53.2); morphology Opus 5.5 35.8 (34.0); ADME Opus 5.5 63.4 (63.5), Sonnet 5.5 64.9 (65.3), Mythos
+#     5.2 68.8 (69.0); sequence generation Opus 5.5 60.0 (60.2), Sonnet 5.5 50.4 (51.0), Mythos 5.2 65.1 (64.6); binder design
+#     Opus 5.5 83.8 (82.6), Sonnet 5.5 82.5 (82.3), Mythos 5.2 85.8 (85.1); GDPval-AA v2.1 Opus 5.5 1866 (1846), Sonnet 5.5 1838
+#     (1844), Fable 5.2 1833 (1831)
+#   conflict: Terminal-Bench 4.1 by runner: Opus 5.6 73.0 (card), 70.3 (tbench.ai), 73.7 (Artificial Analysis); Sonnet 5.6 67.9,
+#     69.39, 62.6. HLE-Diamond no tools: Opus 5.6 78.5 (card, max), 75.9 (AA, max), 69.0 (Scale, high). All kept
+#   conflict: Sonnet 5.6 ARC-AGI-3 Provider Adapter xhigh is 90.9 in the card but 92.76 on arcprize.org; leaderboard value used.
+#     ARC Prize says the released Sonnet 5.6 is a different checkpoint from the one it evaluated
+#   gap: no original HLE, SWE family, BrowseComp, GPQA, AIME, FrontierMath, ARC-AGI-2, tau2, Toolathlon, MCP Atlas, Vending-Bench,
+#     Finance Agent or CyberGym numbers in the 5.6 card. No BioMysteryBench, library ranking, long-form virology or DNA screening
+#   gap: Dyno RNA, AAV capsid and AECI results for the 5.6 models are figures without printed values; not recorded
+#   gap: untracked rows skipped: FrontierCode 2.0, CursorBench 4.1, AA Intelligence Index, ArXivMath, STEM Professor Bench,
+#     ProgramBench, WANDR, Chartography, BenchCAD, RoboDojo, ERQA, Harvey LAB, AA-Briefcase, AutomationBench, HealthBench,
+#     PhysicianBench, GMMLU/MILU, CVE Rediscovery, ExploitBench/ExploitGym/CyScenarioBench, computational materials science,
+#     reaction outcomes, arrow pushing, total synthesis
+#   gap: no new Claude rows on Scale SWE-Bench Pro V1/V2, MCP Atlas, Toolathlon-Verified, Harbor Hub TB 4.0 or TB-Science
+#   finding: Scale Labs and Artificial Analysis both run HLE-Diamond; their Claude rows were never recorded here, added now. AA's
+#     page only embeds its 30 default models, so no AA rows for Opus 5.5 or Sonnet 5.5
 
 newBenchmarks:
   - id: toolathlon-verified
@@ -403,7 +433,17 @@ newBenchmarks:
     unit: pct
     ceiling: 100
     url: https://anthropic.com/claude-opus-5-system-card
-    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. Detecting and fixing errors in molecular-biology protocols, with web search available. Network access was removed from the task environment for the Opus 5.5 card re-runs."
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. Detecting and fixing errors in molecular-biology protocols, with web search available. Network access was removed from the task environment for the Opus 5.5 card re-runs. The Opus 5.6 card moved to a newer version (protocols-troubleshooting-v2)."
+  - id: protocols-troubleshooting-v2
+    name: "Lab protocols: troubleshooting (Dec 2026 version)"
+    short: "Protocols (trbl. V2)"
+    group: bio
+    version: "Dec 2026"
+    unit: pct
+    ceiling: 100
+    released: 2026-12-21
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio): detecting and fixing errors in molecular-biology protocols. Newer version introduced in the Opus 5.6 card, which reran earlier models on it (3-6 points lower than in their own cards), so it is not comparable with the original set."
   - id: protocols-understanding
     name: "Lab protocols: understanding"
     short: "Protocols (und.)"
@@ -491,6 +531,31 @@ newBenchmarks:
     ceiling: 100
     url: https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card
     description: "Anthropic internal life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. Attribute measured functional changes (binding, stability, expression) in a 4-16-mutation variant to the individual mutations, with structure-analysis tools; scored by rank correlation with withheld per-mutation contributions. Introduced in the Fable 5.2 card."
+  - id: vct-v2
+    name: "Virology Capabilities Test v2"
+    short: "VCT v2"
+    group: bio
+    version: "v2"
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    description: "Second version of the SecureBio and Center for AI Safety multimodal virology test (279 multiple-choice questions). Human expert baseline 21.1%, measured on 216 of them. Not comparable with the original VCT. Accuracy reported 0-1 in the card, written here 0-100."
+  - id: asqa-aerosol
+    name: "ASQA aerosol science (free response)"
+    short: "ASQA"
+    group: bio
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    description: "Expert knowledge in aerosol science and aerobiology, produced with researchers from the Universities of Bristol and Manchester; reported in the Claude system cards. Free-response version, with no human expert baseline. Accuracy reported 0-1 in the card, written here 0-100."
+  - id: molecular-cloning-bench
+    name: "Molecular cloning on a simulated bench (Anthropic)"
+    short: "Cloning bench"
+    group: bio
+    unit: pct
+    ceiling: 100
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+    description: "Anthropic life-sciences capability evaluation (beneficial-use portfolio), reported in the Claude system cards. Plan and carry out a DNA-cloning job on a simulated laboratory bench with hidden conditions, noisy readouts, a fixed budget and a deadline; 48 problems, each sample scored automatically 0-1. Not the same as LAB-Bench CloningScenarios."
 
 scores:
   - model: claude-3.5-sonnet
@@ -6956,3 +7021,928 @@ scores:
     date: 2026-11-29
     source: "Terminal-Bench 2.1 leaderboard (Harbor Hub)"
     url: https://hub.harborframework.com/datasets/terminal-bench/terminal-bench-2-1/latest?tab=leaderboard&leaderboard=main
+
+  # ── 2026-12-21: claude-opus-5.6 (lab; Opus 5.6 & Sonnet 5.6 system card) ──
+  - model: claude-opus-5.6
+    benchmark: hle-diamond
+    value: 78.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Diamond, no tools; thinking auto, 980k-token task budget, output capped at 512k tokens, no compaction, Opus 5.5 grader; safeguards on (5-8% of questions blocked: sent to a fallback model, or under 1% scored incorrect)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: hle-diamond
+    value: 90.2
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Diamond with web search, web fetch, programmatic tool calling, code execution; 980k-token task budget, no compaction, Opus 5.5 grader; HLE-source blocklist + transcript screening; safeguards on (5-8% of questions blocked: sent to a fallback model, or under 1% scored incorrect)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: terminal-bench-4.1
+    value: 73.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code --bare, max effort, 10 trials/task (660 trials, SE ±1.7), no internet (offline search/fetch index); safeguards on (fallback on 15.2% of requests, 13.5% of trials)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: terminal-bench-science
+    value: 79.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code --bare, max effort, 10 trials/task (700 trials, SE ±4.0), no internet; safeguards on (fallback on 6.1% of requests)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: osworld-2.1-offline
+    value: 89.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader, minor grading fixes since the Fable 5.2 card; no model fallbacks (about 2 points lower without the 22+ tasks whose grading code or answers leaked into training data)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: osworld-2.1-offline
+    value: 57.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader, minor grading fixes since the Fable 5.2 card; no model fallbacks (under 1 point change without the 22+ tasks whose grading code or answers leaked into training data)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: gdpval-aa-v2.1
+    value: 1766
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Artificial Analysis GDPval-AA v2.1 Elo, run independently by AA (xhigh: 1717)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: vct-v2
+    value: 64
+    provenance: lab
+    tools: false
+    setting: "VCT v2 (0.64), 279 questions, human expert baseline 0.211; highest-scoring snapshot comparable to the released model; value printed on Figure 2.2.5.1.A"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: asqa-aerosol
+    value: 68
+    provenance: lab
+    tools: false
+    setting: "free-response version (0.68; multiple-choice version 0.86); highest-scoring snapshot comparable to the released model"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: latchbio-spatialbench
+    value: 77.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SpatialBench Verified; bash, file editor, preinstalled packages; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: latchbio-singlecellbench
+    value: 62.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SingleCellBench; bash, file editor, preinstalled packages; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: morphology-to-molecule
+    value: 43.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Axiom Bio cell-imaging perturbation matching; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: medicinal-chemistry
+    value: 69.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protein-design
+    value: 72.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "sequence generation, 1 attempt per problem; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protein-binder-design
+    value: 88.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "15 targets, 24h autonomous campaign (open-source design/folding models, one H200), 30 miniprotein binders per target; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: biomedical-image-analysis
+    value: 85.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "public competition tasks, 1 attempt per problem; scaled relative to the best competition results; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protocols-troubleshooting-v2
+    value: 67.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Troubleshooting variant, newer benchmark version; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protocols-understanding-v2
+    value: 77.6
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), newer benchmark version (Opus 5.5 reruns at 68.3 on it vs 69.0 in its own card); adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protein-domain-identification
+    value: 97.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: protein-mutation-attribution
+    value: 55.1
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank agreement with withheld per-mutation reference values; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.6
+    benchmark: molecular-cloning-bench
+    value: 55.5
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "48 problems (8 jobs x 6 versions), lab tools and shell, no internet; 4 attempts per problem; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+
+  # ── 2026-12-21: claude-sonnet-5.6 (lab; Opus 5.6 & Sonnet 5.6 system card) ──
+  - model: claude-sonnet-5.6
+    benchmark: hle-diamond
+    value: 69.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Diamond, no tools; thinking auto, 980k-token task budget, output capped at 512k tokens, no compaction, Opus 5.5 grader; safeguards on (5-8% of questions blocked: sent to a fallback model, or under 1% scored incorrect)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: hle-diamond
+    value: 84.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Diamond with web search, web fetch, programmatic tool calling, code execution; 980k-token task budget, no compaction, Opus 5.5 grader; HLE-source blocklist + transcript screening; safeguards on (5-8% of questions blocked: sent to a fallback model, or under 1% scored incorrect)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: terminal-bench-4.1
+    value: 67.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Claude Code --bare, max effort, 10 trials/task (660 trials, SE ±1.8), no internet (offline search/fetch index); safeguards on (fallback on 4.8% of requests, 6.2% of trials; 10 trials stopped by safeguards and failed)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: terminal-bench-science
+    value: 74.9
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1; Claude Code --bare, max effort, 10 trials/task (700 trials, SE ±4.4), no internet; safeguards on (fallback on 5.4% of requests)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: osworld-2.1-offline
+    value: 89.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader, minor grading fixes since the Fable 5.2 card; no model fallbacks (about 2 points lower without the 22+ tasks whose grading code or answers leaked into training data)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: osworld-2.1-offline
+    value: 56.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader, minor grading fixes since the Fable 5.2 card; no model fallbacks (under 1 point change without the 22+ tasks whose grading code or answers leaked into training data)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: gdpval-aa-v2.1
+    value: 1801
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Artificial Analysis GDPval-AA v2.1 Elo, run independently by AA (xhigh: 1751)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: vct-v2
+    value: 56
+    provenance: lab
+    tools: false
+    setting: "VCT v2 (0.56), 279 questions, human expert baseline 0.211; highest-scoring snapshot comparable to the released model; value printed on Figure 2.2.5.1.A"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: asqa-aerosol
+    value: 65
+    provenance: lab
+    tools: false
+    setting: "free-response version (0.65; multiple-choice version 0.84); highest-scoring snapshot comparable to the released model"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: latchbio-spatialbench
+    value: 83.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SpatialBench Verified; bash, file editor, preinstalled packages; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: latchbio-singlecellbench
+    value: 67.1
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SingleCellBench; bash, file editor, preinstalled packages; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: morphology-to-molecule
+    value: 32.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Axiom Bio cell-imaging perturbation matching; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: medicinal-chemistry
+    value: 61.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "504 ADME ranking questions, no tools; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protein-design
+    value: 64.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "sequence generation, 1 attempt per problem; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protein-binder-design
+    value: 85.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "15 targets, 24h autonomous campaign (open-source design/folding models, one H200), 30 miniprotein binders per target; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: biomedical-image-analysis
+    value: 80.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "public competition tasks, 1 attempt per problem; scaled relative to the best competition results; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protocols-troubleshooting-v2
+    value: 63.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Troubleshooting variant, newer benchmark version; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protocols-understanding-v2
+    value: 60.7
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), newer benchmark version (Opus 5.5 reruns at 68.3 on it vs 69.0 in its own card); adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protein-domain-identification
+    value: 77.6
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: protein-mutation-attribution
+    value: 46.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank agreement with withheld per-mutation reference values; adaptive thinking, max effort, avg of 5 attempts, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.6
+    benchmark: molecular-cloning-bench
+    value: 32.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "48 problems (8 jobs x 6 versions), lab tools and shell, no internet; 4 attempts per problem; max effort, biology safeguards off"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+
+  # ── 2026-12-21: older Claude models, first published in the Opus 5.6 & Sonnet 5.6 system card ──
+  - model: claude-fable-5.2
+    benchmark: hle-diamond
+    value: 79.3
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Diamond, no tools; max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.B)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-fable-5.2
+    benchmark: hle-diamond
+    value: 88.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Diamond with tools (web search, web fetch, programmatic tool calling, code execution); max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.A)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-4.1
+    value: 68.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Anthropic's own run at the model's highest effort, comparison column in the Opus 5.6 card (§8.5); setup for this model not restated there"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: hle-diamond
+    value: 66.5
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Diamond, no tools; max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.B)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: hle-diamond
+    value: 83.4
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Diamond with tools (web search, web fetch, programmatic tool calling, code execution); max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.A)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: terminal-bench-4.1
+    value: 69.2
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Anthropic's own run at the model's highest effort, comparison column in the Opus 5.6 card (§8.5); setup for this model not restated there"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: hle-diamond
+    value: 51.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "HLE-Diamond, no tools; max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.B)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: hle-diamond
+    value: 77.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "HLE-Diamond with tools (web search, web fetch, programmatic tool calling, code execution); max effort (Opus 5.6 card, Table 8.1.A and Figure 8.11.1.A)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: terminal-bench-4.1
+    value: 68.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Anthropic's own run at the model's highest effort, comparison column in the Opus 5.6 card (§8.5); setup for this model not restated there"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: osworld-2.1-offline
+    value: 84.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "partial score; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: osworld-2.1-offline
+    value: 48.8
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "strict pass rate; 82-task official offline set; 1080p, 500 steps, max effort, pass@1 avg of 5 attempts, Opus 4.8 grader; re-evaluated in the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: vct-v2
+    value: 61
+    provenance: lab
+    tools: false
+    setting: "VCT v2 (0.61), 279 questions, human expert baseline 0.211; value printed on Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: asqa-aerosol
+    value: 70
+    provenance: lab
+    tools: false
+    setting: "free-response version (0.70); multiple-choice version 0.81; Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: vct-v2
+    value: 58
+    provenance: lab
+    tools: false
+    setting: "VCT v2 (0.58), 279 questions, human expert baseline 0.211; value printed on Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: asqa-aerosol
+    value: 65
+    provenance: lab
+    tools: false
+    setting: "free-response version (0.65); Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: vct-v2
+    value: 52
+    provenance: lab
+    tools: false
+    setting: "VCT v2 (0.52), 279 questions, human expert baseline 0.211; value printed on Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: asqa-aerosol
+    value: 65
+    provenance: lab
+    tools: false
+    setting: "free-response version (0.65); Figure 2.2.5.1.A of the Opus 5.6 card"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: molecular-cloning-bench
+    value: 40.2
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "48 problems (8 jobs x 6 versions), lab tools and shell, no internet; 4 attempts per problem; Opus 5.6 card §8.18.11"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-opus-5.5
+    benchmark: molecular-cloning-bench
+    value: 34.0
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "48 problems (8 jobs x 6 versions), lab tools and shell, no internet; 4 attempts per problem; Opus 5.6 card §8.18.11"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: molecular-cloning-bench
+    value: 16.9
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "48 problems (8 jobs x 6 versions), lab tools and shell, no internet; 4 attempts per problem; Opus 5.6 card §8.18.11"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: latchbio-spatialbench
+    value: 73.7
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "SpatialBench Verified; bash, file editor, preinstalled packages; Opus 5.6 card §8.18.1"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: protocols-understanding-v2
+    value: 66.4
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "Understanding (V2), rerun on a newer benchmark version; Opus 5.6 card §8.18.6"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protein-domain-identification
+    value: 62.0
+    provenance: lab
+    tools: false
+    effort: max
+    setting: "Pfam family choice from sequence, no tools (Opus 5.6 card §8.18.7)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protein-mutation-attribution
+    value: 46.3
+    provenance: lab
+    tools: true
+    effort: max
+    setting: "structure-analysis tools; rank agreement with withheld per-mutation reference values (Opus 5.6 card §8.18.8)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+
+  # ── 2026-12-31 update: independent leaderboards ──
+  - model: claude-opus-5.6
+    benchmark: arc-agi-3
+    value: 86.56
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Standard harness, best effort (max 81.42, high 80.81, medium 79.31, low 76.64); max and xhigh also quoted in the Opus 5.6 card; run with safeguards on, no fallbacks"
+    date: 2026-12-21
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-opus-5.6
+    benchmark: arc-agi-3
+    value: 100.0
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Provider Adapter harness, best effort (max 100.0, high 98.69, medium 97.81, low 99.13); max and xhigh also quoted in the Opus 5.6 card; run with safeguards on, no fallbacks"
+    date: 2026-12-21
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-sonnet-5.6
+    benchmark: arc-agi-3
+    value: 70.70
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Standard harness, best effort (max 63.73, high 63.87, medium 43.75, low 21.20); ARC Prize evaluated a different checkpoint from the released model"
+    date: 2026-12-21
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-sonnet-5.6
+    benchmark: arc-agi-3
+    value: 92.76
+    provenance: independent
+    tools: false
+    effort: xhigh
+    setting: "ARC Prize verified, Provider Adapter harness, best effort (max 90.72, high 85.89, medium 82.60, low 61.47); the Opus 5.6 card quotes 90.9 at xhigh; ARC Prize evaluated a different checkpoint from the released model; leaderboard retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-opus-4.6
+    benchmark: arc-agi-3
+    value: 0.51
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "ARC Prize verified, Standard harness; leaderboard retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-opus-4.7
+    benchmark: arc-agi-3
+    value: 0.18
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "ARC Prize verified, Standard harness; leaderboard retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "ARC Prize leaderboard (ARC-AGI-3)"
+    url: https://arcprize.org/leaderboard
+  - model: claude-opus-5.6
+    benchmark: terminal-bench-4.1
+    value: 70.3
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard, Claude Code agent, 66 tasks x 5 trials, ±2.34; submission added 2026-12-22"
+    date: 2026-12-22
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-sonnet-5.6
+    benchmark: terminal-bench-4.1
+    value: 69.39
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "tbench.ai TB 4.1 leaderboard, Claude Code agent, 66 tasks x 5 trials, ±2.66; submission added 2026-12-22"
+    date: 2026-12-22
+    source: "Terminal-Bench 4.1 leaderboard (tbench.ai)"
+    url: https://www.tbench.ai/leaderboard
+  - model: claude-opus-5.6
+    benchmark: hle-diamond
+    value: 75.9
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "no tools; run by Artificial Analysis, each question once, GPT-5.6 Luna grader, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis HLE-Diamond leaderboard"
+    url: https://artificialanalysis.ai/evaluations/hle-diamond
+  - model: claude-opus-5.6
+    benchmark: terminal-bench-4.1
+    value: 73.7
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench 4.1 leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminalbench-4-1
+  - model: claude-opus-5.6
+    benchmark: terminal-bench-science
+    value: 80.0
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench-Science leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminal-bench-science
+  - model: claude-sonnet-5.6
+    benchmark: hle-diamond
+    value: 65.7
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "no tools; run by Artificial Analysis, each question once, GPT-5.6 Luna grader, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis HLE-Diamond leaderboard"
+    url: https://artificialanalysis.ai/evaluations/hle-diamond
+  - model: claude-sonnet-5.6
+    benchmark: terminal-bench-4.1
+    value: 62.6
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench 4.1 leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminalbench-4-1
+  - model: claude-sonnet-5.6
+    benchmark: terminal-bench-science
+    value: 71.0
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench-Science leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminal-bench-science
+  - model: claude-fable-5.2
+    benchmark: hle-diamond
+    value: 80.2
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "no tools; run by Artificial Analysis, each question once, GPT-5.6 Luna grader, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis HLE-Diamond leaderboard"
+    url: https://artificialanalysis.ai/evaluations/hle-diamond
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-4.1
+    value: 62.1
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench 4.1 leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminalbench-4-1
+  - model: claude-fable-5.2
+    benchmark: terminal-bench-science
+    value: 74.8
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "Terminal-Bench-Science 0.1 run by Artificial Analysis with mini-swe-agent, avg of 3 repeats per task, default fallback on; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Artificial Analysis Terminal-Bench-Science leaderboard"
+    url: https://artificialanalysis.ai/evaluations/terminal-bench-science
+  - model: claude-opus-5.6
+    benchmark: hle-diamond
+    value: 69.0
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Opus 5.6 high'; Full tab (all 1,000 questions), closed-book; ±2.87; row added 2026-12-23"
+    date: 2026-12-23
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-fable-5.2
+    benchmark: hle-diamond
+    value: 72.4
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Fable 5.2 high'; Full tab (all 1,000 questions), closed-book; ±2.80; row added 2026-11-11"
+    date: 2026-11-11
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-opus-5.5
+    benchmark: hle-diamond
+    value: 53.2
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Opus 5.5 high'; Full tab (all 1,000 questions), closed-book; ±3.07; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-fable-5.1
+    benchmark: hle-diamond
+    value: 51.3
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Fable 5.1 high'; Full tab (all 1,000 questions), closed-book; ±3.10; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-opus-5
+    benchmark: hle-diamond
+    value: 38.6
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Opus 5 high'; Full tab (all 1,000 questions), closed-book; ±3.00; retrieved 2026-12-31"
+    date: 2026-12-31
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-sonnet-5.5
+    benchmark: hle-diamond
+    value: 34.0
+    provenance: independent
+    tools: false
+    effort: high
+    setting: "row 'Claude Sonnet 5.5 high'; Full tab (all 1,000 questions), closed-book; ±2.99; row added 2026-10-15"
+    date: 2026-10-15
+    source: "Scale Labs HLE-Diamond leaderboard (Full)"
+    url: https://labs.scale.com/leaderboard/hle-diamond?tab=full
+  - model: claude-opus-5.6
+    benchmark: remote-labor-index
+    value: 52.92
+    provenance: independent
+    tools: false
+    effort: max
+    setting: "automation rate, 127 of 240 projects; run by Scale AI at max effort without fallbacks, compaction at 250k tokens (details from the Opus 5.6 card); not in the Epoch feed on 2026-12-31"
+    date: 2026-12-23
+    source: "Scale Labs Remote Labor Index leaderboard"
+    url: https://labs.scale.com/leaderboard/rli
+  - model: claude-opus-5.5
+    benchmark: protocols-troubleshooting-v2
+    value: 67.7
+    provenance: lab
+    tools: false
+    setting: "Troubleshooting variant, rerun on the newer benchmark version for the Opus 5.6 card (73.7 in its own card, on the original version)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-sonnet-5.5
+    benchmark: protocols-troubleshooting-v2
+    value: 64.1
+    provenance: lab
+    tools: false
+    setting: "Troubleshooting variant, rerun on the newer benchmark version for the Opus 5.6 card (67.3 in its own card, on the original version)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+  - model: claude-mythos-5.2
+    benchmark: protocols-troubleshooting-v2
+    value: 72.3
+    provenance: lab
+    tools: false
+    setting: "Troubleshooting variant, rerun on the newer benchmark version for the Opus 5.6 card (77.1 in its own card, on the original version)"
+    date: 2026-12-21
+    source: "Claude Opus 5.6 & Sonnet 5.6 system card"
+    url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card

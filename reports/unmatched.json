@@ -444,6 +444,7 @@
     "org": "Alibaba",
     "files": [
       "swe_bench_verified.csv",
+      "mirrorcode.csv",
       "gpqa_diamond.csv",
       "critpt_external.csv",
       "scicode_external.csv",
@@ -477,7 +478,8 @@
       "otis_mock_aime_2024_2025.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -488,7 +490,8 @@
       "critpt_v2_external.csv",
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
-      "frontiermath_tier_4_v2.csv"
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -546,7 +549,8 @@
       "frontiermath_tiers_1_3_v2.csv",
       "frontiermath_tier_4_v2.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -562,7 +566,8 @@
     "org": "Ant Group",
     "files": [
       "critpt_external.csv",
-      "scicode_external.csv"
+      "scicode_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -637,7 +642,8 @@
       "frontiermath.csv",
       "frontiermath_tier_4.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -646,6 +652,7 @@
     "files": [
       "hle_external.csv",
       "frontierswe_external.csv",
+      "mirrorcode.csv",
       "vending_bench_2_external.csv",
       "mazebench_external.csv",
       "gpqa_diamond.csv",
@@ -657,7 +664,9 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "precision_chess.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -705,7 +714,8 @@
     "org": "ByteDance",
     "files": [
       "gpqa_diamond.csv",
-      "otis_mock_aime_2024_2025.csv"
+      "otis_mock_aime_2024_2025.csv",
+      "precision_chess.csv"
     ]
   },
   {
@@ -737,7 +747,8 @@
     "files": [
       "critpt_external.csv",
       "critpt_v2_external.csv",
-      "scicode_external.csv"
+      "scicode_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -889,7 +900,8 @@
       "critpt_v2_external.csv",
       "scicode_external.csv",
       "otis_mock_aime_2024_2025.csv",
-      "frontiermath_tiers_1_3_v2.csv"
+      "frontiermath_tiers_1_3_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1041,7 +1053,8 @@
     "files": [
       "critpt_external.csv",
       "critpt_v2_external.csv",
-      "scicode_external.csv"
+      "scicode_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1060,7 +1073,8 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "otis_mock_aime_2024_2025.csv"
+      "otis_mock_aime_2024_2025.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1266,11 +1280,13 @@
     "base": "muse-ember-1.0",
     "org": "Meta AI",
     "files": [
+      "mirrorcode.csv",
       "mazebench_external.csv",
       "critpt_v2_external.csv",
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
-      "frontiermath_tier_4_v2.csv"
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1281,7 +1297,8 @@
       "critpt_v2_external.csv",
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
-      "frontiermath_tier_4_v2.csv"
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1290,7 +1307,30 @@
     "files": [
       "critpt_external.csv",
       "critpt_v2_external.csv",
-      "scicode_external.csv"
+      "scicode_external.csv",
+      "aa_omniscience_external.csv"
+    ]
+  },
+  {
+    "base": "Muse-Glimmer-1.5-30B",
+    "org": "Meta AI",
+    "files": [
+      "gpqa_diamond.csv",
+      "critpt_v2_external.csv",
+      "otis_mock_aime_2024_2025.csv",
+      "frontiermath_tiers_1_3_v2.csv",
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
+    ]
+  },
+  {
+    "base": "Muse-Glimmer-1.5-30B-GGUF",
+    "org": "Meta AI",
+    "files": [
+      "gpqa_diamond.csv",
+      "otis_mock_aime_2024_2025.csv",
+      "frontiermath_tiers_1_3_v2.csv",
+      "frontiermath_tier_4_v2.csv"
     ]
   },
   {
@@ -1335,6 +1375,7 @@
     "org": "Meta AI",
     "files": [
       "frontierswe_external.csv",
+      "mirrorcode.csv",
       "mazebench_external.csv",
       "critpt_external.csv",
       "critpt_v2_external.csv",
@@ -1342,7 +1383,8 @@
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
       "frontiermath_tier_4_v2.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1358,7 +1400,8 @@
       "frontiermath_tiers_1_3_v2.csv",
       "frontiermath_tier_4_v2.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1366,6 +1409,7 @@
     "org": "Meta AI",
     "files": [
       "frontierswe_external.csv",
+      "mirrorcode.csv",
       "vending_bench_2_external.csv",
       "posttrainbench_external.csv",
       "mazebench_external.csv",
@@ -1375,7 +1419,8 @@
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
       "frontiermath_tier_4_v2.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1459,7 +1504,8 @@
       "critpt_v2_external.csv",
       "scicode_external.csv",
       "otis_mock_aime_2024_2025.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1571,6 +1617,7 @@
     "base": "mistral-large-4-0",
     "org": "Mistral AI",
     "files": [
+      "mirrorcode.csv",
       "gpqa_diamond.csv",
       "critpt_external.csv",
       "critpt_v2_external.csv",
@@ -1578,7 +1625,8 @@
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
       "frontiermath_tier_4_v2.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1588,7 +1636,8 @@
       "gpqa_diamond.csv",
       "critpt_external.csv",
       "critpt_v2_external.csv",
-      "otis_mock_aime_2024_2025.csv"
+      "otis_mock_aime_2024_2025.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1617,7 +1666,8 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1720,14 +1770,20 @@
       "critpt_v2_external.csv",
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
-      "frontiermath_tier_4_v2.csv"
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
     "base": "mistral-5-0-nano",
     "org": "Mistral AI,Nvidia",
     "files": [
-      "critpt_v2_external.csv"
+      "gpqa_diamond.csv",
+      "critpt_v2_external.csv",
+      "otis_mock_aime_2024_2025.csv",
+      "frontiermath_tiers_1_3_v2.csv",
+      "frontiermath_tier_4_v2.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -1812,7 +1868,8 @@
       "critpt_v2_external.csv",
       "scicode_external.csv",
       "otis_mock_aime_2024_2025.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2117,7 +2174,8 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "otis_mock_aime_2024_2025.csv"
+      "otis_mock_aime_2024_2025.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2159,7 +2217,8 @@
       "scicode_external.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2184,13 +2243,15 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
     "base": "hy4-fp8-modal",
     "org": "Tencent",
     "files": [
+      "mirrorcode.csv",
       "gpqa_diamond.csv",
       "otis_mock_aime_2024_2025.csv",
       "frontiermath_tiers_1_3_v2.csv",
@@ -2218,7 +2279,8 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2232,7 +2294,8 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2243,7 +2306,8 @@
       "critpt_v2_external.csv",
       "scicode_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2259,7 +2323,8 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2274,7 +2339,8 @@
     "org": "Upstage",
     "files": [
       "critpt_external.csv",
-      "scicode_external.csv"
+      "scicode_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2345,7 +2411,8 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2355,7 +2422,8 @@
       "critpt_external.csv",
       "critpt_v2_external.csv",
       "scicode_external.csv",
-      "proofbench_external.csv"
+      "proofbench_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2393,6 +2461,7 @@
     "files": [
       "swe_bench_verified.csv",
       "deepswe_external.csv",
+      "mirrorcode.csv",
       "vending_bench_2_external.csv",
       "posttrainbench_external.csv",
       "gpqa_diamond.csv",
@@ -2403,7 +2472,8 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {
@@ -2422,7 +2492,8 @@
       "frontiermath_tier_4_v2.csv",
       "proofbench_external.csv",
       "arc_agi_external.csv",
-      "arc_agi_2_external.csv"
+      "arc_agi_2_external.csv",
+      "aa_omniscience_external.csv"
     ]
   },
   {

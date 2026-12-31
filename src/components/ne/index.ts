@@ -2,6 +2,7 @@
 // (The app shell imports icons.tsx directly, so this barrel never lands in the initial bundle.)
 export { Page, PageHeader, Section, SourceLine } from './Page.tsx';
 export { Vital, VitalGrid } from './Vital.tsx';
+export { Aka } from './Aka.tsx';
 export { AsiMark, GlyphMark, LabMark } from './LabMark.tsx';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl.tsx';
 export { Button, LinkButton, Tag, buttonClass } from './Button.tsx';

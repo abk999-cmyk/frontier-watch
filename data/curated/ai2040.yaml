@@ -1,4 +1,4 @@
-# AI 2040: Plan A (AI Futures Project), with present-day status of what each stage needs, as of 2026-12-18.
+# AI 2040: Plan A (AI Futures Project), with present-day status of what each stage needs, as of 2026-12-31.
 #
 # Format
 #   source, pdf, blog, published, authors, framing
@@ -7,7 +7,7 @@
 #     year, title (as written on the site), url (section anchor), summary
 #     preconditions: policies or events the plan needs by that stage
 #       text      what is needed
-#       status    happened | partial | not-yet     (present-day, 2026-12-18)
+#       status    happened | partial | not-yet     (present-day, 2026-12-31)
 #       evidence  one-liner on reality
 #       url       source for the evidence
 #     branchPoints: optional off-ramps the scenario explores at that stage
@@ -24,9 +24,13 @@ blog: https://blog.aifutures.org/p/ai-2040-plan-a
 summaryPage: https://ai-2040.com/summary
 published: 2026-07-09
 authors: [Thomas Larsen, Romeo Dean, Brendan Halstead, Eli Lifland, Ryan Greenblatt, Daniel Kokotajlo]
-statusAsOf: 2026-12-18
+statusAsOf: 2026-12-31
 framing: "A scenario-shaped policy recommendation, billed as 'the least bad plan we currently know of': in 2029 the US and China strike a verified deal that makes AI research transparent, spreads the frontier across many companies and countries, pauses at top-expert-level AI, and pushes superintelligence back from a default ~2030 to 2040."
 authorUpdates:
+  - date: 2026-12-23
+    title: "Brake before reaching the cliff (Kokotajlo)"
+    summary: "Argues for slowing AI R&D now rather than pausing at the brink of recursive self-improvement, which AI Futures thinks will 'probably happen in 2027, though it could easily be 2028 or 2029 too'. Prefers a full AI R&D pause (ideally international, but the US could go first), then strong deployment lags or compute caps, R&D deployment freezes, a ban on using AI for AI R&D, or periodic R&D pauses. Calls transparency, liability and pre-deployment testing not enough on their own, and says a restart plan can wait. Links a new policy explorer built on the AI Futures Model. No revision of the AI 2040 text."
+    url: https://blog.aifutures.org/p/brake-before-reaching-the-cliff
   - date: 2026-12-11
     title: "On Dwarkesh's deployment lag proposal (Dean)"
     summary: "Supports Dwarkesh Patel's proposal that R&D waiting periods start at public release. Argues 90 days is too little: a 90-day lag from Apr 2027 delays the median SAR ~3 months and TED-AI ~6 on Eli's views, so law should set 9-12+ months and/or add an R&D compute cap, and companies should adopt at least 90 days now. No revision of the AI 2040 text."
@@ -103,16 +107,16 @@ stages:
     preconditions:
       - text: "Frontier transparency law: small gap between internal and external deployment, public model specs, safety frameworks, incident reporting"
         status: partial
-        evidence: "State level only. California SB 53 (in force 2026-01-01) requires published safety frameworks and incident reports, SB 813 / AB 1405 (signed 2026-09-09) add independent verification organizations and an auditor registry, and New York's RAISE Act takes effect 2027. New: California AB 1 (ASSURE Act) and SB 27 (Keeping Human Control of AI Act), introduced 2026-12-07 with AG Bonta's backing; AB 1 extends SB 53's reporting with independent oversight and incident disclosure, and SB 27 adds 'frontier visibility reports' on capabilities, uplift surveys and compute allocation. Federally, the FRONTIER Act (H.R.9925) has not left committee, and the White House 'Accord on Super Intelligence' (2026-09-29) is a voluntary pledge. Courts are a new channel: California's AG sued OpenAI over unsafe testing (2026-11-16), and four state AGs sued nine developers on 2026-12-16 seeking incident disclosure and third-party monitoring."
+        evidence: "State level only. California SB 53 (in force 2026-01-01) requires published safety frameworks and incident reports, SB 813 / AB 1405 (signed 2026-09-09) add independent verification organizations and an auditor registry, and New York's RAISE Act takes effect 2027-01-01. Pending: California AB 1 (ASSURE Act) and SB 27 (Keeping Human Control of AI Act), introduced 2026-12-07 with AG Bonta's backing; AB 1 extends SB 53's reporting with independent oversight and incident disclosure, and SB 27 adds 'frontier visibility reports' on capabilities, uplift surveys and compute allocation. Newsom's 2026-12-11 executive order has state agencies prepare for them, including RSI disclosure metrics. Federally, incoming Senate Democrats backed a Joint Select Committee on AI (2026-12-09), which still needs Republican and House support; the FRONTIER Act (H.R.9925) has not left committee, and the White House 'Accord on Super Intelligence' (2026-09-29) is a voluntary pledge. Courts are a new channel: California's AG sued OpenAI over unsafe testing (2026-11-16), and four state AGs sued nine developers on 2026-12-16 seeking incident disclosure and third-party monitoring (no ruling found by 2026-12-31)."
         url: https://oag.ca.gov/news/press-releases/attorney-general-bonta-sponsors-ai-bills-urgently-needed-respond-evolving-risks
       - text: "Whistleblower protections for AI-lab employees"
         status: partial
         evidence: "SB 53 requires anonymous channels and anti-retaliation protections in California. The federal AI Whistleblower Protection Act (S.1792) still has had no action since its referral on 2025-05-15 (checked 2026-11-14). The four-state AG suit (2026-12-16) asks a federal court to bar AI developers from enforcing NDAs that stop employees disclosing safety risks."
         url: https://www.govtrack.us/congress/bills/119/s1792
       - text: "Enforce chip export controls, including location verification to stop smuggling (Epoch estimates ~1/3 of Chinese compute is smuggled)"
-        status: not-yet
-        evidence: "Export controls exist and are enforced case by case, and were tightened twice since mid-Nov: a BIS interim rule (2026-11-15) requires licences for advanced chips going to data centers that serve China-based firms, and BIS added 47 entities for diverting advanced chips, including Megaspeed's Indonesian arm (effective 2026-12-18). But location verification is still not law. The Chip Security Act was reportedly folded into the FY2027 NDAA conference text (H.R.11244), yet the House voted down the rule to take the bill up twice (197-224 on Dec 10, 212-216 on Dec 15). Trump also told Xi he was 'willing to export more chips to China' (Chinese readout of their 2026-12-15 dinner)."
-        url: https://public-inspection.federalregister.gov/2026-26009.pdf
+        status: partial
+        evidence: "A law is passed but not yet in force or implemented. Congress unanimously passed the Export Controls Modernization Act (S. 6088; House 331-0 on 2026-12-21), which includes the Chip Security Act. Trump refused to sign or veto it, so it is due to become law on 2027-01-01. Advanced chips will need a mechanism showing they have not been diverted, but location verification is only one accepted option, next to on-site audits and attestations, and BIS still has to set the standards. The act also requires licences for remote access to controlled chips and raises penalties. It follows a BIS rule on data centers serving China-based firms (2026-11-15) and 47 entity listings for chip diversion (effective 2026-12-18). China has warned of countermeasures."
+        url: https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/
       - text: "Invest in verification R&D (e.g. inference-only verification that would allow a training pause)"
         status: not-yet
         evidence: "No government verification-R&D programme at the needed scale was identified. Work is limited to proposals, e.g. the plan's verification supplement and the authors' Nov 2026 'verified compute allocation disclosures', with baseline and robust audit designs on pacing-ai.com (estimated error ~7% and ~2%), plus lab-internal pieces: Anthropic built an 'inference verification' prototype that checks production outputs come from specific weights (Dec 2026). Anthropic had cancelled the compute-allocation verification part of METR's 2026 review."
@@ -123,8 +127,8 @@ stages:
         url: https://www.crowell.com/en/insights/client-alerts/white-house-announces-ai-responsibility-accord-executive-orders-and-super-intelligence-task-force
       - text: "Limit the share of compute AI companies spend on AI R&D; track AI compute through the chip supply chain"
         status: not-yet
-        evidence: "No such limits or compute registry exist, but the idea has moved into a bill and a lawsuit. SB 27 (introduced 2026-12-07) would cap the share of compute very large developers spend on frontier AI R&D and add an R&D deployment lag, both from 2027-04-01. The four-state AG suit (2026-12-16) asks a court to hold developers to at most 10% of compute on capability R&D and at least 10% on safety. Voluntarily, Anthropic adopted a 14-day wait before using new frontier models for capabilities research; Dario Amodei proposes a 60-90 day legal waiting period but prefers capability-threshold blocks to compute caps. The authors estimate ~75% of Anthropic's compute goes to capabilities R&D (Nov 18) and back a 10-20% cap."
-        url: https://blog.aifutures.org/p/analyzing-sb-27-keeping-human-control
+        evidence: "No such limits or compute registry exist, but the idea is in a bill, a lawsuit and one lab's pilot. SB 27 (introduced 2026-12-07) would cap the share of compute very large developers spend on frontier AI R&D and add an R&D deployment lag, both from 2027-04-01. The four-state AG suit (2026-12-16) asks a court to hold developers to at most 10% of compute on capability R&D and at least 10% on safety. Voluntarily, Anthropic ran its first 14-day wait before using a new frontier model (Model 8, trained by 2026-12-03) for capabilities research: ~0.3% of the model's compute use went to that work, vs ~12% for Model 7, by its own preliminary estimate (2026-12-21). Its Opus 5.6 announcement says it is 'broadly positive' toward laws requiring longer delays for all labs. The AI Futures authors estimate ~75% of Anthropic's compute goes to capabilities R&D (Nov 18) and back a 10-20% cap."
+        url: https://www.anthropic.com/news/piloting-a-speed-limit
 
   - year: 2028
     title: "AI on the Ballot"
@@ -133,12 +137,12 @@ stages:
     preconditions:
       - text: "Broad public and elite awareness that the default path reaches superhuman AI within the next presidential term"
         status: partial
-        evidence: "Elite awareness keeps rising. The G20's Doral Declaration (2026-12-15) now calls AI 'Super Intelligence (SI)', Anthropic said its internal Model 7 crossed its AI R&D automation threshold and moved that risk from 'low' to 'uncertain' (2026-12-10), and OpenAI rates GPT-6.2 and GPT-6.3 Astra High for AI self-improvement. The public is not there yet: Gallup's closest category ('advancement of computers/technology') fell below 0.5% in Nov 2026, and protests stay small (hundreds in London, 2026-12-05). But in CNBC's Dec 4-8 poll, half of voters favored at least temporarily halting advanced AI development, and 60% disapproved of Trump's handling of AI."
+        evidence: "Elite awareness keeps rising. The G20's Doral Declaration (2026-12-15) now calls AI 'Super Intelligence (SI)', Anthropic said its internal Model 7 crossed its AI R&D automation threshold and moved that risk from 'low' to 'uncertain' (2026-12-10), and OpenAI rates GPT-6.2 Astra, GPT-6.3 Astra and GPT-Ada High for AI self-improvement. The public is worried but does not rank it first: 72% of US adults say AI is moving too fast (Pew, Oct 2026 survey), while only 2% named computers or technology as the top problem in Gallup's Dec poll (up from <0.5% in Nov), and protests stay small (London on 2026-11-21: 'hundreds' per Anadolu, over 1,000 per an activist). In CNBC's Dec 4-8 poll, half of voters favored at least temporarily halting advanced AI development, and 60% disapproved of Trump's handling of AI."
         url: https://www.cnbc.com/2026/12/16/trump-ai-approval-cnbc-poll.html
       - text: "A US President willing to seek an international deal with China"
         status: partial
-        evidence: "Mixed. The Sep 24-26, 2026 Trump-Xi summit agreed an AI-incident communication mechanism and an AI dialogue, and at Shenzhen (2026-11-19) the leaders reportedly agreed humans must stay involved in military SI decisions. But the planned Nov dialogue round did not happen, and at the G20 (2026-12-15) Trump said the US 'totally rejects any attempt to construct a globalist regime to restrict or over-regulate super intelligence', while saying he and Xi would discuss 'whether or not we want to do mutual guardrails'. China's readout of their dinner covers only chips. US policy still prioritizes AI leadership and pre-empting state laws (EO 14365)."
-        url: https://www.adn.com/nation-world/2026/12/15/trump-says-hes-open-to-ai-guardrail-talks-but-rejects-establishing-broad-global-regulation/
+        evidence: "Mixed. The Sep 24-26, 2026 Trump-Xi summit agreed an AI-incident communication mechanism and an AI dialogue, and at Shenzhen (2026-11-19) the leaders reportedly agreed humans must stay involved in military SI decisions. But the planned Nov dialogue round did not happen, and at the G20 (2026-12-15) Trump said the US 'totally rejects any attempt to construct a globalist regime to restrict or over-regulate super intelligence', while saying he and Xi would discuss 'whether or not we want to do mutual guardrails'. China's readout of their dinner covers only chips. Relations then soured over the chip-export bill: China warned of countermeasures (2026-12-22), and Trump, letting it become law unsigned, said it 'does serious damage to our relationship with China' (2026-12-27). US policy still prioritizes AI leadership and pre-empting state laws (EO 14365)."
+        url: https://www.wect.com/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/
     branchPoints:
       - "China covertly stockpiles smuggled Nvidia servers ('Chip Diversion')"
 
@@ -149,15 +153,15 @@ stages:
     preconditions:
       - text: "US-China agreement with mutual verification (the Plan A deal)"
         status: not-yet
-        evidence: "No verification or limits agreement. The Sep 2026 summit added an AI-incident communication mechanism and an AI dialogue to the Nov 2024 Biden-Xi statement on human control of nuclear-weapons decisions. As of 2026-12-18 neither is known to be working: the Nov Shenzhen round did not happen, no round was reported around the G20 (Dec 14-15), and 'serious incident' is still undefined. Trump says the US rejects any 'globalist regime' for SI."
+        evidence: "No verification or limits agreement. The Sep 2026 summit added an AI-incident communication mechanism and an AI dialogue to the Nov 2024 Biden-Xi statement on human control of nuclear-weapons decisions. As of 2026-12-31 neither is known to be working: the Nov Shenzhen round did not happen, no round was reported around the G20 (Dec 14-15), and 'serious incident' is still undefined. Trump says the US rejects any 'globalist regime' for SI, and the new US chip-export law has drawn a Chinese threat of countermeasures (2026-12-22)."
         url: https://www.adn.com/nation-world/2026/12/15/trump-says-hes-open-to-ai-guardrail-talks-but-rejects-establishing-broad-global-regulation/
       - text: "Declare all AI chips, datacenters and fabs, with reciprocal inspectors (target: under ~1% of compute hidden)"
         status: not-yet
-        evidence: "No declaration or inspection regime exists; chip location verification is not even law domestically."
-        url: https://www.govtrack.us/congress/bills/119/hr3447
+        evidence: "No declaration or inspection regime exists. The nearest step is domestic: the Export Controls Modernization Act, due to become law on 2027-01-01, will require advanced US chips to carry an anti-diversion mechanism, which can be location verification or on-site audits at the end user. That tracks exports; it does not declare either country's own stock."
+        url: https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/
       - text: "Temporary pause on all new frontier training runs"
         status: not-yet
-        evidence: "No coordinated or mandated pause; the largest run on record is still GPT-6 Astra (~9.4e26 FLOP, Epoch). Lab-level delays are growing: Anthropic delayed its next frontier pretraining run by at least six weeks, from Nov 2026 to Jan 2027, and halted wider internal rollout of Model 7 (2026-12-10); OpenAI paused training and evaluation of its most capable models from Sep 20 to Oct 1. The authors call for an immediate industry-wide pause on AI R&D (2026-12-01), and four state AGs ask a court to stop high-risk AI development until independent monitors certify it safe (2026-12-16)."
+        evidence: "No coordinated or mandated pause; the largest run on record is still GPT-6 Astra (~9.4e26 FLOP, Epoch). Lab-level delays are growing: Anthropic delayed its next frontier pretraining run by at least six weeks, from Nov 2026 to Jan 2027, and halted wider internal rollout of Model 7 (2026-12-10); it held its next internal model, Model 8, back from capabilities research for 14 days (2026-12-21); OpenAI paused training and evaluation of its most capable models from Sep 20 to Oct 1. The authors call for a full pause on AI R&D or a sharp slowdown now (2026-12-23), and four state AGs ask a court to stop high-risk AI development until independent monitors certify it safe (2026-12-16)."
         url: https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf
       - text: "Inference-only verification devices (network taps plus recomputation servers) retrofitted into major datacenters"
         status: not-yet
@@ -178,8 +182,8 @@ stages:
     preconditions:
       - text: "Total Research Transparency: algorithms public and public access to the best weights"
         status: not-yet
-        evidence: "Frontier labs keep algorithms secret, and the most capable models are internal: Anthropic's Model 7 is not externally deployed and Anthropic does not plan to deploy it, and it redacted much of its Dec 2026 evidence because it 'could help others' accelerate. Dwarkesh Patel's proposal that R&D waiting periods start at public release (Dec 2026) would push the other way; the authors support it (2026-12-11)."
-        url: https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf
+        evidence: "Frontier labs keep algorithms secret, and access to the strongest models is narrowing. Anthropic's Models 7 and 8 are internal only so far, and it redacted much of its Dec 2026 evidence because it 'could help others' accelerate. With Claude Opus 5.6 (2026-12-21) it began blocking LLM pretraining research by outside users, rerouting it to Opus 5.5, and trained the model to know less about it. OpenAI offers GPT-Ada (2026-12-21) only to vetted, invited organizations. Pointing the other way, Dwarkesh Patel's proposal that R&D waiting periods start at public release (Dec 2026) has the authors' support (2026-12-11)."
+        url: https://www.anthropic.com/news/claude-opus-5-6
       - text: "Scale through compute rather than algorithmic progress; datacenters sited in third countries; compute destroyed if the deal collapses"
         status: not-yet
         evidence: "No such arrangement exists or is under negotiation."
@@ -200,11 +204,11 @@ stages:
         url: https://model-spec.openai.com/
       - text: "Independent third-party risk assessors trusted by both the US and China"
         status: not-yet
-        evidence: "Government evaluators (US CAISI, UK AISI) test models, California now registers AI auditors (AB 1405), the White House accord promises independent external auditors, and METR now has roughly employee-like access at Anthropic to study alignment and control risks (Dec 2026). All of this is domestic. Bessent (Nov 2026) expects the US and China to 'exchange best practices' on pre-release model testing, but there is no joint assessor and no assessor trusted by both."
-        url: https://www.nist.gov/caisi
+        evidence: "Government evaluators (US CAISI, UK AISI) test models, California now registers AI auditors (AB 1405), the White House accord promises independent external auditors, and METR published two embedded assessments of Anthropic (2026-12-22) based on wide internal access; on alignment, it says Anthropic's researchers are on average 'substantially more skeptical' of its concerns. All of this is domestic. Bessent (Nov 2026) expects the US and China to 'exchange best practices' on pre-release model testing, but there is no joint assessor and no assessor trusted by both."
+        url: https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
       - text: "Bilateral mechanism to ban unsafe training practices"
         status: not-yet
-        evidence: "No US-China technical-safety agreement exists. The Sep 2026 AI-incident channel is the only bilateral mechanism; it has no rule-making role and was still not known to be operational in mid-Dec 2026."
+        evidence: "No US-China technical-safety agreement exists. The Sep 2026 AI-incident channel is the only bilateral mechanism; it has no rule-making role and was still not known to be operational at the end of Dec 2026."
         url: https://www.cbsnews.com/news/trump-xi-us-china-ai-trade-summit/
     branchPoints:
       - "A flawed safety case is approved"
@@ -220,7 +224,7 @@ stages:
         url: https://ai-2040.com/?choices=plan-a-root#2032-controlled-explosive-growth
       - text: "Robot and compute production capped at 4x per year via cap-and-trade permits (2032 cap: 80M robots, 5B H100e)"
         status: not-yet
-        evidence: "No production caps exist. The global AI compute stock roughly tripled in 2025 (Epoch: ~6.7M H100e at end-2024, ~20.3M at end-2025) and reached ~37.6M by end-Q3 2026 (Epoch update of 2026-11-24, unchanged at 2026-12-18), nearly doubling in nine months."
+        evidence: "No production caps exist. The global AI compute stock roughly tripled in 2025 (Epoch: ~6.7M H100e at end-2024, ~20.3M at end-2025) and reached ~37.6M by end-Q3 2026 (Epoch update of 2026-11-24, unchanged at 2026-12-31), nearly doubling in nine months."
         url: https://epoch.ai/data/ai-chip-sales
       - text: "Tax reform for an economy where labour income erodes"
         status: not-yet
@@ -252,8 +256,8 @@ stages:
     preconditions:
       - text: "Remote-disable chips that stop without periodic authorization, with an annexation fallback"
         status: not-yet
-        evidence: "Hardware-enabled governance mechanisms remain research proposals; even location verification is not law."
-        url: https://www.govtrack.us/congress/bills/119/hr3447
+        evidence: "Hardware-enabled governance remains at the research stage. The Export Controls Modernization Act, due to become law on 2027-01-01, will require anti-diversion mechanisms on advanced chips (such as ping-based location verification, audits or attestations), and says it does not direct BIS to require a kill switch."
+        url: https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/
       - text: "Fixed cap on chip production under human oversight of manufacturing"
         status: not-yet
         evidence: "No caps exist."
@@ -308,7 +312,7 @@ stages:
         url: https://ai-2040.com/?choices=plan-a-root#2037-the-apocalyptic-arrival-of-truth-on-earth
       - text: "Frontier AI not concentrated in a few hands"
         status: not-yet
-        evidence: "The frontier is concentrated in a few US labs. Epoch's top ECI scores at 2026-12-18 are GPT-6.3 Astra (174.7, released 2026-12-11), Claude Fable 5.2 (172.5) and GPT-6.2 Astra (170.9), with the best Chinese model (Kimi K3.1 Pro, 161.1) about 6 months behind. Anthropic's stronger internal Model 7 is unreleased, and Anthropic expects at least one competitor to soon have a comparable model. Anthropic is now public (IPO 2026-11-19) but still controls its weights."
+        evidence: "The frontier is concentrated in a few US labs, and its top end is less available than before. The top ECI scores in Epoch's CSV pulled 2026-12-31 are GPT-Ada (177.7, invited partners only), Claude Opus 5.6 (176.5) and GPT-6.3 Astra (174.5). The best Chinese model (Kimi K3.1 Pro, 161.2, Oct 2026) came about 6 months after GPT-5.5 Pro passed that level. Anthropic's Model 7, which it says is stronger than Opus 5.6, and Model 8 are internal only. Anthropic is now public (IPO 2026-11-19) but still controls its weights."
         url: https://epoch.ai/data/eci_scores.csv
 
   - year: 2038

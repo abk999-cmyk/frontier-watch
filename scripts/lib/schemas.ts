@@ -38,6 +38,17 @@ export const ModelZ = z.object({
 });
 export type ModelEntry = z.infer<typeof ModelZ>;
 
+/** internal-names.yaml: what a lab calls a model internally, next to its consumer name. */
+export const InternalNameZ = z.object({
+  model: z.string(),
+  name: z.string().min(1),
+  kind: z.enum(['internal', 'codename', 'pretrain', 'preview']),
+  status: z.enum(['confirmed', 'reported', 'disputed']),
+  note: optStr,
+  source: optStr,
+  url: z.string().url(),
+});
+
 export const ScalingVectorZ = z.object({
   id: z.string(),
   name: z.string(),

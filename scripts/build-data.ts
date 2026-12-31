@@ -13,11 +13,11 @@ import { listFiles, readCsv, readJson, readYaml, writeJson } from './lib/io.ts';
 import { looseKey, normEffort, splitEpochVersion } from './lib/effort.ts';
 import { LAB_GROUP, orgToGroup } from './lib/labs.ts';
 import {
-  BenchmarkZ, BreakthroughZ, CapexQuarterZ, CommitmentZ, ForecastUpdateZ, MilestoneZ, ModelZ, ProxyZ,
+  BenchmarkZ, BreakthroughZ, CapexQuarterZ, CommitmentZ, ForecastUpdateZ, InternalNameZ, MilestoneZ, ModelZ, ProxyZ,
   ScalingVectorZ, ScoreZ, ScoresFileZ, type BenchmarkEntry, type ModelEntry,
 } from './lib/schemas.ts';
 import type {
-  AlanData, Benchmark, BreakthroughRow, BreakthroughsData, CoreData, EciPoint, EffortPoint, LabGroup, MetrPoint, Model, ScoreRecord, SummaryData, TrendsData,
+  AlanData, Benchmark, BreakthroughRow, BreakthroughsData, CoreData, EciPoint, EffortPoint, LabGroup, MetrPoint, Model, ScoreRecord, SummaryData, TrendsData, InternalName,
 } from '../shared/types.ts';
 import { buildLeaderboard, buildOverview } from './lib/first-paint.ts';
 
@@ -53,6 +53,15 @@ const day = (s: string | undefined) => (s && /^\d{4}-\d{2}-\d{2}/.test(s) ? s.sl
 const modelEntries = parseList(ModelZ, readYaml(cur('models.yaml')), 'models.yaml');
 const modelIds = new Set(modelEntries.map((m) => m.id));
 const scalingVectors = parseList(ScalingVectorZ, readYaml(cur('scaling-vectors.yaml')), 'scaling-vectors.yaml');
+
+// Internal names ("Model 7", codenames, pre-train names) per model, in file order.
+const akaByModel = new Map<string, InternalName[]>();
+for (const { model, name, kind, status, note, source, url } of parseList(InternalNameZ, readYaml(cur('internal-names.yaml')), 'internal-names.yaml')) {
+  const list = akaByModel.get(model) ?? akaByModel.set(model, []).get(model)!;
+  if (!modelIds.has(model)) warn('internal-names.yaml', model, `unknown model id (${name})`);
+  else if (list.some((x) => x.name === name)) warn('internal-names.yaml', model, `duplicate internal name (${name})`);
+  else list.push({ name, kind, status, ...(note ? { note } : {}), ...(source ? { source } : {}), url });
+}
 
 let benchEntries: BenchmarkEntry[] = parseList(BenchmarkZ, readYaml(cur('benchmarks.yaml')), 'benchmarks.yaml');
 
@@ -188,12 +197,19 @@ for (const r of records) {
 const eciRows = readCsv(path.join(EPOCH, 'epoch_capabilities_index/eci_scores.csv'));
 // Training compute by Epoch model group / display name, for the 3D compute axis.
 const flopByName = new Map<string, number>();
+// Registry models read Epoch's estimate straight from its file, so a revision there never leaves a stale
+// copy here; `trainingFlop` in models.yaml is only the fallback. Epoch writes some values with a marker
+// digit (3.00001e26), hence the rounding.
+const registryFlop = new Map(modelEntries.filter((m) => m.trainingFlop).map((m) => [m.id, m.trainingFlop!]));
+const epochFlop = new Map<string, number>();
 for (const r of readCsv(path.join(EPOCH, 'model_metadata.csv'))) {
   const f = num(r['training_compute_flop']);
   if (!f) continue;
   for (const k of [r['model_group'], r['display_name']]) if (k && !(flopByName.get(k)! >= f)) flopByName.set(k, f);
+  const id = matchModel(splitEpochVersion(r['model_version'] ?? '').base);
+  if (id && !(epochFlop.get(id)! >= f)) epochFlop.set(id, f);
 }
-const registryFlop = new Map(modelEntries.filter((m) => m.trainingFlop).map((m) => [m.id, m.trainingFlop!]));
+for (const [id, f] of epochFlop) registryFlop.set(id, Number(f.toPrecision(3)));
 const eciNameToModel = new Map<string, string>();
 for (const m of modelEntries) for (const n of m.eciNames ?? []) eciNameToModel.set(n, m.id);
 const eci: EciPoint[] = eciRows
@@ -313,6 +329,7 @@ for (const s of EFFORT_SOURCES) {
 const models: Model[] = modelEntries.map((m: ModelEntry) => ({
   id: m.id,
   name: m.name,
+  ...(akaByModel.get(m.id)?.length ? { aka: akaByModel.get(m.id) } : {}),
   lab: m.lab,
   labGroup: LAB_GROUP[m.lab],
   released: m.released,
@@ -323,7 +340,7 @@ const models: Model[] = modelEntries.map((m: ModelEntry) => ({
   pretrain: m.pretrain ?? null,
   pretrainNote: m.pretrainNote ?? null,
   scalingVector: m.scalingVector ?? null,
-  trainingFlop: m.trainingFlop ?? null,
+  trainingFlop: registryFlop.get(m.id) ?? null,
   params: m.params ?? null,
   openWeights: m.openWeights ?? null,
   eci: eciByModel.has(m.id) ? { value: eciByModel.get(m.id)!.eci, low: eciByModel.get(m.id)!.low, high: eciByModel.get(m.id)!.high } : null,

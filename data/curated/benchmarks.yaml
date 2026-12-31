@@ -51,15 +51,46 @@
   description: Long-horizon software-engineering tasks (pass@1, mini-swe-agent harness).
   epoch: { file: deepswe_external.csv, score: "Pass@1", scale: 100, provenance: independent, extra: { effort: "Reasoning effort", costUsd: "Mean cost (USD)", outputTokens: "Mean output tokens", harness: Harness } }
 - id: frontierswe
-  name: FrontierSWE
+  name: FrontierSWE V2
   short: FrontierSWE
   group: swe
+  version: "2"
   unit: pct
   ceiling: 100
   released: 2026-09-02
   url: https://www.frontierswe.com/
-  description: Research-grade SWE tasks (mean@5).
+  description: "Proximal's 34 ultra-long-horizon software tasks (implementation, performance, research; 20-hour budget). Absolute normalised score, mean of 5 runs. Not comparable with V1, which ranked models by dominance."
   epoch: { file: frontierswe_external.csv, score: Score, scale: 100, provenance: independent, extra: { costUsd: "Average cost (USD)", harness: Harness } }
+- id: frontierswe-v1
+  name: FrontierSWE V1 (dominance)
+  short: FrontierSWE V1
+  group: swe
+  version: "1"
+  unit: pct
+  ceiling: 100
+  released: 2026-04-01   # "April 2026"; the exact day is not shown
+  url: https://www.frontierswe.com/v1
+  description: "First release of FrontierSWE (17 tasks). The score is dominance: the win rate against a random opponent on a random task, so it moves with the set of models compared. Superseded by V2 in Sep 2026; not comparable with it."
+- id: frontiercode-2
+  name: FrontierCode 2.0
+  short: FrontierCode 2
+  group: swe
+  version: "2.0"
+  unit: pct
+  ceiling: 100
+  released: 2026-10-27
+  url: https://cognition.com/frontiercode
+  description: "Cognition: 132 tasks written by open-source maintainers, testing whether a change is good enough to merge. Score = weighted rubric aggregate (0 if any blocking criterion fails), run by Cognition in the lab's own coding agent or Devin CLI; the pass rate is a separate, higher number. Not comparable with FrontierCode 1.0/1.1 (still what Epoch carries) or with Artificial Analysis's FrontierCode-AA 2.0 (different harness and judge)."
+- id: mirrorcode
+  name: MirrorCode
+  short: MirrorCode
+  group: swe
+  unit: pct
+  ceiling: 100
+  released: 2026-06-26
+  url: https://epoch.ai/benchmarks/mirrorcode
+  description: "Epoch, co-developed with METR: rebuild an entire command-line program without its source code, matching its output exactly on hidden tests. Score = average rate of 100% solves over 15 medium and large programs in two languages (30 tasks, 3 runs each). Also feeds METR's Capability Index."
+  epoch: { file: mirrorcode.csv, score: "Best score (across scorers)", scale: 100, provenance: independent }
 
 # ── Agentic ──────────────────────────────────────────────
 - { id: terminal-bench-1, name: Terminal-Bench 1.0, short: TB 1.0, group: agentic, version: "1.0", unit: pct, ceiling: 100, released: 2025-05-19, url: https://www.tbench.ai, description: Agentic terminal tasks, v1. }
@@ -392,3 +423,15 @@
   url: https://epoch.ai/benchmarks/precision-chess
   description: "Epoch: play ten moves against Stockfish (2800 Elo) from 100 complex Chess960 middlegames, with no tools. Shown is Epoch's 0–100% score: each game is scored 1/(1+(CPL/45)^4) and the scores are averaged. The headline average centipawn loss (lower is better) is in the CSV's mean_score column."
   epoch: { file: precision_chess.csv, score: "Best score (across scorers)", scale: 100, provenance: independent, tools: false }
+- id: aa-omniscience
+  name: AA-Omniscience v1.1 (net score)
+  short: AA-Omni
+  group: index
+  version: "1.1"
+  unit: points
+  ceiling: 100
+  released: 2026-10-27
+  url: https://artificialanalysis.ai/evaluations/omniscience
+  description: "Artificial Analysis: 3,000 factual questions over 42 topics, testing knowledge and hallucination. Net score from -100 to 100: correct answers add, wrong answers subtract, declining to answer is neutral, so 0 means as many right as wrong and weaker models go negative. Plain accuracy is a separate, higher number (Epoch's CSV has both). Not comparable with v1."
+  # The CSV's Cost column is the whole run (e.g. $149 for 3,000 questions), so it is not mapped to the per-task costUsd.
+  epoch: { file: aa_omniscience_external.csv, score: Score, scale: 100, provenance: independent }
